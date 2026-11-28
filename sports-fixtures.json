@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-28T19:16:33Z",
+  "updatedAt": "2026-11-28T22:03:45Z",
   "schemaVersion": 5,
   "rightsRulesCheckedAsOf": "2026-11-04",
   "source": "ESPN fixtures and US event listings, UK football guides, optional XMLTV, NHL official UK blackout listings, rights rules, verified manual overrides",
@@ -69,20 +69,20 @@
       }
     },
     "La Liga": {
-      "fixtures": 39,
+      "fixtures": 38,
       "UK": {
         "confirmedFixtures": 0,
-        "possibleFixtures": 39,
-        "anyCoverageFixtures": 39,
+        "possibleFixtures": 38,
+        "anyCoverageFixtures": 38,
         "uncoveredFixtures": 0,
-        "eventSpecificFixtures": 29,
+        "eventSpecificFixtures": 28,
         "confirmedPct": 0.0,
         "anyCoveragePct": 100.0
       },
       "US": {
-        "confirmedFixtures": 39,
+        "confirmedFixtures": 38,
         "possibleFixtures": 2,
-        "anyCoverageFixtures": 39,
+        "anyCoverageFixtures": 38,
         "uncoveredFixtures": 0,
         "eventSpecificFixtures": 2,
         "confirmedPct": 100.0,
@@ -90,20 +90,20 @@
       }
     },
     "MLS": {
-      "fixtures": 13,
+      "fixtures": 11,
       "UK": {
-        "confirmedFixtures": 13,
+        "confirmedFixtures": 11,
         "possibleFixtures": 0,
-        "anyCoverageFixtures": 13,
+        "anyCoverageFixtures": 11,
         "uncoveredFixtures": 0,
         "eventSpecificFixtures": 0,
         "confirmedPct": 100.0,
         "anyCoveragePct": 100.0
       },
       "US": {
-        "confirmedFixtures": 13,
+        "confirmedFixtures": 11,
         "possibleFixtures": 1,
-        "anyCoverageFixtures": 13,
+        "anyCoverageFixtures": 11,
         "uncoveredFixtures": 0,
         "eventSpecificFixtures": 1,
         "confirmedPct": 100.0,
@@ -111,20 +111,20 @@
       }
     },
     "NBA": {
-      "fixtures": 195,
+      "fixtures": 194,
       "UK": {
-        "confirmedFixtures": 195,
-        "possibleFixtures": 1,
-        "anyCoverageFixtures": 195,
+        "confirmedFixtures": 194,
+        "possibleFixtures": 0,
+        "anyCoverageFixtures": 194,
         "uncoveredFixtures": 0,
-        "eventSpecificFixtures": 1,
+        "eventSpecificFixtures": 0,
         "confirmedPct": 100.0,
         "anyCoveragePct": 100.0
       },
       "US": {
         "confirmedFixtures": 15,
-        "possibleFixtures": 195,
-        "anyCoverageFixtures": 195,
+        "possibleFixtures": 194,
+        "anyCoverageFixtures": 194,
         "uncoveredFixtures": 0,
         "eventSpecificFixtures": 40,
         "confirmedPct": 7.7,
@@ -153,11 +153,11 @@
       }
     },
     "NHL": {
-      "fixtures": 205,
+      "fixtures": 204,
       "UK": {
         "confirmedFixtures": 0,
-        "possibleFixtures": 205,
-        "anyCoverageFixtures": 205,
+        "possibleFixtures": 204,
+        "anyCoverageFixtures": 204,
         "uncoveredFixtures": 0,
         "eventSpecificFixtures": 4,
         "confirmedPct": 0.0,
@@ -165,10 +165,10 @@
       },
       "US": {
         "confirmedFixtures": 0,
-        "possibleFixtures": 205,
-        "anyCoverageFixtures": 205,
+        "possibleFixtures": 204,
+        "anyCoverageFixtures": 204,
         "uncoveredFixtures": 0,
-        "eventSpecificFixtures": 186,
+        "eventSpecificFixtures": 185,
         "confirmedPct": 0.0,
         "anyCoveragePct": 100.0
       }
@@ -195,20 +195,20 @@
       }
     },
     "Serie A": {
-      "fixtures": 37,
+      "fixtures": 36,
       "UK": {
-        "confirmedFixtures": 34,
-        "possibleFixtures": 37,
-        "anyCoverageFixtures": 37,
+        "confirmedFixtures": 33,
+        "possibleFixtures": 36,
+        "anyCoverageFixtures": 36,
         "uncoveredFixtures": 0,
         "eventSpecificFixtures": 12,
-        "confirmedPct": 91.9,
+        "confirmedPct": 91.7,
         "anyCoveragePct": 100.0
       },
       "US": {
-        "confirmedFixtures": 37,
+        "confirmedFixtures": 36,
         "possibleFixtures": 2,
-        "anyCoverageFixtures": 37,
+        "anyCoverageFixtures": 36,
         "uncoveredFixtures": 0,
         "eventSpecificFixtures": 2,
         "confirmedPct": 100.0,
@@ -259,12 +259,12 @@
     }
   },
   "anyCoverageGamesByCountry": {
-    "UK": 692,
-    "US": 705
+    "UK": 686,
+    "US": 699
   },
   "eventSpecificGamesByCountry": {
-    "UK": 155,
-    "US": 318
+    "UK": 153,
+    "US": 317
   },
   "officialNHLBlackoutFixtureMatches": 0,
   "nbaOfficialUSNationalBroadcastEntries": 16,
@@ -272,283 +272,22 @@
   "nhlBlackoutSourceWarning": null,
   "successfulChecks": 480,
   "totalChecks": 480,
-  "xmltvMatches": 9,
-  "footballTVListingMatches": 168,
+  "xmltvMatches": 8,
+  "footballTVListingMatches": 167,
   "specificNFLFreeBroadcasts": 0,
   "footballTVListingSourceErrors": 0,
   "networkStreamingLeads": 382,
-  "officialRightsEntries": 2019,
+  "officialRightsEntries": 2003,
   "verifiedGamesByCountry": {
-    "UK": 278,
-    "US": 179
+    "UK": 274,
+    "US": 175
   },
   "possibleGamesByCountry": {
-    "UK": 476,
-    "US": 576
+    "UK": 472,
+    "US": 574
   },
   "errors": [],
   "items": [
-    {
-      "id": "espn:soccer/usa.1:401933724",
-      "sport": "Football",
-      "competition": "MLS",
-      "title": "San Jose Earthquakes at Houston Dynamo FC",
-      "homeTeam": "Houston Dynamo FC",
-      "awayTeam": "San Jose Earthquakes",
-      "start": "2026-11-28T19:30:00Z",
-      "liveStatus": "Scheduled",
-      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/scoreboard?dates=20261128&limit=300",
-      "broadcasts": [
-        {
-          "country": "UK",
-          "service": "Apple TV",
-          "verified": true,
-          "basis": "official-league-wide-coverage",
-          "sourceUrl": "https://www.mlssoccer.com/how-to-watch/",
-          "note": "Every 2026 MLS match is on Apple TV; no blackouts.",
-          "watchUrl": "https://tv.apple.com/sports"
-        },
-        {
-          "country": "US",
-          "service": "Apple TV",
-          "verified": true,
-          "basis": "official-league-wide-coverage",
-          "sourceUrl": "https://www.mlssoccer.com/how-to-watch/",
-          "note": "Every 2026 MLS match is on Apple TV; no blackouts.",
-          "watchUrl": "https://tv.apple.com/sports"
-        }
-      ],
-      "broadcastLeads": []
-    },
-    {
-      "id": "espn:soccer/ita.1:401874977",
-      "sport": "Football",
-      "competition": "Serie A",
-      "title": "Genoa at Internazionale",
-      "homeTeam": "Internazionale",
-      "awayTeam": "Genoa",
-      "start": "2026-11-28T19:45:00Z",
-      "liveStatus": "Scheduled",
-      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard?dates=20261128&limit=300",
-      "broadcasts": [
-        {
-          "country": "UK",
-          "service": "DAZN",
-          "verified": true,
-          "basis": "official-league-wide-coverage",
-          "sourceUrl": "https://dazngroup.com/press-room/dazn-renews-serie-a-rights-in-the-uk-ireland-for-the-2026-27-season/",
-          "note": "All 2026-27 Serie A games are carried by DAZN, but Saturday afternoon live restrictions may delay coverage.",
-          "watchUrl": "https://www.dazn.com/en-GB/home"
-        },
-        {
-          "country": "US",
-          "service": "Paramount+",
-          "verified": true,
-          "basis": "official-league-wide-coverage",
-          "sourceUrl": "https://www.paramountplus.com/sneak-peak/how-to-watch-serie-a-on-paramount-plus/",
-          "note": "All 380 Serie A games live on Paramount+ in the US in 2026-27.",
-          "watchUrl": "https://www.paramountplus.com/sports/"
-        }
-      ],
-      "broadcastLeads": [
-        {
-          "country": "UK",
-          "service": "TNT Sports",
-          "verified": false,
-          "basis": "competition-rights",
-          "sourceUrl": "https://football-italia.net/where-to-watch-serie-a-in-2026-27/",
-          "note": "Selected Serie A fixtures are shared with TNT Sports; check individual listing.",
-          "watchUrl": "https://www.tntsports.co.uk/"
-        },
-        {
-          "country": "UK",
-          "service": "HBO Max",
-          "verified": false,
-          "basis": "competition-rights",
-          "sourceUrl": "https://help.hbomax.com/gb-en/Answer/Detail/000002560",
-          "note": "TNT Sports add-on only, if this Serie A match is selected for TNT.",
-          "watchUrl": "https://www.hbomax.com/"
-        },
-        {
-          "country": "UK",
-          "service": "BBC iPlayer",
-          "verified": false,
-          "basis": "competition-rights",
-          "sourceUrl": "https://football-italia.net/where-to-watch-serie-a-in-2026-27/",
-          "note": "Selected free-to-air Serie A games only; individual fixture not confirmed.",
-          "watchUrl": "https://www.bbc.co.uk/iplayer"
-        }
-      ]
-    },
-    {
-      "id": "espn:soccer/esp.1:401882789",
-      "sport": "Football",
-      "competition": "La Liga",
-      "title": "Alavés at Real Madrid",
-      "homeTeam": "Real Madrid",
-      "awayTeam": "Alavés",
-      "start": "2026-11-28T20:00:00Z",
-      "liveStatus": "Scheduled",
-      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261128&limit=300",
-      "broadcasts": [
-        {
-          "country": "US",
-          "service": "ESPN+",
-          "verified": true,
-          "basis": "official-league-wide-coverage",
-          "sourceUrl": "https://espnpressroom.com/press-release/espn-presents-the-2026-27-laliga-season-beginning-aug-15/",
-          "note": "All 380 La Liga matches stream on ESPN+ in the US in 2026-27.",
-          "watchUrl": "https://www.espn.com/watch/"
-        }
-      ],
-      "broadcastLeads": [
-        {
-          "country": "UK",
-          "service": "Premier Sports",
-          "verified": false,
-          "basis": "competition-rights",
-          "sourceUrl": "https://www.laliga.com/en-BR/news/laliga-announces-landmark-broadcast-deals-with-premier-sports-and-disney-in-the-uk-and-ireland",
-          "note": "Premier Sports shows most UK La Liga fixtures; selected late Saturday matches are exclusive to Disney+."
-        },
-        {
-          "country": "UK",
-          "service": "Disney+",
-          "verified": false,
-          "basis": "matched-tv-listing",
-          "sourceUrl": "https://www.live-footballontv.com/",
-          "note": "Individual teams, local date and kickoff matched a published UK TV fixture guide; check provider availability.",
-          "watchUrl": "https://www.disneyplus.com/",
-          "programmeTitle": "Real Madrid v Alavés",
-          "programmeStart": "2026-11-28T20:00:00Z"
-        }
-      ]
-    },
-    {
-      "id": "espn:hockey/nhl:401892810",
-      "sport": "Ice hockey",
-      "competition": "NHL",
-      "title": "Montreal Canadiens at Vegas Golden Knights",
-      "homeTeam": "Vegas Golden Knights",
-      "awayTeam": "Montreal Canadiens",
-      "start": "2026-11-28T21:00:00Z",
-      "liveStatus": "Scheduled",
-      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates=20261128&limit=300",
-      "broadcasts": [],
-      "broadcastLeads": [
-        {
-          "country": "US",
-          "service": "ESPN+",
-          "verified": false,
-          "basis": "event-schedule",
-          "sourceUrl": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates=20261128&limit=300",
-          "note": "ESPN lists this network for this game; regional access and blackouts unverified.",
-          "watchUrl": "https://www.espn.com/watch/"
-        },
-        {
-          "country": "UK",
-          "service": "NHL.TV",
-          "verified": false,
-          "basis": "blackout-dependent-coverage",
-          "sourceUrl": "https://www.dazn.com/en-GB/help/articles/29693674363549-nhltv-on-dazn",
-          "note": "NHL.TV on DAZN; selected Premier Sports exclusives are blacked out live in the UK.",
-          "watchUrl": "https://www.dazn.com/en-GB/"
-        },
-        {
-          "country": "UK",
-          "service": "Premier Sports",
-          "verified": false,
-          "basis": "competition-rights",
-          "sourceUrl": "https://www.dazn.com/en-HR/help/articles/29693615472541-nhl-blackout-restrictions",
-          "note": "Selected NHL games only; check the Premier Sports listings."
-        }
-      ]
-    },
-    {
-      "id": "espn:soccer/usa.1:401933723",
-      "sport": "Football",
-      "competition": "MLS",
-      "title": "New England Revolution at Philadelphia Union",
-      "homeTeam": "Philadelphia Union",
-      "awayTeam": "New England Revolution",
-      "start": "2026-11-28T21:30:00Z",
-      "liveStatus": "Scheduled",
-      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/scoreboard?dates=20261128&limit=300",
-      "broadcasts": [
-        {
-          "country": "UK",
-          "service": "Apple TV",
-          "verified": true,
-          "basis": "official-league-wide-coverage",
-          "sourceUrl": "https://www.mlssoccer.com/how-to-watch/",
-          "note": "Every 2026 MLS match is on Apple TV; no blackouts.",
-          "watchUrl": "https://tv.apple.com/sports"
-        },
-        {
-          "country": "US",
-          "service": "Apple TV",
-          "verified": true,
-          "basis": "official-league-wide-coverage",
-          "sourceUrl": "https://www.mlssoccer.com/how-to-watch/",
-          "note": "Every 2026 MLS match is on Apple TV; no blackouts.",
-          "watchUrl": "https://tv.apple.com/sports"
-        }
-      ],
-      "broadcastLeads": []
-    },
-    {
-      "id": "espn:basketball/nba:401910046",
-      "sport": "Basketball",
-      "competition": "NBA",
-      "title": "Orlando Magic at Washington Wizards",
-      "homeTeam": "Washington Wizards",
-      "awayTeam": "Orlando Magic",
-      "start": "2026-11-28T22:00:00Z",
-      "liveStatus": "Scheduled",
-      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261128&limit=300",
-      "broadcasts": [
-        {
-          "country": "UK",
-          "service": "NBA League Pass",
-          "verified": true,
-          "basis": "official-league-wide-coverage",
-          "sourceUrl": "https://support.watch.nba.com/hc/en-us/articles/115002481154-League-Pass-Blackout-Guide",
-          "note": "Every NBA game is live on League Pass outside the US and Canada.",
-          "watchUrl": "https://www.nba.com/games"
-        }
-      ],
-      "broadcastLeads": [
-        {
-          "country": "US",
-          "service": "NBA League Pass",
-          "verified": false,
-          "basis": "blackout-dependent-coverage",
-          "sourceUrl": "https://support.watch.nba.com/hc/en-us/articles/115002481154-League-Pass-Blackout-Guide",
-          "note": "Out-of-market games only; local and national live blackouts vary by location.",
-          "watchUrl": "https://www.nba.com/games"
-        },
-        {
-          "country": "UK",
-          "service": "Sky Sports",
-          "verified": false,
-          "basis": "matched-tv-listing",
-          "sourceUrl": "https://www.open-epg.com/files/unitedkingdom.xml.gz",
-          "note": "Both teams appear in an XMLTV schedule programme near kickoff; check live availability.",
-          "watchUrl": "https://www.skysports.com/watch",
-          "programmeTitle": "Live NBA: Magic @ Wizards",
-          "programmeStart": "2026-11-28T22:00:00Z",
-          "xmltvChannel": "SkySportsMainEvent.uk"
-        },
-        {
-          "country": "UK",
-          "service": "NOW",
-          "verified": false,
-          "basis": "network-simulcast",
-          "sourceUrl": "https://www.sky.com/hello-sky/tv/where-to-watch-premier-league-games",
-          "note": "This Sky Sports programme may be watched with a NOW Sports membership.",
-          "watchUrl": "https://www.nowtv.com/watch-sky-sports-online"
-        }
-      ]
-    },
     {
       "id": "espn:basketball/nba:401910047",
       "sport": "Basketball",
@@ -6674,7 +6413,7 @@
       "homeTeam": "Chicago Fire FC",
       "awayTeam": "Charlotte FC",
       "start": "2026-12-03T01:00:00Z",
-      "liveStatus": "Scheduled",
+      "liveStatus": "Canceled",
       "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/scoreboard?dates=20261202&limit=300",
       "broadcasts": [
         {
