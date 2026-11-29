@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T01:38:07Z",
+  "updatedAt": "2026-11-29T04:21:28Z",
   "schemaVersion": 5,
   "rightsRulesCheckedAsOf": "2026-11-04",
   "source": "ESPN fixtures and US event listings, UK football guides, optional XMLTV, NHL official UK blackout listings, rights rules, verified manual overrides",
@@ -111,23 +111,23 @@
       }
     },
     "NBA": {
-      "fixtures": 192,
+      "fixtures": 194,
       "UK": {
-        "confirmedFixtures": 192,
+        "confirmedFixtures": 194,
         "possibleFixtures": 0,
-        "anyCoverageFixtures": 192,
+        "anyCoverageFixtures": 194,
         "uncoveredFixtures": 0,
         "eventSpecificFixtures": 0,
         "confirmedPct": 100.0,
         "anyCoveragePct": 100.0
       },
       "US": {
-        "confirmedFixtures": 16,
-        "possibleFixtures": 192,
-        "anyCoverageFixtures": 192,
+        "confirmedFixtures": 17,
+        "possibleFixtures": 194,
+        "anyCoverageFixtures": 194,
         "uncoveredFixtures": 0,
-        "eventSpecificFixtures": 40,
-        "confirmedPct": 8.3,
+        "eventSpecificFixtures": 41,
+        "confirmedPct": 8.8,
         "anyCoveragePct": 100.0
       }
     },
@@ -153,11 +153,11 @@
       }
     },
     "NHL": {
-      "fixtures": 197,
+      "fixtures": 198,
       "UK": {
         "confirmedFixtures": 0,
-        "possibleFixtures": 197,
-        "anyCoverageFixtures": 197,
+        "possibleFixtures": 198,
+        "anyCoverageFixtures": 198,
         "uncoveredFixtures": 0,
         "eventSpecificFixtures": 1,
         "confirmedPct": 0.0,
@@ -165,10 +165,10 @@
       },
       "US": {
         "confirmedFixtures": 0,
-        "possibleFixtures": 197,
-        "anyCoverageFixtures": 197,
+        "possibleFixtures": 198,
+        "anyCoverageFixtures": 198,
         "uncoveredFixtures": 0,
-        "eventSpecificFixtures": 179,
+        "eventSpecificFixtures": 180,
         "confirmedPct": 0.0,
         "anyCoveragePct": 100.0
       }
@@ -259,15 +259,15 @@
     }
   },
   "anyCoverageGamesByCountry": {
-    "UK": 675,
-    "US": 688
+    "UK": 678,
+    "US": 691
   },
   "eventSpecificGamesByCountry": {
     "UK": 150,
-    "US": 311
+    "US": 313
   },
   "officialNHLBlackoutFixtureMatches": 0,
-  "nbaOfficialUSNationalBroadcastEntries": 17,
+  "nbaOfficialUSNationalBroadcastEntries": 18,
   "nbaOfficialSourceWarnings": [],
   "nhlBlackoutSourceWarning": null,
   "successfulChecks": 480,
@@ -276,15 +276,15 @@
   "footballTVListingMatches": 167,
   "specificNFLFreeBroadcasts": 0,
   "footballTVListingSourceErrors": 0,
-  "networkStreamingLeads": 383,
-  "officialRightsEntries": 1980,
+  "networkStreamingLeads": 387,
+  "officialRightsEntries": 1986,
   "verifiedGamesByCountry": {
-    "UK": 269,
-    "US": 173
+    "UK": 271,
+    "US": 174
   },
   "possibleGamesByCountry": {
-    "UK": 466,
-    "US": 565
+    "UK": 467,
+    "US": 568
   },
   "errors": [],
   "items": [
@@ -5689,7 +5689,7 @@
       "homeTeam": "Nashville SC",
       "awayTeam": "FC Cincinnati",
       "start": "2026-12-03T01:00:00Z",
-      "liveStatus": "Scheduled",
+      "liveStatus": "Canceled",
       "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/scoreboard?dates=20261202&limit=300",
       "broadcasts": [
         {
@@ -34661,6 +34661,156 @@
           "verified": false,
           "basis": "network-simulcast",
           "sourceUrl": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=20261228&limit=300",
+          "note": "May carry the ESPN-listed linear network; channel, region and subscription package must be checked.",
+          "watchUrl": "https://www.fubo.tv/"
+        }
+      ]
+    },
+    {
+      "id": "espn:basketball/nba:401910209",
+      "sport": "Basketball",
+      "competition": "NBA",
+      "title": "Golden State Warriors at Phoenix Suns",
+      "homeTeam": "Phoenix Suns",
+      "awayTeam": "Golden State Warriors",
+      "start": "2026-12-29T02:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261228&limit=300",
+      "broadcasts": [
+        {
+          "country": "UK",
+          "service": "NBA League Pass",
+          "verified": true,
+          "basis": "official-league-wide-coverage",
+          "sourceUrl": "https://support.watch.nba.com/hc/en-us/articles/115002481154-League-Pass-Blackout-Guide",
+          "note": "Every NBA game is live on League Pass outside the US and Canada.",
+          "watchUrl": "https://www.nba.com/games"
+        }
+      ],
+      "broadcastLeads": [
+        {
+          "country": "US",
+          "service": "NBA League Pass",
+          "verified": false,
+          "basis": "blackout-dependent-coverage",
+          "sourceUrl": "https://support.watch.nba.com/hc/en-us/articles/115002481154-League-Pass-Blackout-Guide",
+          "note": "Out-of-market games only; local and national live blackouts vary by location.",
+          "watchUrl": "https://www.nba.com/games"
+        }
+      ]
+    },
+    {
+      "id": "espn:hockey/nhl:401893018",
+      "sport": "Ice hockey",
+      "competition": "NHL",
+      "title": "Los Angeles Kings at Vancouver Canucks",
+      "homeTeam": "Vancouver Canucks",
+      "awayTeam": "Los Angeles Kings",
+      "start": "2026-12-29T02:30:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates=20261228&limit=300",
+      "broadcasts": [],
+      "broadcastLeads": [
+        {
+          "country": "US",
+          "service": "ESPN+",
+          "verified": false,
+          "basis": "event-schedule",
+          "sourceUrl": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates=20261228&limit=300",
+          "note": "ESPN lists this network for this game; regional access and blackouts unverified.",
+          "watchUrl": "https://www.espn.com/watch/"
+        },
+        {
+          "country": "UK",
+          "service": "NHL.TV",
+          "verified": false,
+          "basis": "blackout-dependent-coverage",
+          "sourceUrl": "https://www.dazn.com/en-GB/help/articles/29693674363549-nhltv-on-dazn",
+          "note": "NHL.TV on DAZN; selected Premier Sports exclusives are blacked out live in the UK.",
+          "watchUrl": "https://www.dazn.com/en-GB/"
+        },
+        {
+          "country": "UK",
+          "service": "Premier Sports",
+          "verified": false,
+          "basis": "competition-rights",
+          "sourceUrl": "https://www.dazn.com/en-HR/help/articles/29693615472541-nhl-blackout-restrictions",
+          "note": "Selected NHL games only; check the Premier Sports listings."
+        }
+      ]
+    },
+    {
+      "id": "espn:basketball/nba:401910210",
+      "sport": "Basketball",
+      "competition": "NBA",
+      "title": "Minnesota Timberwolves at Denver Nuggets",
+      "homeTeam": "Denver Nuggets",
+      "awayTeam": "Minnesota Timberwolves",
+      "start": "2026-12-29T03:30:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261228&limit=300",
+      "broadcasts": [
+        {
+          "country": "UK",
+          "service": "NBA League Pass",
+          "verified": true,
+          "basis": "official-league-wide-coverage",
+          "sourceUrl": "https://support.watch.nba.com/hc/en-us/articles/115002481154-League-Pass-Blackout-Guide",
+          "note": "Every NBA game is live on League Pass outside the US and Canada.",
+          "watchUrl": "https://www.nba.com/games"
+        },
+        {
+          "country": "US",
+          "service": "Peacock",
+          "verified": true,
+          "basis": "official-event-schedule",
+          "sourceUrl": "https://www.nba.com/news/every-nba-game-on-nbc-and-peacock-in-2026-27",
+          "note": "Individual teams, tip-off and date match NBA's official 2026-27 national broadcast schedule.",
+          "watchUrl": "https://www.peacocktv.com/sports"
+        }
+      ],
+      "broadcastLeads": [
+        {
+          "country": "US",
+          "service": "NBC",
+          "verified": false,
+          "basis": "event-schedule",
+          "sourceUrl": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261228&limit=300",
+          "note": "ESPN lists this network for this game; regional access and blackouts unverified."
+        },
+        {
+          "country": "US",
+          "service": "NBA League Pass",
+          "verified": false,
+          "basis": "blackout-dependent-coverage",
+          "sourceUrl": "https://support.watch.nba.com/hc/en-us/articles/115002481154-League-Pass-Blackout-Guide",
+          "note": "Out-of-market games only; local and national live blackouts vary by location.",
+          "watchUrl": "https://www.nba.com/games"
+        },
+        {
+          "country": "US",
+          "service": "YouTube TV",
+          "verified": false,
+          "basis": "network-simulcast",
+          "sourceUrl": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261228&limit=300",
+          "note": "May carry the ESPN-listed linear network; channel, region and subscription package must be checked.",
+          "watchUrl": "https://tv.youtube.com/"
+        },
+        {
+          "country": "US",
+          "service": "Hulu + Live TV",
+          "verified": false,
+          "basis": "network-simulcast",
+          "sourceUrl": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261228&limit=300",
+          "note": "May carry the ESPN-listed linear network; channel, region and subscription package must be checked.",
+          "watchUrl": "https://www.hulu.com/live-tv"
+        },
+        {
+          "country": "US",
+          "service": "Fubo",
+          "verified": false,
+          "basis": "network-simulcast",
+          "sourceUrl": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261228&limit=300",
           "note": "May carry the ESPN-listed linear network; channel, region and subscription package must be checked.",
           "watchUrl": "https://www.fubo.tv/"
         }
