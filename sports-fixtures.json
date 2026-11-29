@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T07:37:44Z",
+  "updatedAt": "2026-11-29T10:11:49Z",
   "schemaVersion": 5,
   "rightsRulesCheckedAsOf": "2026-11-04",
   "source": "ESPN fixtures and US event listings, UK football guides, optional XMLTV, NHL official UK blackout listings, rights rules, verified manual overrides",
@@ -114,10 +114,10 @@
       "fixtures": 194,
       "UK": {
         "confirmedFixtures": 194,
-        "possibleFixtures": 0,
+        "possibleFixtures": 1,
         "anyCoverageFixtures": 194,
         "uncoveredFixtures": 0,
-        "eventSpecificFixtures": 0,
+        "eventSpecificFixtures": 1,
         "confirmedPct": 100.0,
         "anyCoveragePct": 100.0
       },
@@ -159,7 +159,7 @@
         "possibleFixtures": 198,
         "anyCoverageFixtures": 198,
         "uncoveredFixtures": 0,
-        "eventSpecificFixtures": 1,
+        "eventSpecificFixtures": 2,
         "confirmedPct": 0.0,
         "anyCoveragePct": 100.0
       },
@@ -263,7 +263,7 @@
     "US": 691
   },
   "eventSpecificGamesByCountry": {
-    "UK": 150,
+    "UK": 152,
     "US": 313
   },
   "officialNHLBlackoutFixtureMatches": 0,
@@ -272,7 +272,7 @@
   "nhlBlackoutSourceWarning": null,
   "successfulChecks": 480,
   "totalChecks": 480,
-  "xmltvMatches": 5,
+  "xmltvMatches": 8,
   "footballTVListingMatches": 167,
   "specificNFLFreeBroadcasts": 0,
   "footballTVListingSourceErrors": 0,
@@ -283,7 +283,7 @@
     "US": 174
   },
   "possibleGamesByCountry": {
-    "UK": 467,
+    "UK": 468,
     "US": 568
   },
   "errors": [],
@@ -2295,6 +2295,27 @@
           "programmeTitle": "Live: NFL on 5: Seattle...",
           "programmeStart": "2026-11-29T21:00:00Z",
           "xmltvChannel": "5.uk"
+        },
+        {
+          "country": "UK",
+          "service": "Sky Sports",
+          "verified": false,
+          "basis": "matched-tv-listing",
+          "sourceUrl": "https://www.open-epg.com/files/unitedkingdom.xml.gz",
+          "note": "Both teams appear in an XMLTV schedule programme near kickoff; check live availability.",
+          "watchUrl": "https://www.skysports.com/watch",
+          "programmeTitle": "Live NFL Seahawks @ 49ers",
+          "programmeStart": "2026-11-29T21:15:00Z",
+          "xmltvChannel": "SkySportsAction.uk"
+        },
+        {
+          "country": "UK",
+          "service": "NOW",
+          "verified": false,
+          "basis": "network-simulcast",
+          "sourceUrl": "https://www.sky.com/hello-sky/tv/where-to-watch-premier-league-games",
+          "note": "This Sky Sports programme may be watched with a NOW Sports membership.",
+          "watchUrl": "https://www.nowtv.com/watch-sky-sports-online"
         }
       ]
     },
@@ -2851,6 +2872,18 @@
           "basis": "competition-rights",
           "sourceUrl": "https://www.dazn.com/en-HR/help/articles/29693615472541-nhl-blackout-restrictions",
           "note": "Selected NHL games only; check the Premier Sports listings."
+        },
+        {
+          "country": "UK",
+          "service": "ITVX",
+          "verified": false,
+          "basis": "matched-tv-listing",
+          "sourceUrl": "https://www.open-epg.com/files/unitedkingdom.xml.gz",
+          "note": "Both teams appear in an XMLTV schedule programme near kickoff; check live availability.",
+          "watchUrl": "https://www.itv.com/watch",
+          "programmeTitle": "NHL: Ottawa v Nashville",
+          "programmeStart": "2026-11-30T18:00:00Z",
+          "xmltvChannel": "ITV4.uk"
         }
       ]
     },
@@ -3188,6 +3221,27 @@
           "sourceUrl": "https://support.watch.nba.com/hc/en-us/articles/115002481154-League-Pass-Blackout-Guide",
           "note": "Out-of-market games only; local and national live blackouts vary by location.",
           "watchUrl": "https://www.nba.com/games"
+        },
+        {
+          "country": "UK",
+          "service": "Sky Sports",
+          "verified": false,
+          "basis": "matched-tv-listing",
+          "sourceUrl": "https://www.open-epg.com/files/unitedkingdom.xml.gz",
+          "note": "Both teams appear in an XMLTV schedule programme near kickoff; check live availability.",
+          "watchUrl": "https://www.skysports.com/watch",
+          "programmeTitle": "Live NBA: LA Lakers @ Rockets",
+          "programmeStart": "2026-12-01T00:00:00Z",
+          "xmltvChannel": "SkySportsPlus.uk"
+        },
+        {
+          "country": "UK",
+          "service": "NOW",
+          "verified": false,
+          "basis": "network-simulcast",
+          "sourceUrl": "https://www.sky.com/hello-sky/tv/where-to-watch-premier-league-games",
+          "note": "This Sky Sports programme may be watched with a NOW Sports membership.",
+          "watchUrl": "https://www.nowtv.com/watch-sky-sports-online"
         }
       ]
     },
