@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30T16:24:06Z",
+  "updatedAt": "2026-11-30T19:28:55Z",
   "schemaVersion": 5,
   "rightsRulesCheckedAsOf": "2026-11-04",
   "source": "ESPN fixtures and US event listings, UK football guides, optional XMLTV, NHL official UK blackout listings, rights rules, verified manual overrides",
@@ -54,7 +54,7 @@
         "possibleFixtures": 18,
         "anyCoverageFixtures": 18,
         "uncoveredFixtures": 0,
-        "eventSpecificFixtures": 15,
+        "eventSpecificFixtures": 11,
         "confirmedPct": 100.0,
         "anyCoveragePct": 100.0
       },
@@ -153,20 +153,20 @@
       }
     },
     "NHL": {
-      "fixtures": 207,
+      "fixtures": 206,
       "UK": {
         "confirmedFixtures": 0,
-        "possibleFixtures": 207,
-        "anyCoverageFixtures": 207,
+        "possibleFixtures": 206,
+        "anyCoverageFixtures": 206,
         "uncoveredFixtures": 0,
-        "eventSpecificFixtures": 1,
+        "eventSpecificFixtures": 0,
         "confirmedPct": 0.0,
         "anyCoveragePct": 100.0
       },
       "US": {
         "confirmedFixtures": 0,
-        "possibleFixtures": 207,
-        "anyCoverageFixtures": 207,
+        "possibleFixtures": 206,
+        "anyCoverageFixtures": 206,
         "uncoveredFixtures": 0,
         "eventSpecificFixtures": 190,
         "confirmedPct": 0.0,
@@ -195,20 +195,20 @@
       }
     },
     "Serie A": {
-      "fixtures": 32,
+      "fixtures": 31,
       "UK": {
-        "confirmedFixtures": 29,
-        "possibleFixtures": 32,
-        "anyCoverageFixtures": 32,
+        "confirmedFixtures": 28,
+        "possibleFixtures": 31,
+        "anyCoverageFixtures": 31,
         "uncoveredFixtures": 0,
         "eventSpecificFixtures": 10,
-        "confirmedPct": 90.6,
+        "confirmedPct": 90.3,
         "anyCoveragePct": 100.0
       },
       "US": {
-        "confirmedFixtures": 32,
+        "confirmedFixtures": 31,
         "possibleFixtures": 0,
-        "anyCoverageFixtures": 32,
+        "anyCoverageFixtures": 31,
         "uncoveredFixtures": 0,
         "eventSpecificFixtures": 0,
         "confirmedPct": 100.0,
@@ -259,11 +259,11 @@
     }
   },
   "anyCoverageGamesByCountry": {
-    "UK": 662,
-    "US": 675
+    "UK": 660,
+    "US": 673
   },
   "eventSpecificGamesByCountry": {
-    "UK": 137,
+    "UK": 132,
     "US": 306
   },
   "officialNHLBlackoutFixtureMatches": 0,
@@ -272,134 +272,22 @@
   "nhlBlackoutSourceWarning": null,
   "successfulChecks": 480,
   "totalChecks": 480,
-  "xmltvMatches": 4,
-  "footballTVListingMatches": 153,
+  "xmltvMatches": 3,
+  "footballTVListingMatches": 149,
   "specificNFLFreeBroadcasts": 0,
   "footballTVListingSourceErrors": 0,
   "networkStreamingLeads": 346,
-  "officialRightsEntries": 1916,
+  "officialRightsEntries": 1908,
   "verifiedGamesByCountry": {
-    "UK": 266,
-    "US": 165
+    "UK": 265,
+    "US": 164
   },
   "possibleGamesByCountry": {
-    "UK": 455,
-    "US": 558
+    "UK": 453,
+    "US": 557
   },
   "errors": [],
   "items": [
-    {
-      "id": "espn:soccer/ita.1:401875095",
-      "sport": "Football",
-      "competition": "Serie A",
-      "title": "Atalanta at Lecce",
-      "homeTeam": "Lecce",
-      "awayTeam": "Atalanta",
-      "start": "2026-11-30T17:30:00Z",
-      "liveStatus": "Scheduled",
-      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard?dates=20261130&limit=300",
-      "broadcasts": [
-        {
-          "country": "UK",
-          "service": "DAZN",
-          "verified": true,
-          "basis": "official-league-wide-coverage",
-          "sourceUrl": "https://dazngroup.com/press-room/dazn-renews-serie-a-rights-in-the-uk-ireland-for-the-2026-27-season/",
-          "note": "All 2026-27 Serie A games are carried by DAZN, but Saturday afternoon live restrictions may delay coverage.",
-          "watchUrl": "https://www.dazn.com/en-GB/home"
-        },
-        {
-          "country": "US",
-          "service": "Paramount+",
-          "verified": true,
-          "basis": "official-league-wide-coverage",
-          "sourceUrl": "https://www.paramountplus.com/sneak-peak/how-to-watch-serie-a-on-paramount-plus/",
-          "note": "All 380 Serie A games live on Paramount+ in the US in 2026-27.",
-          "watchUrl": "https://www.paramountplus.com/sports/"
-        }
-      ],
-      "broadcastLeads": [
-        {
-          "country": "UK",
-          "service": "TNT Sports",
-          "verified": false,
-          "basis": "competition-rights",
-          "sourceUrl": "https://football-italia.net/where-to-watch-serie-a-in-2026-27/",
-          "note": "Selected Serie A fixtures are shared with TNT Sports; check individual listing.",
-          "watchUrl": "https://www.tntsports.co.uk/"
-        },
-        {
-          "country": "UK",
-          "service": "HBO Max",
-          "verified": false,
-          "basis": "competition-rights",
-          "sourceUrl": "https://help.hbomax.com/gb-en/Answer/Detail/000002560",
-          "note": "TNT Sports add-on only, if this Serie A match is selected for TNT.",
-          "watchUrl": "https://www.hbomax.com/"
-        },
-        {
-          "country": "UK",
-          "service": "BBC iPlayer",
-          "verified": false,
-          "basis": "competition-rights",
-          "sourceUrl": "https://football-italia.net/where-to-watch-serie-a-in-2026-27/",
-          "note": "Selected free-to-air Serie A games only; individual fixture not confirmed.",
-          "watchUrl": "https://www.bbc.co.uk/iplayer"
-        }
-      ]
-    },
-    {
-      "id": "espn:hockey/nhl:401892825",
-      "sport": "Ice hockey",
-      "competition": "NHL",
-      "title": "Ottawa Senators at Nashville Predators",
-      "homeTeam": "Nashville Predators",
-      "awayTeam": "Ottawa Senators",
-      "start": "2026-11-30T18:00:00Z",
-      "liveStatus": "Scheduled",
-      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates=20261130&limit=300",
-      "broadcasts": [],
-      "broadcastLeads": [
-        {
-          "country": "UK",
-          "service": "NHL.TV",
-          "verified": false,
-          "basis": "blackout-dependent-coverage",
-          "sourceUrl": "https://www.dazn.com/en-GB/help/articles/29693674363549-nhltv-on-dazn",
-          "note": "NHL.TV on DAZN; selected Premier Sports exclusives are blacked out live in the UK.",
-          "watchUrl": "https://www.dazn.com/en-GB/"
-        },
-        {
-          "country": "US",
-          "service": "ESPN+",
-          "verified": false,
-          "basis": "blackout-dependent-coverage",
-          "sourceUrl": "https://www.nhl.com/info/how-to-watch-and-stream-nhl-games",
-          "note": "Many out-of-market NHL games, excluding local, national and NHL Network blackouts.",
-          "watchUrl": "https://www.espn.com/watch/"
-        },
-        {
-          "country": "UK",
-          "service": "Premier Sports",
-          "verified": false,
-          "basis": "competition-rights",
-          "sourceUrl": "https://www.dazn.com/en-HR/help/articles/29693615472541-nhl-blackout-restrictions",
-          "note": "Selected NHL games only; check the Premier Sports listings."
-        },
-        {
-          "country": "UK",
-          "service": "ITVX",
-          "verified": false,
-          "basis": "matched-tv-listing",
-          "sourceUrl": "https://www.open-epg.com/files/unitedkingdom.xml.gz",
-          "note": "Both teams appear in an XMLTV schedule programme near kickoff; check live availability.",
-          "watchUrl": "https://www.itv.com/watch",
-          "programmeTitle": "NHL: Ottawa v Nashville",
-          "programmeStart": "2026-11-30T18:00:00Z",
-          "xmltvChannel": "ITV4.uk"
-        }
-      ]
-    },
     {
       "id": "espn:soccer/ita.1:401875019",
       "sport": "Football",
@@ -3259,14 +3147,14 @@
       "broadcastLeads": []
     },
     {
-      "id": "espn:soccer/usa.1:401933735",
+      "id": "espn:soccer/usa.1:401933736",
       "sport": "Football",
       "competition": "MLS",
-      "title": "LAFC at St. Louis CITY SC",
-      "homeTeam": "St. Louis CITY SC",
-      "awayTeam": "LAFC",
+      "title": "FC Cincinnati at Nashville SC",
+      "homeTeam": "Nashville SC",
+      "awayTeam": "FC Cincinnati",
       "start": "2026-12-03T01:00:00Z",
-      "liveStatus": "Scheduled",
+      "liveStatus": "Canceled",
       "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/scoreboard?dates=20261202&limit=300",
       "broadcasts": [
         {
@@ -3291,14 +3179,14 @@
       "broadcastLeads": []
     },
     {
-      "id": "espn:soccer/usa.1:401933736",
+      "id": "espn:soccer/usa.1:401933735",
       "sport": "Football",
       "competition": "MLS",
-      "title": "FC Cincinnati at Nashville SC",
-      "homeTeam": "Nashville SC",
-      "awayTeam": "FC Cincinnati",
-      "start": "2026-12-03T01:00:00Z",
-      "liveStatus": "Canceled",
+      "title": "LAFC at St. Louis CITY SC",
+      "homeTeam": "St. Louis CITY SC",
+      "awayTeam": "LAFC",
+      "start": "2026-12-03T01:30:00Z",
+      "liveStatus": "Scheduled",
       "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/scoreboard?dates=20261202&limit=300",
       "broadcasts": [
         {
@@ -4805,7 +4693,7 @@
           "basis": "matched-tv-listing",
           "sourceUrl": "https://www.live-footballontv.com/",
           "note": "Individual teams, local date and kickoff matched a published UK TV fixture guide; check provider availability.",
-          "programmeTitle": "Racing Santander v Deportivo La Coruna",
+          "programmeTitle": "Racing Santander v Deportivo La Coruña",
           "programmeStart": "2026-12-05T13:00:00Z"
         }
       ]
@@ -10850,12 +10738,10 @@
           "country": "UK",
           "service": "TNT Sports",
           "verified": false,
-          "basis": "matched-tv-listing",
-          "sourceUrl": "https://www.live-footballontv.com/",
-          "note": "Individual teams, local date and kickoff matched a published UK TV fixture guide; check provider availability.",
-          "watchUrl": "https://www.tntsports.co.uk/",
-          "programmeTitle": "AZ Alkmaar v Sturm Graz",
-          "programmeStart": "2026-12-10T17:45:00Z"
+          "basis": "competition-rights",
+          "sourceUrl": "https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000/",
+          "note": "Some Europa League matches are HBO Max-only; verify a linear TNT channel for this game.",
+          "watchUrl": "https://www.tntsports.co.uk/"
         }
       ]
     },
@@ -11112,12 +10998,10 @@
           "country": "UK",
           "service": "TNT Sports",
           "verified": false,
-          "basis": "matched-tv-listing",
-          "sourceUrl": "https://www.live-footballontv.com/",
-          "note": "Individual teams, local date and kickoff matched a published UK TV fixture guide; check provider availability.",
-          "watchUrl": "https://www.tntsports.co.uk/",
-          "programmeTitle": "Ararat-Armenia v NEC Nijmegen",
-          "programmeStart": "2026-12-10T17:45:00Z"
+          "basis": "competition-rights",
+          "sourceUrl": "https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000/",
+          "note": "Some Europa League matches are HBO Max-only; verify a linear TNT channel for this game.",
+          "watchUrl": "https://www.tntsports.co.uk/"
         }
       ]
     },
@@ -11330,12 +11214,10 @@
           "country": "UK",
           "service": "TNT Sports",
           "verified": false,
-          "basis": "matched-tv-listing",
-          "sourceUrl": "https://www.live-footballontv.com/",
-          "note": "Individual teams, local date and kickoff matched a published UK TV fixture guide; check provider availability.",
-          "watchUrl": "https://www.tntsports.co.uk/",
-          "programmeTitle": "RB Salzburg v Sparta Prague",
-          "programmeStart": "2026-12-10T20:00:00Z"
+          "basis": "competition-rights",
+          "sourceUrl": "https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000/",
+          "note": "Some Europa League matches are HBO Max-only; verify a linear TNT channel for this game.",
+          "watchUrl": "https://www.tntsports.co.uk/"
         }
       ]
     },
@@ -11550,12 +11432,10 @@
           "country": "UK",
           "service": "TNT Sports",
           "verified": false,
-          "basis": "matched-tv-listing",
-          "sourceUrl": "https://www.live-footballontv.com/",
-          "note": "Individual teams, local date and kickoff matched a published UK TV fixture guide; check provider availability.",
-          "watchUrl": "https://www.tntsports.co.uk/",
-          "programmeTitle": "Levski Sofia v Lillestrom",
-          "programmeStart": "2026-12-10T20:00:00Z"
+          "basis": "competition-rights",
+          "sourceUrl": "https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000/",
+          "note": "Some Europa League matches are HBO Max-only; verify a linear TNT channel for this game.",
+          "watchUrl": "https://www.tntsports.co.uk/"
         }
       ]
     },
@@ -15532,7 +15412,7 @@
           "basis": "matched-tv-listing",
           "sourceUrl": "https://www.live-footballontv.com/",
           "note": "Individual teams, local date and kickoff matched a published UK TV fixture guide; check provider availability.",
-          "programmeTitle": "Deportivo La Coruna v Athletic Bilbao",
+          "programmeTitle": "Deportivo La Coruña v Athletic Bilbao",
           "programmeStart": "2026-12-13T15:15:00Z"
         },
         {
