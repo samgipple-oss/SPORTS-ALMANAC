@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T14:29:39Z",
+  "updatedAt": "2026-12-01T17:08:30Z",
   "schemaVersion": 5,
   "rightsRulesCheckedAsOf": "2026-11-04",
   "source": "ESPN fixtures and US event listings, UK football guides, optional XMLTV, NHL official UK blackout listings, rights rules, verified manual overrides",
@@ -114,10 +114,10 @@
       "fixtures": 192,
       "UK": {
         "confirmedFixtures": 192,
-        "possibleFixtures": 2,
+        "possibleFixtures": 1,
         "anyCoverageFixtures": 192,
         "uncoveredFixtures": 0,
-        "eventSpecificFixtures": 2,
+        "eventSpecificFixtures": 1,
         "confirmedPct": 100.0,
         "anyCoveragePct": 100.0
       },
@@ -263,7 +263,7 @@
     "US": 680
   },
   "eventSpecificGamesByCountry": {
-    "UK": 136,
+    "UK": 135,
     "US": 314
   },
   "officialNHLBlackoutFixtureMatches": 0,
@@ -272,7 +272,7 @@
   "nhlBlackoutSourceWarning": null,
   "successfulChecks": 480,
   "totalChecks": 480,
-  "xmltvMatches": 2,
+  "xmltvMatches": 1,
   "footballTVListingMatches": 153,
   "specificNFLFreeBroadcasts": 0,
   "footballTVListingSourceErrors": 0,
@@ -283,7 +283,7 @@
     "US": 165
   },
   "possibleGamesByCountry": {
-    "UK": 456,
+    "UK": 455,
     "US": 563
   },
   "errors": [],
@@ -1130,27 +1130,6 @@
           "sourceUrl": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261201&limit=300",
           "note": "May carry the ESPN-listed linear network; channel, region and subscription package must be checked.",
           "watchUrl": "https://www.fubo.tv/"
-        },
-        {
-          "country": "UK",
-          "service": "Sky Sports",
-          "verified": false,
-          "basis": "matched-tv-listing",
-          "sourceUrl": "https://www.open-epg.com/files/unitedkingdom.xml.gz",
-          "note": "Both teams appear in an XMLTV schedule programme near kickoff; check live availability.",
-          "watchUrl": "https://www.skysports.com/watch",
-          "programmeTitle": "Live NBA: Timberwolves @ Blazers",
-          "programmeStart": "2026-12-02T04:00:00Z",
-          "xmltvChannel": "SkySportsMainEvent.uk"
-        },
-        {
-          "country": "UK",
-          "service": "NOW",
-          "verified": false,
-          "basis": "network-simulcast",
-          "sourceUrl": "https://www.sky.com/hello-sky/tv/where-to-watch-premier-league-games",
-          "note": "This Sky Sports programme may be watched with a NOW Sports membership.",
-          "watchUrl": "https://www.nowtv.com/watch-sky-sports-online"
         }
       ]
     },
