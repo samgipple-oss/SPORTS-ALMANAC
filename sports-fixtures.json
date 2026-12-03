@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T09:00:32Z",
+  "updatedAt": "2026-12-03T11:44:00Z",
   "schemaVersion": 5,
   "rightsRulesCheckedAsOf": "2026-11-04",
   "source": "ESPN fixtures and US event listings, UK football guides, optional XMLTV, NHL official UK blackout listings, rights rules, verified manual overrides",
@@ -195,20 +195,20 @@
       }
     },
     "Serie A": {
-      "fixtures": 30,
+      "fixtures": 31,
       "UK": {
-        "confirmedFixtures": 27,
-        "possibleFixtures": 30,
-        "anyCoverageFixtures": 30,
+        "confirmedFixtures": 28,
+        "possibleFixtures": 31,
+        "anyCoverageFixtures": 31,
         "uncoveredFixtures": 0,
         "eventSpecificFixtures": 10,
-        "confirmedPct": 90.0,
+        "confirmedPct": 90.3,
         "anyCoveragePct": 100.0
       },
       "US": {
-        "confirmedFixtures": 30,
+        "confirmedFixtures": 31,
         "possibleFixtures": 2,
-        "anyCoverageFixtures": 30,
+        "anyCoverageFixtures": 31,
         "uncoveredFixtures": 0,
         "eventSpecificFixtures": 2,
         "confirmedPct": 100.0,
@@ -259,8 +259,8 @@
     }
   },
   "anyCoverageGamesByCountry": {
-    "UK": 647,
-    "US": 660
+    "UK": 648,
+    "US": 661
   },
   "eventSpecificGamesByCountry": {
     "UK": 126,
@@ -277,13 +277,13 @@
   "specificNFLFreeBroadcasts": 0,
   "footballTVListingSourceErrors": 0,
   "networkStreamingLeads": 354,
-  "officialRightsEntries": 1857,
+  "officialRightsEntries": 1862,
   "verifiedGamesByCountry": {
-    "UK": 255,
-    "US": 154
+    "UK": 256,
+    "US": 155
   },
   "possibleGamesByCountry": {
-    "UK": 446,
+    "UK": 447,
     "US": 558
   },
   "errors": [],
@@ -32893,6 +32893,66 @@
           "sourceUrl": "https://support.watch.nba.com/hc/en-us/articles/115002481154-League-Pass-Blackout-Guide",
           "note": "Out-of-market games only; local and national live blackouts vary by location.",
           "watchUrl": "https://www.nba.com/games"
+        }
+      ]
+    },
+    {
+      "id": "espn:soccer/ita.1:401875057",
+      "sport": "Football",
+      "competition": "Serie A",
+      "title": "Genoa at Cagliari",
+      "homeTeam": "Cagliari",
+      "awayTeam": "Genoa",
+      "start": "2027-01-02T11:30:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard?dates=20270102&limit=300",
+      "broadcasts": [
+        {
+          "country": "UK",
+          "service": "DAZN",
+          "verified": true,
+          "basis": "official-league-wide-coverage",
+          "sourceUrl": "https://dazngroup.com/press-room/dazn-renews-serie-a-rights-in-the-uk-ireland-for-the-2026-27-season/",
+          "note": "All 2026-27 Serie A games are carried by DAZN, but Saturday afternoon live restrictions may delay coverage.",
+          "watchUrl": "https://www.dazn.com/en-GB/home"
+        },
+        {
+          "country": "US",
+          "service": "Paramount+",
+          "verified": true,
+          "basis": "official-league-wide-coverage",
+          "sourceUrl": "https://www.paramountplus.com/sneak-peak/how-to-watch-serie-a-on-paramount-plus/",
+          "note": "All 380 Serie A games live on Paramount+ in the US in 2026-27.",
+          "watchUrl": "https://www.paramountplus.com/sports/"
+        }
+      ],
+      "broadcastLeads": [
+        {
+          "country": "UK",
+          "service": "TNT Sports",
+          "verified": false,
+          "basis": "competition-rights",
+          "sourceUrl": "https://football-italia.net/where-to-watch-serie-a-in-2026-27/",
+          "note": "Selected Serie A fixtures are shared with TNT Sports; check individual listing.",
+          "watchUrl": "https://www.tntsports.co.uk/"
+        },
+        {
+          "country": "UK",
+          "service": "HBO Max",
+          "verified": false,
+          "basis": "competition-rights",
+          "sourceUrl": "https://help.hbomax.com/gb-en/Answer/Detail/000002560",
+          "note": "TNT Sports add-on only, if this Serie A match is selected for TNT.",
+          "watchUrl": "https://www.hbomax.com/"
+        },
+        {
+          "country": "UK",
+          "service": "BBC iPlayer",
+          "verified": false,
+          "basis": "competition-rights",
+          "sourceUrl": "https://football-italia.net/where-to-watch-serie-a-in-2026-27/",
+          "note": "Selected free-to-air Serie A games only; individual fixture not confirmed.",
+          "watchUrl": "https://www.bbc.co.uk/iplayer"
         }
       ]
     }
