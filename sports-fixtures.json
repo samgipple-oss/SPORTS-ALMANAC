@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T05:36:05Z",
+  "updatedAt": "2026-12-18T12:59:24Z",
   "schemaVersion": 5,
   "rightsRulesCheckedAsOf": "2026-11-04",
   "source": "ESPN fixtures and US event listings, UK football guides, optional XMLTV, NHL official UK blackout listings, rights rules, verified manual overrides",
@@ -117,7 +117,7 @@
         "possibleFixtures": 213,
         "anyCoverageFixtures": 213,
         "uncoveredFixtures": 0,
-        "eventSpecificFixtures": 1,
+        "eventSpecificFixtures": 2,
         "confirmedPct": 0.0,
         "anyCoveragePct": 100.0
       },
@@ -138,7 +138,7 @@
         "possibleFixtures": 57,
         "anyCoverageFixtures": 57,
         "uncoveredFixtures": 0,
-        "eventSpecificFixtures": 40,
+        "eventSpecificFixtures": 41,
         "confirmedPct": 0.0,
         "anyCoveragePct": 100.0
       },
@@ -153,20 +153,20 @@
       }
     },
     "Serie A": {
-      "fixtures": 45,
+      "fixtures": 46,
       "UK": {
-        "confirmedFixtures": 41,
-        "possibleFixtures": 45,
-        "anyCoverageFixtures": 45,
+        "confirmedFixtures": 42,
+        "possibleFixtures": 46,
+        "anyCoverageFixtures": 46,
         "uncoveredFixtures": 0,
-        "eventSpecificFixtures": 11,
-        "confirmedPct": 91.1,
+        "eventSpecificFixtures": 12,
+        "confirmedPct": 91.3,
         "anyCoveragePct": 100.0
       },
       "US": {
-        "confirmedFixtures": 45,
+        "confirmedFixtures": 46,
         "possibleFixtures": 0,
-        "anyCoverageFixtures": 45,
+        "anyCoverageFixtures": 46,
         "uncoveredFixtures": 0,
         "eventSpecificFixtures": 0,
         "confirmedPct": 100.0,
@@ -196,11 +196,11 @@
     }
   },
   "anyCoverageGamesByCountry": {
-    "UK": 669,
-    "US": 691
+    "UK": 670,
+    "US": 692
   },
   "eventSpecificGamesByCountry": {
-    "UK": 108,
+    "UK": 111,
     "US": 221
   },
   "officialNHLBlackoutFixtureMatches": 0,
@@ -209,18 +209,18 @@
   "nhlBlackoutSourceWarning": null,
   "successfulChecks": 480,
   "totalChecks": 480,
-  "xmltvMatches": 1,
+  "xmltvMatches": 3,
   "footballTVListingMatches": 129,
   "specificNFLFreeBroadcasts": 0,
   "footballTVListingSourceErrors": 0,
   "networkStreamingLeads": 324,
-  "officialRightsEntries": 2033,
+  "officialRightsEntries": 2038,
   "verifiedGamesByCountry": {
-    "UK": 271,
-    "US": 134
+    "UK": 272,
+    "US": 135
   },
   "possibleGamesByCountry": {
-    "UK": 439,
+    "UK": 440,
     "US": 616
   },
   "errors": [],
@@ -1839,6 +1839,17 @@
           "basis": "competition-rights",
           "sourceUrl": "https://www.peacocktv.com/sports/premier-league",
           "note": "Selected Premier League matches on NBC."
+        },
+        {
+          "country": "UK",
+          "service": "Premier Sports",
+          "verified": false,
+          "basis": "matched-tv-listing",
+          "sourceUrl": "https://www.open-epg.com/files/unitedkingdom.xml.gz",
+          "note": "Both teams appear in an XMLTV schedule programme near kickoff; check live availability.",
+          "programmeTitle": "Premier League",
+          "programmeStart": "2026-12-19T15:00:00Z",
+          "xmltvChannel": "IEPremierSports1.uk"
         }
       ]
     },
@@ -2680,9 +2691,12 @@
           "country": "UK",
           "service": "Premier Sports",
           "verified": false,
-          "basis": "competition-rights",
-          "sourceUrl": "https://www.dazn.com/en-HR/help/articles/29693615472541-nhl-blackout-restrictions",
-          "note": "Selected NHL games only; check the Premier Sports listings."
+          "basis": "matched-tv-listing",
+          "sourceUrl": "https://www.open-epg.com/files/unitedkingdom.xml.gz",
+          "note": "Both teams appear in an XMLTV schedule programme near kickoff; check live availability.",
+          "programmeTitle": "NHL Hockey",
+          "programmeStart": "2026-12-20T00:00:00Z",
+          "xmltvChannel": "IEPremierSports1.uk"
         }
       ]
     },
@@ -3859,12 +3873,11 @@
           "country": "UK",
           "service": "YouTube",
           "verified": false,
-          "basis": "matched-tv-listing",
-          "sourceUrl": "https://www.live-footballontv.com/",
-          "note": "Individual teams, local date and kickoff matched a published UK TV fixture guide; check provider availability.",
+          "basis": "competition-rights",
+          "sourceUrl": "https://www.wslfootball.com/news/the-2026-27-fixtures-are-out",
+          "note": "Selected free WSL fixtures only; check official channel.",
           "watchUrl": "https://www.youtube.com/",
-          "programmeTitle": "Manchester United Women v Tottenham Hotspur Women",
-          "programmeStart": "2026-12-20T14:30:00Z"
+          "free": true
         }
       ]
     },
@@ -18281,10 +18294,12 @@
           "country": "UK",
           "service": "BBC iPlayer",
           "verified": false,
-          "basis": "competition-rights",
-          "sourceUrl": "https://football-italia.net/where-to-watch-serie-a-in-2026-27/",
-          "note": "Selected free-to-air Serie A games only; individual fixture not confirmed.",
-          "watchUrl": "https://www.bbc.co.uk/iplayer"
+          "basis": "matched-tv-listing",
+          "sourceUrl": "https://www.live-footballontv.com/",
+          "note": "Individual teams, local date and kickoff matched a published UK TV fixture guide; check provider availability.",
+          "watchUrl": "https://www.bbc.co.uk/iplayer",
+          "programmeTitle": "Parma v Napoli",
+          "programmeStart": "2027-01-03T17:00:00Z"
         }
       ]
     },
@@ -33588,6 +33603,66 @@
           "sourceUrl": "https://support.nfl.com/hc/en-us/articles/40568374746644-How-to-access-LIVE-NFL-Regular-Season-games",
           "note": "Live games on phones/tablets only when local or nationally televised in your market.",
           "watchUrl": "https://www.nfl.com/plus/"
+        }
+      ]
+    },
+    {
+      "id": "espn:soccer/ita.1:401875048",
+      "sport": "Football",
+      "competition": "Serie A",
+      "title": "Udinese at Lecce",
+      "homeTeam": "Lecce",
+      "awayTeam": "Udinese",
+      "start": "2027-01-17T11:30:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard?dates=20270117&limit=300",
+      "broadcasts": [
+        {
+          "country": "UK",
+          "service": "DAZN",
+          "verified": true,
+          "basis": "official-league-wide-coverage",
+          "sourceUrl": "https://dazngroup.com/press-room/dazn-renews-serie-a-rights-in-the-uk-ireland-for-the-2026-27-season/",
+          "note": "All 2026-27 Serie A games are carried by DAZN, but Saturday afternoon live restrictions may delay coverage.",
+          "watchUrl": "https://www.dazn.com/en-GB/home"
+        },
+        {
+          "country": "US",
+          "service": "Paramount+",
+          "verified": true,
+          "basis": "official-league-wide-coverage",
+          "sourceUrl": "https://www.paramountplus.com/sneak-peak/how-to-watch-serie-a-on-paramount-plus/",
+          "note": "All 380 Serie A games live on Paramount+ in the US in 2026-27.",
+          "watchUrl": "https://www.paramountplus.com/sports/"
+        }
+      ],
+      "broadcastLeads": [
+        {
+          "country": "UK",
+          "service": "TNT Sports",
+          "verified": false,
+          "basis": "competition-rights",
+          "sourceUrl": "https://football-italia.net/where-to-watch-serie-a-in-2026-27/",
+          "note": "Selected Serie A fixtures are shared with TNT Sports; check individual listing.",
+          "watchUrl": "https://www.tntsports.co.uk/"
+        },
+        {
+          "country": "UK",
+          "service": "HBO Max",
+          "verified": false,
+          "basis": "competition-rights",
+          "sourceUrl": "https://help.hbomax.com/gb-en/Answer/Detail/000002560",
+          "note": "TNT Sports add-on only, if this Serie A match is selected for TNT.",
+          "watchUrl": "https://www.hbomax.com/"
+        },
+        {
+          "country": "UK",
+          "service": "BBC iPlayer",
+          "verified": false,
+          "basis": "competition-rights",
+          "sourceUrl": "https://football-italia.net/where-to-watch-serie-a-in-2026-27/",
+          "note": "Selected free-to-air Serie A games only; individual fixture not confirmed.",
+          "watchUrl": "https://www.bbc.co.uk/iplayer"
         }
       ]
     }
