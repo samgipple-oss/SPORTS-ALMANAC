@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T01:19:00Z",
+  "updatedAt": "2026-12-26T10:16:41Z",
   "schemaVersion": 5,
   "rightsRulesCheckedAsOf": "2026-11-04",
   "source": "ESPN fixtures and US event listings, UK football guides, optional XMLTV, NHL official UK blackout listings, rights rules, verified manual overrides",
@@ -90,11 +90,11 @@
       }
     },
     "NBA": {
-      "fixtures": 229,
+      "fixtures": 230,
       "UK": {
-        "confirmedFixtures": 229,
+        "confirmedFixtures": 230,
         "possibleFixtures": 0,
-        "anyCoverageFixtures": 229,
+        "anyCoverageFixtures": 230,
         "uncoveredFixtures": 0,
         "eventSpecificFixtures": 0,
         "confirmedPct": 100.0,
@@ -102,11 +102,11 @@
       },
       "US": {
         "confirmedFixtures": 26,
-        "possibleFixtures": 229,
-        "anyCoverageFixtures": 229,
+        "possibleFixtures": 230,
+        "anyCoverageFixtures": 230,
         "uncoveredFixtures": 0,
-        "eventSpecificFixtures": 54,
-        "confirmedPct": 11.4,
+        "eventSpecificFixtures": 55,
+        "confirmedPct": 11.3,
         "anyCoveragePct": 100.0
       }
     },
@@ -217,12 +217,12 @@
     }
   },
   "anyCoverageGamesByCountry": {
-    "UK": 730,
-    "US": 753
+    "UK": 731,
+    "US": 754
   },
   "eventSpecificGamesByCountry": {
     "UK": 143,
-    "US": 177
+    "US": 178
   },
   "officialNHLBlackoutFixtureMatches": 0,
   "nbaOfficialUSNationalBroadcastEntries": 26,
@@ -234,15 +234,15 @@
   "footballTVListingMatches": 159,
   "specificNFLFreeBroadcasts": 0,
   "footballTVListingSourceErrors": 0,
-  "networkStreamingLeads": 288,
-  "officialRightsEntries": 2287,
+  "networkStreamingLeads": 292,
+  "officialRightsEntries": 2289,
   "verifiedGamesByCountry": {
-    "UK": 301,
+    "UK": 302,
     "US": 187
   },
   "possibleGamesByCountry": {
     "UK": 492,
-    "US": 628
+    "US": 629
   },
   "errors": [],
   "items": [
@@ -36125,6 +36125,83 @@
           "basis": "competition-rights",
           "sourceUrl": "https://www.dazn.com/en-HR/help/articles/29693615472541-nhl-blackout-restrictions",
           "note": "Selected NHL games only; check the Premier Sports listings."
+        }
+      ]
+    },
+    {
+      "id": "espn:basketball/nba:401910412",
+      "sport": "Basketball",
+      "competition": "NBA",
+      "title": "Oklahoma City Thunder at Golden State Warriors",
+      "homeTeam": "Golden State Warriors",
+      "awayTeam": "Oklahoma City Thunder",
+      "start": "2027-01-25T01:30:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20270124&limit=300",
+      "broadcasts": [
+        {
+          "country": "UK",
+          "service": "NBA League Pass",
+          "verified": true,
+          "basis": "official-league-wide-coverage",
+          "sourceUrl": "https://support.watch.nba.com/hc/en-us/articles/115002481154-League-Pass-Blackout-Guide",
+          "note": "Every NBA game is live on League Pass outside the US and Canada.",
+          "watchUrl": "https://www.nba.com/games"
+        }
+      ],
+      "broadcastLeads": [
+        {
+          "country": "US",
+          "service": "NBC",
+          "verified": false,
+          "basis": "event-schedule",
+          "sourceUrl": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20270124&limit=300",
+          "note": "ESPN lists this network for this game; regional access and blackouts unverified."
+        },
+        {
+          "country": "US",
+          "service": "NBA League Pass",
+          "verified": false,
+          "basis": "blackout-dependent-coverage",
+          "sourceUrl": "https://support.watch.nba.com/hc/en-us/articles/115002481154-League-Pass-Blackout-Guide",
+          "note": "Out-of-market games only; local and national live blackouts vary by location.",
+          "watchUrl": "https://www.nba.com/games"
+        },
+        {
+          "country": "US",
+          "service": "Peacock",
+          "verified": false,
+          "basis": "network-simulcast",
+          "sourceUrl": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20270124&limit=300",
+          "note": "NBC games often stream on Peacock; check the specific event and plan.",
+          "watchUrl": "https://www.peacocktv.com/sports"
+        },
+        {
+          "country": "US",
+          "service": "YouTube TV",
+          "verified": false,
+          "basis": "network-simulcast",
+          "sourceUrl": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20270124&limit=300",
+          "note": "May carry the ESPN-listed linear network; channel, region and subscription package must be checked.",
+          "watchUrl": "https://tv.youtube.com/"
+        },
+        {
+          "country": "US",
+          "service": "Hulu + Live TV",
+          "verified": false,
+          "basis": "network-simulcast",
+          "sourceUrl": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20270124&limit=300",
+          "note": "May carry the ESPN-listed linear network; channel, region and subscription package must be checked.",
+          "watchUrl": "https://www.hulu.com/live-tv"
+        },
+        {
+          "country": "US",
+          "service": "Fubo",
+          "verified": false,
+          "basis": "network-simulcast",
+          "sourceUrl": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20270124&limit=300",
+          "note": "May carry the ESPN-listed linear network; channel, region and subscription package must be checked.",
+          "watchUrl": "https://www.fubo.tv/"
         }
       ]
     }
