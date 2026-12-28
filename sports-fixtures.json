@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T11:50:31Z",
+  "updatedAt": "2026-12-28T22:41:15Z",
   "schemaVersion": 5,
   "rightsRulesCheckedAsOf": "2026-11-04",
   "source": "ESPN fixtures and US event listings, UK football guides, optional XMLTV, NHL official UK blackout listings, rights rules, verified manual overrides",
@@ -27,20 +27,20 @@
       }
     },
     "Champions League": {
-      "fixtures": 18,
+      "fixtures": 36,
       "UK": {
         "confirmedFixtures": 9,
-        "possibleFixtures": 9,
-        "anyCoverageFixtures": 18,
+        "possibleFixtures": 27,
+        "anyCoverageFixtures": 36,
         "uncoveredFixtures": 0,
-        "eventSpecificFixtures": 18,
-        "confirmedPct": 50.0,
+        "eventSpecificFixtures": 36,
+        "confirmedPct": 25.0,
         "anyCoveragePct": 100.0
       },
       "US": {
-        "confirmedFixtures": 18,
+        "confirmedFixtures": 36,
         "possibleFixtures": 0,
-        "anyCoverageFixtures": 18,
+        "anyCoverageFixtures": 36,
         "uncoveredFixtures": 0,
         "eventSpecificFixtures": 0,
         "confirmedPct": 100.0,
@@ -132,11 +132,11 @@
       }
     },
     "NHL": {
-      "fixtures": 227,
+      "fixtures": 226,
       "UK": {
         "confirmedFixtures": 0,
-        "possibleFixtures": 227,
-        "anyCoverageFixtures": 227,
+        "possibleFixtures": 226,
+        "anyCoverageFixtures": 226,
         "uncoveredFixtures": 0,
         "eventSpecificFixtures": 0,
         "confirmedPct": 0.0,
@@ -144,10 +144,10 @@
       },
       "US": {
         "confirmedFixtures": 0,
-        "possibleFixtures": 227,
-        "anyCoverageFixtures": 227,
+        "possibleFixtures": 226,
+        "anyCoverageFixtures": 226,
         "uncoveredFixtures": 0,
-        "eventSpecificFixtures": 49,
+        "eventSpecificFixtures": 48,
         "confirmedPct": 0.0,
         "anyCoveragePct": 100.0
       }
@@ -217,12 +217,12 @@
     }
   },
   "anyCoverageGamesByCountry": {
-    "UK": 705,
-    "US": 728
+    "UK": 722,
+    "US": 745
   },
   "eventSpecificGamesByCountry": {
-    "UK": 140,
-    "US": 152
+    "UK": 158,
+    "US": 151
   },
   "officialNHLBlackoutFixtureMatches": 0,
   "nbaOfficialUSNationalBroadcastEntries": 29,
@@ -231,61 +231,21 @@
   "successfulChecks": 480,
   "totalChecks": 480,
   "xmltvMatches": 5,
-  "footballTVListingMatches": 153,
+  "footballTVListingMatches": 189,
   "specificNFLFreeBroadcasts": 0,
   "footballTVListingSourceErrors": 0,
   "networkStreamingLeads": 248,
-  "officialRightsEntries": 2204,
+  "officialRightsEntries": 2256,
   "verifiedGamesByCountry": {
     "UK": 298,
-    "US": 191
+    "US": 209
   },
   "possibleGamesByCountry": {
-    "UK": 475,
-    "US": 602
+    "UK": 492,
+    "US": 601
   },
   "errors": [],
   "items": [
-    {
-      "id": "espn:hockey/nhl:401893012",
-      "sport": "Ice hockey",
-      "competition": "NHL",
-      "title": "Vegas Golden Knights at Minnesota Wild",
-      "homeTeam": "Minnesota Wild",
-      "awayTeam": "Vegas Golden Knights",
-      "start": "2026-12-28T19:00:00Z",
-      "liveStatus": "Scheduled",
-      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates=20261228&limit=300",
-      "broadcasts": [],
-      "broadcastLeads": [
-        {
-          "country": "US",
-          "service": "ESPN+",
-          "verified": false,
-          "basis": "event-schedule",
-          "sourceUrl": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates=20261228&limit=300",
-          "note": "ESPN lists this network for this game; regional access and blackouts unverified.",
-          "watchUrl": "https://www.espn.com/watch/"
-        },
-        {
-          "country": "UK",
-          "service": "NHL.TV",
-          "verified": false,
-          "basis": "blackout-dependent-coverage",
-          "sourceUrl": "https://www.dazn.com/en-GB/help/articles/29693674363549-nhltv-on-dazn",
-          "note": "NHL.TV on DAZN; selected Premier Sports exclusives are blacked out live in the UK.",
-          "watchUrl": "https://www.dazn.com/en-GB/"
-        },
-        {
-          "country": "UK",
-          "service": "Premier Sports",
-          "verified": false,
-          "basis": "competition-rights",
-          "sourceUrl": "https://www.dazn.com/en-HR/help/articles/29693615472541-nhl-blackout-restrictions",
-          "note": "Selected NHL games only; check the Premier Sports listings."
-        }
-      ]
-    },
     {
       "id": "espn:hockey/nhl:401893013",
       "sport": "Ice hockey",
@@ -34571,6 +34531,834 @@
           "sourceUrl": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20270126&limit=300",
           "note": "May carry the ESPN-listed linear network; channel, region and subscription package must be checked.",
           "watchUrl": "https://www.fubo.tv/"
+        }
+      ]
+    },
+    {
+      "id": "espn:soccer/uefa.champions:401915264",
+      "sport": "Football",
+      "competition": "Champions League",
+      "title": "Como at Barcelona",
+      "homeTeam": "Barcelona",
+      "awayTeam": "Como",
+      "start": "2027-01-27T20:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=20270127&limit=300",
+      "broadcasts": [
+        {
+          "country": "US",
+          "service": "Paramount+",
+          "verified": true,
+          "basis": "official-league-wide-coverage",
+          "sourceUrl": "https://www.paramountplus.com/sneak-peak/uefa-champions-league-schedule/",
+          "note": "Every UEFA Champions League match streams on Paramount+ in the US.",
+          "watchUrl": "https://www.paramountplus.com/sports/"
+        }
+      ],
+      "broadcastLeads": [
+        {
+          "country": "UK",
+          "service": "TNT Sports",
+          "verified": false,
+          "basis": "matched-tv-listing",
+          "sourceUrl": "https://www.live-footballontv.com/",
+          "note": "Individual teams, local date and kickoff matched a published UK TV fixture guide; check provider availability.",
+          "watchUrl": "https://www.tntsports.co.uk/",
+          "programmeTitle": "Barcelona v Como",
+          "programmeStart": "2027-01-27T20:00:00Z"
+        },
+        {
+          "country": "UK",
+          "service": "HBO Max",
+          "verified": false,
+          "basis": "matched-tv-listing",
+          "sourceUrl": "https://www.live-footballontv.com/",
+          "note": "Individual teams, local date and kickoff matched a published UK TV fixture guide; check provider availability.",
+          "watchUrl": "https://www.hbomax.com/",
+          "programmeTitle": "Barcelona v Como",
+          "programmeStart": "2027-01-27T20:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "espn:soccer/uefa.champions:401915265",
+      "sport": "Football",
+      "competition": "Champions League",
+      "title": "AEK Athens at Borussia Dortmund",
+      "homeTeam": "Borussia Dortmund",
+      "awayTeam": "AEK Athens",
+      "start": "2027-01-27T20:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=20270127&limit=300",
+      "broadcasts": [
+        {
+          "country": "US",
+          "service": "Paramount+",
+          "verified": true,
+          "basis": "official-league-wide-coverage",
+          "sourceUrl": "https://www.paramountplus.com/sneak-peak/uefa-champions-league-schedule/",
+          "note": "Every UEFA Champions League match streams on Paramount+ in the US.",
+          "watchUrl": "https://www.paramountplus.com/sports/"
+        }
+      ],
+      "broadcastLeads": [
+        {
+          "country": "UK",
+          "service": "TNT Sports",
+          "verified": false,
+          "basis": "matched-tv-listing",
+          "sourceUrl": "https://www.live-footballontv.com/",
+          "note": "Individual teams, local date and kickoff matched a published UK TV fixture guide; check provider availability.",
+          "watchUrl": "https://www.tntsports.co.uk/",
+          "programmeTitle": "Borussia Dortmund v AEK Athens",
+          "programmeStart": "2027-01-27T20:00:00Z"
+        },
+        {
+          "country": "UK",
+          "service": "HBO Max",
+          "verified": false,
+          "basis": "matched-tv-listing",
+          "sourceUrl": "https://www.live-footballontv.com/",
+          "note": "Individual teams, local date and kickoff matched a published UK TV fixture guide; check provider availability.",
+          "watchUrl": "https://www.hbomax.com/",
+          "programmeTitle": "Borussia Dortmund v AEK Athens",
+          "programmeStart": "2027-01-27T20:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "espn:soccer/uefa.champions:401915266",
+      "sport": "Football",
+      "competition": "Champions League",
+      "title": "Bodo/Glimt at Club Brugge",
+      "homeTeam": "Club Brugge",
+      "awayTeam": "Bodo/Glimt",
+      "start": "2027-01-27T20:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=20270127&limit=300",
+      "broadcasts": [
+        {
+          "country": "US",
+          "service": "Paramount+",
+          "verified": true,
+          "basis": "official-league-wide-coverage",
+          "sourceUrl": "https://www.paramountplus.com/sneak-peak/uefa-champions-league-schedule/",
+          "note": "Every UEFA Champions League match streams on Paramount+ in the US.",
+          "watchUrl": "https://www.paramountplus.com/sports/"
+        }
+      ],
+      "broadcastLeads": [
+        {
+          "country": "UK",
+          "service": "TNT Sports",
+          "verified": false,
+          "basis": "matched-tv-listing",
+          "sourceUrl": "https://www.live-footballontv.com/",
+          "note": "Individual teams, local date and kickoff matched a published UK TV fixture guide; check provider availability.",
+          "watchUrl": "https://www.tntsports.co.uk/",
+          "programmeTitle": "Club Brugge v Bodo/Glimt",
+          "programmeStart": "2027-01-27T20:00:00Z"
+        },
+        {
+          "country": "UK",
+          "service": "HBO Max",
+          "verified": false,
+          "basis": "matched-tv-listing",
+          "sourceUrl": "https://www.live-footballontv.com/",
+          "note": "Individual teams, local date and kickoff matched a published UK TV fixture guide; check provider availability.",
+          "watchUrl": "https://www.hbomax.com/",
+          "programmeTitle": "Club Brugge v Bodo/Glimt",
+          "programmeStart": "2027-01-27T20:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "espn:soccer/uefa.champions:401915267",
+      "sport": "Football",
+      "competition": "Champions League",
+      "title": "Galatasaray at Paris Saint-Germain",
+      "homeTeam": "Paris Saint-Germain",
+      "awayTeam": "Galatasaray",
+      "start": "2027-01-27T20:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=20270127&limit=300",
+      "broadcasts": [
+        {
+          "country": "US",
+          "service": "Paramount+",
+          "verified": true,
+          "basis": "official-league-wide-coverage",
+          "sourceUrl": "https://www.paramountplus.com/sneak-peak/uefa-champions-league-schedule/",
+          "note": "Every UEFA Champions League match streams on Paramount+ in the US.",
+          "watchUrl": "https://www.paramountplus.com/sports/"
+        }
+      ],
+      "broadcastLeads": [
+        {
+          "country": "UK",
+          "service": "TNT Sports",
+          "verified": false,
+          "basis": "matched-tv-listing",
+          "sourceUrl": "https://www.live-footballontv.com/",
+          "note": "Individual teams, local date and kickoff matched a published UK TV fixture guide; check provider availability.",
+          "watchUrl": "https://www.tntsports.co.uk/",
+          "programmeTitle": "PSG v Galatasaray",
+          "programmeStart": "2027-01-27T20:00:00Z"
+        },
+        {
+          "country": "UK",
+          "service": "HBO Max",
+          "verified": false,
+          "basis": "matched-tv-listing",
+          "sourceUrl": "https://www.live-footballontv.com/",
+          "note": "Individual teams, local date and kickoff matched a published UK TV fixture guide; check provider availability.",
+          "watchUrl": "https://www.hbomax.com/",
+          "programmeTitle": "PSG v Galatasaray",
+          "programmeStart": "2027-01-27T20:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "espn:soccer/uefa.champions:401915268",
+      "sport": "Football",
+      "competition": "Champions League",
+      "title": "Viking FK at Napoli",
+      "homeTeam": "Napoli",
+      "awayTeam": "Viking FK",
+      "start": "2027-01-27T20:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=20270127&limit=300",
+      "broadcasts": [
+        {
+          "country": "US",
+          "service": "Paramount+",
+          "verified": true,
+          "basis": "official-league-wide-coverage",
+          "sourceUrl": "https://www.paramountplus.com/sneak-peak/uefa-champions-league-schedule/",
+          "note": "Every UEFA Champions League match streams on Paramount+ in the US.",
+          "watchUrl": "https://www.paramountplus.com/sports/"
+        }
+      ],
+      "broadcastLeads": [
+        {
+          "country": "UK",
+          "service": "TNT Sports",
+          "verified": false,
+          "basis": "matched-tv-listing",
+          "sourceUrl": "https://www.live-footballontv.com/",
+          "note": "Individual teams, local date and kickoff matched a published UK TV fixture guide; check provider availability.",
+          "watchUrl": "https://www.tntsports.co.uk/",
+          "programmeTitle": "Napoli v Viking FK",
+          "programmeStart": "2027-01-27T20:00:00Z"
+        },
+        {
+          "country": "UK",
+          "service": "HBO Max",
+          "verified": false,
+          "basis": "matched-tv-listing",
+          "sourceUrl": "https://www.live-footballontv.com/",
+          "note": "Individual teams, local date and kickoff matched a published UK TV fixture guide; check provider availability.",
+          "watchUrl": "https://www.hbomax.com/",
+          "programmeTitle": "Napoli v Viking FK",
+          "programmeStart": "2027-01-27T20:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "espn:soccer/uefa.champions:401915269",
+      "sport": "Football",
+      "competition": "Champions League",
+      "title": "Internazionale at Slovan Bratislava",
+      "homeTeam": "Slovan Bratislava",
+      "awayTeam": "Internazionale",
+      "start": "2027-01-27T20:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=20270127&limit=300",
+      "broadcasts": [
+        {
+          "country": "US",
+          "service": "Paramount+",
+          "verified": true,
+          "basis": "official-league-wide-coverage",
+          "sourceUrl": "https://www.paramountplus.com/sneak-peak/uefa-champions-league-schedule/",
+          "note": "Every UEFA Champions League match streams on Paramount+ in the US.",
+          "watchUrl": "https://www.paramountplus.com/sports/"
+        }
+      ],
+      "broadcastLeads": [
+        {
+          "country": "UK",
+          "service": "TNT Sports",
+          "verified": false,
+          "basis": "matched-tv-listing",
+          "sourceUrl": "https://www.live-footballontv.com/",
+          "note": "Individual teams, local date and kickoff matched a published UK TV fixture guide; check provider availability.",
+          "watchUrl": "https://www.tntsports.co.uk/",
+          "programmeTitle": "Slovan Bratislava v Inter Milan",
+          "programmeStart": "2027-01-27T20:00:00Z"
+        },
+        {
+          "country": "UK",
+          "service": "HBO Max",
+          "verified": false,
+          "basis": "matched-tv-listing",
+          "sourceUrl": "https://www.live-footballontv.com/",
+          "note": "Individual teams, local date and kickoff matched a published UK TV fixture guide; check provider availability.",
+          "watchUrl": "https://www.hbomax.com/",
+          "programmeTitle": "Slovan Bratislava v Inter Milan",
+          "programmeStart": "2027-01-27T20:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "espn:soccer/uefa.champions:401915270",
+      "sport": "Football",
+      "competition": "Champions League",
+      "title": "Real Madrid at Shakhtar Donetsk",
+      "homeTeam": "Shakhtar Donetsk",
+      "awayTeam": "Real Madrid",
+      "start": "2027-01-27T20:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=20270127&limit=300",
+      "broadcasts": [
+        {
+          "country": "US",
+          "service": "Paramount+",
+          "verified": true,
+          "basis": "official-league-wide-coverage",
+          "sourceUrl": "https://www.paramountplus.com/sneak-peak/uefa-champions-league-schedule/",
+          "note": "Every UEFA Champions League match streams on Paramount+ in the US.",
+          "watchUrl": "https://www.paramountplus.com/sports/"
+        }
+      ],
+      "broadcastLeads": [
+        {
+          "country": "UK",
+          "service": "TNT Sports",
+          "verified": false,
+          "basis": "matched-tv-listing",
+          "sourceUrl": "https://www.live-footballontv.com/",
+          "note": "Individual teams, local date and kickoff matched a published UK TV fixture guide; check provider availability.",
+          "watchUrl": "https://www.tntsports.co.uk/",
+          "programmeTitle": "Shakhtar Donetsk v Real Madrid",
+          "programmeStart": "2027-01-27T20:00:00Z"
+        },
+        {
+          "country": "UK",
+          "service": "HBO Max",
+          "verified": false,
+          "basis": "matched-tv-listing",
+          "sourceUrl": "https://www.live-footballontv.com/",
+          "note": "Individual teams, local date and kickoff matched a published UK TV fixture guide; check provider availability.",
+          "watchUrl": "https://www.hbomax.com/",
+          "programmeTitle": "Shakhtar Donetsk v Real Madrid",
+          "programmeStart": "2027-01-27T20:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "espn:soccer/uefa.champions:401915271",
+      "sport": "Football",
+      "competition": "Champions League",
+      "title": "RB Leipzig at Feyenoord Rotterdam",
+      "homeTeam": "Feyenoord Rotterdam",
+      "awayTeam": "RB Leipzig",
+      "start": "2027-01-27T20:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=20270127&limit=300",
+      "broadcasts": [
+        {
+          "country": "US",
+          "service": "Paramount+",
+          "verified": true,
+          "basis": "official-league-wide-coverage",
+          "sourceUrl": "https://www.paramountplus.com/sneak-peak/uefa-champions-league-schedule/",
+          "note": "Every UEFA Champions League match streams on Paramount+ in the US.",
+          "watchUrl": "https://www.paramountplus.com/sports/"
+        }
+      ],
+      "broadcastLeads": [
+        {
+          "country": "UK",
+          "service": "TNT Sports",
+          "verified": false,
+          "basis": "matched-tv-listing",
+          "sourceUrl": "https://www.live-footballontv.com/",
+          "note": "Individual teams, local date and kickoff matched a published UK TV fixture guide; check provider availability.",
+          "watchUrl": "https://www.tntsports.co.uk/",
+          "programmeTitle": "Feyenoord v RB Leipzig",
+          "programmeStart": "2027-01-27T20:00:00Z"
+        },
+        {
+          "country": "UK",
+          "service": "HBO Max",
+          "verified": false,
+          "basis": "matched-tv-listing",
+          "sourceUrl": "https://www.live-footballontv.com/",
+          "note": "Individual teams, local date and kickoff matched a published UK TV fixture guide; check provider availability.",
+          "watchUrl": "https://www.hbomax.com/",
+          "programmeTitle": "Feyenoord v RB Leipzig",
+          "programmeStart": "2027-01-27T20:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "espn:soccer/uefa.champions:401915346",
+      "sport": "Football",
+      "competition": "Champions League",
+      "title": "Sabah FK at Arsenal",
+      "homeTeam": "Arsenal",
+      "awayTeam": "Sabah FK",
+      "start": "2027-01-27T20:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=20270127&limit=300",
+      "broadcasts": [
+        {
+          "country": "US",
+          "service": "Paramount+",
+          "verified": true,
+          "basis": "official-league-wide-coverage",
+          "sourceUrl": "https://www.paramountplus.com/sneak-peak/uefa-champions-league-schedule/",
+          "note": "Every UEFA Champions League match streams on Paramount+ in the US.",
+          "watchUrl": "https://www.paramountplus.com/sports/"
+        }
+      ],
+      "broadcastLeads": [
+        {
+          "country": "UK",
+          "service": "TNT Sports",
+          "verified": false,
+          "basis": "matched-tv-listing",
+          "sourceUrl": "https://www.live-footballontv.com/",
+          "note": "Individual teams, local date and kickoff matched a published UK TV fixture guide; check provider availability.",
+          "watchUrl": "https://www.tntsports.co.uk/",
+          "programmeTitle": "Arsenal v Sabah FC",
+          "programmeStart": "2027-01-27T20:00:00Z"
+        },
+        {
+          "country": "UK",
+          "service": "HBO Max",
+          "verified": false,
+          "basis": "matched-tv-listing",
+          "sourceUrl": "https://www.live-footballontv.com/",
+          "note": "Individual teams, local date and kickoff matched a published UK TV fixture guide; check provider availability.",
+          "watchUrl": "https://www.hbomax.com/",
+          "programmeTitle": "Arsenal v Sabah FC",
+          "programmeStart": "2027-01-27T20:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "espn:soccer/uefa.champions:401915347",
+      "sport": "Football",
+      "competition": "Champions League",
+      "title": "Fenerbahce at Atlético Madrid",
+      "homeTeam": "Atlético Madrid",
+      "awayTeam": "Fenerbahce",
+      "start": "2027-01-27T20:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=20270127&limit=300",
+      "broadcasts": [
+        {
+          "country": "US",
+          "service": "Paramount+",
+          "verified": true,
+          "basis": "official-league-wide-coverage",
+          "sourceUrl": "https://www.paramountplus.com/sneak-peak/uefa-champions-league-schedule/",
+          "note": "Every UEFA Champions League match streams on Paramount+ in the US.",
+          "watchUrl": "https://www.paramountplus.com/sports/"
+        }
+      ],
+      "broadcastLeads": [
+        {
+          "country": "UK",
+          "service": "TNT Sports",
+          "verified": false,
+          "basis": "matched-tv-listing",
+          "sourceUrl": "https://www.live-footballontv.com/",
+          "note": "Individual teams, local date and kickoff matched a published UK TV fixture guide; check provider availability.",
+          "watchUrl": "https://www.tntsports.co.uk/",
+          "programmeTitle": "Atlético Madrid v Fenerbahce",
+          "programmeStart": "2027-01-27T20:00:00Z"
+        },
+        {
+          "country": "UK",
+          "service": "HBO Max",
+          "verified": false,
+          "basis": "matched-tv-listing",
+          "sourceUrl": "https://www.live-footballontv.com/",
+          "note": "Individual teams, local date and kickoff matched a published UK TV fixture guide; check provider availability.",
+          "watchUrl": "https://www.hbomax.com/",
+          "programmeTitle": "Atlético Madrid v Fenerbahce",
+          "programmeStart": "2027-01-27T20:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "espn:soccer/uefa.champions:401915348",
+      "sport": "Football",
+      "competition": "Champions League",
+      "title": "Real Betis at Bayern Munich",
+      "homeTeam": "Bayern Munich",
+      "awayTeam": "Real Betis",
+      "start": "2027-01-27T20:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=20270127&limit=300",
+      "broadcasts": [
+        {
+          "country": "US",
+          "service": "Paramount+",
+          "verified": true,
+          "basis": "official-league-wide-coverage",
+          "sourceUrl": "https://www.paramountplus.com/sneak-peak/uefa-champions-league-schedule/",
+          "note": "Every UEFA Champions League match streams on Paramount+ in the US.",
+          "watchUrl": "https://www.paramountplus.com/sports/"
+        }
+      ],
+      "broadcastLeads": [
+        {
+          "country": "UK",
+          "service": "TNT Sports",
+          "verified": false,
+          "basis": "matched-tv-listing",
+          "sourceUrl": "https://www.live-footballontv.com/",
+          "note": "Individual teams, local date and kickoff matched a published UK TV fixture guide; check provider availability.",
+          "watchUrl": "https://www.tntsports.co.uk/",
+          "programmeTitle": "Bayern Munich v Real Betis",
+          "programmeStart": "2027-01-27T20:00:00Z"
+        },
+        {
+          "country": "UK",
+          "service": "HBO Max",
+          "verified": false,
+          "basis": "matched-tv-listing",
+          "sourceUrl": "https://www.live-footballontv.com/",
+          "note": "Individual teams, local date and kickoff matched a published UK TV fixture guide; check provider availability.",
+          "watchUrl": "https://www.hbomax.com/",
+          "programmeTitle": "Bayern Munich v Real Betis",
+          "programmeStart": "2027-01-27T20:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "espn:soccer/uefa.champions:401915349",
+      "sport": "Football",
+      "competition": "Champions League",
+      "title": "Manchester United at Villarreal",
+      "homeTeam": "Villarreal",
+      "awayTeam": "Manchester United",
+      "start": "2027-01-27T20:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=20270127&limit=300",
+      "broadcasts": [
+        {
+          "country": "US",
+          "service": "Paramount+",
+          "verified": true,
+          "basis": "official-league-wide-coverage",
+          "sourceUrl": "https://www.paramountplus.com/sneak-peak/uefa-champions-league-schedule/",
+          "note": "Every UEFA Champions League match streams on Paramount+ in the US.",
+          "watchUrl": "https://www.paramountplus.com/sports/"
+        }
+      ],
+      "broadcastLeads": [
+        {
+          "country": "UK",
+          "service": "TNT Sports",
+          "verified": false,
+          "basis": "matched-tv-listing",
+          "sourceUrl": "https://www.live-footballontv.com/",
+          "note": "Individual teams, local date and kickoff matched a published UK TV fixture guide; check provider availability.",
+          "watchUrl": "https://www.tntsports.co.uk/",
+          "programmeTitle": "Villarreal v Manchester United",
+          "programmeStart": "2027-01-27T20:00:00Z"
+        },
+        {
+          "country": "UK",
+          "service": "HBO Max",
+          "verified": false,
+          "basis": "matched-tv-listing",
+          "sourceUrl": "https://www.live-footballontv.com/",
+          "note": "Individual teams, local date and kickoff matched a published UK TV fixture guide; check provider availability.",
+          "watchUrl": "https://www.hbomax.com/",
+          "programmeTitle": "Villarreal v Manchester United",
+          "programmeStart": "2027-01-27T20:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "espn:soccer/uefa.champions:401915350",
+      "sport": "Football",
+      "competition": "Champions League",
+      "title": "VfB Stuttgart at PSV Eindhoven",
+      "homeTeam": "PSV Eindhoven",
+      "awayTeam": "VfB Stuttgart",
+      "start": "2027-01-27T20:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=20270127&limit=300",
+      "broadcasts": [
+        {
+          "country": "US",
+          "service": "Paramount+",
+          "verified": true,
+          "basis": "official-league-wide-coverage",
+          "sourceUrl": "https://www.paramountplus.com/sneak-peak/uefa-champions-league-schedule/",
+          "note": "Every UEFA Champions League match streams on Paramount+ in the US.",
+          "watchUrl": "https://www.paramountplus.com/sports/"
+        }
+      ],
+      "broadcastLeads": [
+        {
+          "country": "UK",
+          "service": "TNT Sports",
+          "verified": false,
+          "basis": "matched-tv-listing",
+          "sourceUrl": "https://www.live-footballontv.com/",
+          "note": "Individual teams, local date and kickoff matched a published UK TV fixture guide; check provider availability.",
+          "watchUrl": "https://www.tntsports.co.uk/",
+          "programmeTitle": "PSV Eindhoven v VfB Stuttgart",
+          "programmeStart": "2027-01-27T20:00:00Z"
+        },
+        {
+          "country": "UK",
+          "service": "HBO Max",
+          "verified": false,
+          "basis": "matched-tv-listing",
+          "sourceUrl": "https://www.live-footballontv.com/",
+          "note": "Individual teams, local date and kickoff matched a published UK TV fixture guide; check provider availability.",
+          "watchUrl": "https://www.hbomax.com/",
+          "programmeTitle": "PSV Eindhoven v VfB Stuttgart",
+          "programmeStart": "2027-01-27T20:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "espn:soccer/uefa.champions:401915351",
+      "sport": "Football",
+      "competition": "Champions League",
+      "title": "Aston Villa at Slavia Prague",
+      "homeTeam": "Slavia Prague",
+      "awayTeam": "Aston Villa",
+      "start": "2027-01-27T20:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=20270127&limit=300",
+      "broadcasts": [
+        {
+          "country": "US",
+          "service": "Paramount+",
+          "verified": true,
+          "basis": "official-league-wide-coverage",
+          "sourceUrl": "https://www.paramountplus.com/sneak-peak/uefa-champions-league-schedule/",
+          "note": "Every UEFA Champions League match streams on Paramount+ in the US.",
+          "watchUrl": "https://www.paramountplus.com/sports/"
+        }
+      ],
+      "broadcastLeads": [
+        {
+          "country": "UK",
+          "service": "TNT Sports",
+          "verified": false,
+          "basis": "matched-tv-listing",
+          "sourceUrl": "https://www.live-footballontv.com/",
+          "note": "Individual teams, local date and kickoff matched a published UK TV fixture guide; check provider availability.",
+          "watchUrl": "https://www.tntsports.co.uk/",
+          "programmeTitle": "Slavia Prague v Aston Villa",
+          "programmeStart": "2027-01-27T20:00:00Z"
+        },
+        {
+          "country": "UK",
+          "service": "HBO Max",
+          "verified": false,
+          "basis": "matched-tv-listing",
+          "sourceUrl": "https://www.live-footballontv.com/",
+          "note": "Individual teams, local date and kickoff matched a published UK TV fixture guide; check provider availability.",
+          "watchUrl": "https://www.hbomax.com/",
+          "programmeTitle": "Slavia Prague v Aston Villa",
+          "programmeStart": "2027-01-27T20:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "espn:soccer/uefa.champions:401915352",
+      "sport": "Football",
+      "competition": "Champions League",
+      "title": "Sporting CP at Manchester City",
+      "homeTeam": "Manchester City",
+      "awayTeam": "Sporting CP",
+      "start": "2027-01-27T20:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=20270127&limit=300",
+      "broadcasts": [
+        {
+          "country": "US",
+          "service": "Paramount+",
+          "verified": true,
+          "basis": "official-league-wide-coverage",
+          "sourceUrl": "https://www.paramountplus.com/sneak-peak/uefa-champions-league-schedule/",
+          "note": "Every UEFA Champions League match streams on Paramount+ in the US.",
+          "watchUrl": "https://www.paramountplus.com/sports/"
+        }
+      ],
+      "broadcastLeads": [
+        {
+          "country": "UK",
+          "service": "TNT Sports",
+          "verified": false,
+          "basis": "matched-tv-listing",
+          "sourceUrl": "https://www.live-footballontv.com/",
+          "note": "Individual teams, local date and kickoff matched a published UK TV fixture guide; check provider availability.",
+          "watchUrl": "https://www.tntsports.co.uk/",
+          "programmeTitle": "Manchester City v Sporting CP",
+          "programmeStart": "2027-01-27T20:00:00Z"
+        },
+        {
+          "country": "UK",
+          "service": "HBO Max",
+          "verified": false,
+          "basis": "matched-tv-listing",
+          "sourceUrl": "https://www.live-footballontv.com/",
+          "note": "Individual teams, local date and kickoff matched a published UK TV fixture guide; check provider availability.",
+          "watchUrl": "https://www.hbomax.com/",
+          "programmeTitle": "Manchester City v Sporting CP",
+          "programmeStart": "2027-01-27T20:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "espn:soccer/uefa.champions:401915353",
+      "sport": "Football",
+      "competition": "Champions League",
+      "title": "Lens at Liverpool",
+      "homeTeam": "Liverpool",
+      "awayTeam": "Lens",
+      "start": "2027-01-27T20:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=20270127&limit=300",
+      "broadcasts": [
+        {
+          "country": "US",
+          "service": "Paramount+",
+          "verified": true,
+          "basis": "official-league-wide-coverage",
+          "sourceUrl": "https://www.paramountplus.com/sneak-peak/uefa-champions-league-schedule/",
+          "note": "Every UEFA Champions League match streams on Paramount+ in the US.",
+          "watchUrl": "https://www.paramountplus.com/sports/"
+        }
+      ],
+      "broadcastLeads": [
+        {
+          "country": "UK",
+          "service": "TNT Sports",
+          "verified": false,
+          "basis": "matched-tv-listing",
+          "sourceUrl": "https://www.live-footballontv.com/",
+          "note": "Individual teams, local date and kickoff matched a published UK TV fixture guide; check provider availability.",
+          "watchUrl": "https://www.tntsports.co.uk/",
+          "programmeTitle": "Liverpool v RC Lens",
+          "programmeStart": "2027-01-27T20:00:00Z"
+        },
+        {
+          "country": "UK",
+          "service": "HBO Max",
+          "verified": false,
+          "basis": "matched-tv-listing",
+          "sourceUrl": "https://www.live-footballontv.com/",
+          "note": "Individual teams, local date and kickoff matched a published UK TV fixture guide; check provider availability.",
+          "watchUrl": "https://www.hbomax.com/",
+          "programmeTitle": "Liverpool v RC Lens",
+          "programmeStart": "2027-01-27T20:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "espn:soccer/uefa.champions:401915354",
+      "sport": "Football",
+      "competition": "Champions League",
+      "title": "Lille at AS Roma",
+      "homeTeam": "AS Roma",
+      "awayTeam": "Lille",
+      "start": "2027-01-27T20:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=20270127&limit=300",
+      "broadcasts": [
+        {
+          "country": "US",
+          "service": "Paramount+",
+          "verified": true,
+          "basis": "official-league-wide-coverage",
+          "sourceUrl": "https://www.paramountplus.com/sneak-peak/uefa-champions-league-schedule/",
+          "note": "Every UEFA Champions League match streams on Paramount+ in the US.",
+          "watchUrl": "https://www.paramountplus.com/sports/"
+        }
+      ],
+      "broadcastLeads": [
+        {
+          "country": "UK",
+          "service": "TNT Sports",
+          "verified": false,
+          "basis": "matched-tv-listing",
+          "sourceUrl": "https://www.live-footballontv.com/",
+          "note": "Individual teams, local date and kickoff matched a published UK TV fixture guide; check provider availability.",
+          "watchUrl": "https://www.tntsports.co.uk/",
+          "programmeTitle": "Roma v Lille",
+          "programmeStart": "2027-01-27T20:00:00Z"
+        },
+        {
+          "country": "UK",
+          "service": "HBO Max",
+          "verified": false,
+          "basis": "matched-tv-listing",
+          "sourceUrl": "https://www.live-footballontv.com/",
+          "note": "Individual teams, local date and kickoff matched a published UK TV fixture guide; check provider availability.",
+          "watchUrl": "https://www.hbomax.com/",
+          "programmeTitle": "Roma v Lille",
+          "programmeStart": "2027-01-27T20:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "espn:soccer/uefa.champions:401915355",
+      "sport": "Football",
+      "competition": "Champions League",
+      "title": "FC Porto at LASK Linz",
+      "homeTeam": "LASK Linz",
+      "awayTeam": "FC Porto",
+      "start": "2027-01-27T20:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=20270127&limit=300",
+      "broadcasts": [
+        {
+          "country": "US",
+          "service": "Paramount+",
+          "verified": true,
+          "basis": "official-league-wide-coverage",
+          "sourceUrl": "https://www.paramountplus.com/sneak-peak/uefa-champions-league-schedule/",
+          "note": "Every UEFA Champions League match streams on Paramount+ in the US.",
+          "watchUrl": "https://www.paramountplus.com/sports/"
+        }
+      ],
+      "broadcastLeads": [
+        {
+          "country": "UK",
+          "service": "TNT Sports",
+          "verified": false,
+          "basis": "matched-tv-listing",
+          "sourceUrl": "https://www.live-footballontv.com/",
+          "note": "Individual teams, local date and kickoff matched a published UK TV fixture guide; check provider availability.",
+          "watchUrl": "https://www.tntsports.co.uk/",
+          "programmeTitle": "LASK v FC Porto",
+          "programmeStart": "2027-01-27T20:00:00Z"
+        },
+        {
+          "country": "UK",
+          "service": "HBO Max",
+          "verified": false,
+          "basis": "matched-tv-listing",
+          "sourceUrl": "https://www.live-footballontv.com/",
+          "note": "Individual teams, local date and kickoff matched a published UK TV fixture guide; check provider availability.",
+          "watchUrl": "https://www.hbomax.com/",
+          "programmeTitle": "LASK v FC Porto",
+          "programmeStart": "2027-01-27T20:00:00Z"
         }
       ]
     }
