@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -9,8 +8,7 @@
 <style>
 :root{--paper:#f4ecdd;--cream:#fff9ed;--red:#a40c16;--ink:#251c18;--muted:#6b5b51;--line:#cbb9a5;--gold:#bd8e26}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:linear-gradient(90deg,#e4d7c5,#f4ecdd 8%,#f4ecdd 92%,#e4d7c5);color:var(--ink);font:15px/1.5 Georgia,'Times New Roman',serif}
+body{margin:0;background:linear-gradient(90deg,#e4d7c5,#f4ecdd 8%,#f4ecdd 92%,#e4d7c5);color:var(--ink);font:15px/1.5 Georgia,serif}
 button,input,select{font:inherit}
 button{cursor:pointer}
 button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -40,7 +38,7 @@ a{color:var(--red)}
 .services .choice{justify-content:flex-start;overflow-wrap:anywhere;min-width:0}
 .choice[aria-pressed=true],.toolbutton.active{background:var(--red);border-color:#800911;color:#fff8e9}
 .choice:hover,.toolbutton:hover{border-color:var(--red)}
-.logo{width:23px;height:23px;flex:none;border:1px solid #c4ad98;background:#fffaf2;border-radius:3px;display:grid;place-items:center;overflow:hidden;font:900 10px Arial,sans-serif}
+.logo{width:23px;height:23px;flex:none;border:1px solid #c4ad98;background:#fffaf2;border-radius:3px;display:grid;place-items:center;overflow:hidden;font:900 10px Arial,sans-serif;color:var(--ink)}
 .logo img{width:18px;height:18px;object-fit:contain}
 .logo img+span{display:none}
 .logo img[hidden]{display:none}
@@ -67,7 +65,6 @@ a{color:var(--red)}
 .dayhead{background:var(--red);color:#fff4e5;display:flex;justify-content:space-between;gap:9px;align-items:center;padding:11px 14px;font:800 14px Georgia,serif}
 .dayhead small{font:11px Arial,sans-serif}
 .game{position:relative;display:grid;grid-template-columns:52px 36px minmax(0,1fr);gap:11px;padding:14px 12px;border-top:1px solid #e0d1be}
-.game:first-of-type{border-top:0}
 .game:before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--sport-color,var(--red))}
 .time{padding-top:6px;color:var(--red);font:800 13px Arial,sans-serif}
 .sporttile{width:35px;height:35px;border:1px solid #cdb49c;background:#f1e5d5;display:grid;place-items:center;font-size:20px}
@@ -79,13 +76,15 @@ a{color:var(--red)}
 .tag.lead{background:#f5e9ce;border-color:#cbb189;color:#705321}
 .tag.conditional{opacity:.72}
 .tag .logo{width:22px;height:22px}
-.tag .logo img{width:16px;height:16px}
 .tag small{display:block;font-size:9px}
 .links a{border:1px solid #cab4a0;background:#f0e4d6;padding:5px 8px;text-decoration:none;font:11px Arial,sans-serif}
 .footnote{font:11px/1.4 Arial,sans-serif;color:var(--muted);margin-top:6px}
 .empty{padding:22px;text-align:center;background:#f3e9db;color:var(--muted);font:13px Arial,sans-serif;margin:9px}
 .explain{padding:0 20px 18px;font:11px/1.5 Arial,sans-serif;color:var(--muted)}
 footer{margin-top:24px;padding-top:15px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font:10px Arial,sans-serif;letter-spacing:1px}
+.regionheading{font:800 11px Arial,sans-serif;letter-spacing:1px;color:var(--red);border-bottom:1px solid var(--line);padding:8px 0;margin-top:14px}
+.regioncount{float:right;color:var(--muted);font-size:10px;letter-spacing:0}
+hr{border:0;border-top:1px solid var(--line);margin:16px 0}
 @media(max-width:900px){
 .workspace{grid-template-columns:1fr}
 .settings{position:static;max-height:none;overflow:visible;grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -106,7 +105,6 @@ body{background:var(--paper)}
 .rule{border-top-width:4px;font-size:8px;letter-spacing:0;gap:7px;padding:6px 2px}
 .deck{max-width:330px;margin-top:9px;font-size:12px;line-height:1.35}
 .mobile-toggle{display:flex;width:100%;justify-content:space-between;align-items:center;padding:12px 14px;margin:0 0 12px;border:2px solid #8e111a;background:var(--red);color:#fffaf0;text-align:left;font:800 13px Arial,sans-serif}
-.mobile-toggle .arrow{font-size:18px}
 .workspace{display:flex;flex-direction:column;gap:12px}
 .settings{display:none;width:100%;padding:0}
 .settings.open{display:grid;grid-template-columns:1fr;gap:10px}
@@ -150,7 +148,7 @@ body{background:var(--paper)}
 <span class="microcaps">THE LIVE SPORTS DIRECTORY</span>
 <span class="microcaps">UK + USA · 2026</span>
 </header>
-<section class="hero" aria-labelledby="site-title">
+<section class="hero">
 <div class="kicker">
 <span>EST. 2026</span>
 <span>THE INDEPENDENT GUIDE TO LIVE SPORT</span>
@@ -158,7 +156,7 @@ body{background:var(--paper)}
 </div>
 <div class="masthead">
 <div class="sportsline"><span class="star">★</span><span>SPORTS</span><span class="star">★</span></div>
-<h1 id="site-title">ALMANAC</h1>
+<h1>ALMANAC</h1>
 </div>
 <div class="rule">
 <span>THE NEXT 30 DAYS</span><b>✦</b>
@@ -166,18 +164,21 @@ body{background:var(--paper)}
 </div>
 <p class="deck">Every fixture. Every channel. The games worth watching, organised around what you already have.</p>
 </section>
-
 <button id="mobileToggle" class="mobile-toggle" type="button" aria-expanded="false" aria-controls="settings">
 <span id="mobileToggleText">⚙ Choose subscriptions & filters</span>
-<span class="arrow" aria-hidden="true">⌄</span>
+<span class="arrow">⌄</span>
 </button>
-
 <div class="workspace">
-<aside id="settings" class="settings" aria-label="Preferences">
+<aside id="settings" class="settings">
 <section class="panel">
 <div class="step">01 / YOUR REGION</div>
-<h2>Where are you watching?</h2>
+<h2>Your home country</h2>
+<p class="hint">Sets your default timezone without restricting your subscriptions.</p>
 <div class="choices" id="countries"></div>
+<hr>
+<h2>Broadcast regions</h2>
+<p class="hint">Choose both countries if you have UK and US subscriptions.</p>
+<div class="choices" id="regions"></div>
 </section>
 <section class="panel">
 <div class="step">02 / CHOOSE SPORTS</div>
@@ -191,24 +192,26 @@ body{background:var(--paper)}
 </section>
 <section class="panel">
 <div class="step">04 / STREAMING & TV</div>
-<div class="panelhead"><h2>Your subscriptions</h2><span class="count" id="serviceCount">0 selected</span></div>
-<p class="hint">Select what you have. Matches on other services will be hidden.</p>
-<div class="choices services" id="services"></div>
+<div class="panelhead">
+<h2>Your subscriptions</h2>
+<span class="count" id="serviceCount">0 selected</span>
+</div>
+<p class="hint">Combine subscriptions from different countries in one calendar.</p>
+<div id="services"></div>
 <div class="actions">
 <button type="button" id="save" class="primary">Save choices</button>
 <button type="button" id="clear" class="toolbutton">Clear</button>
 <button type="button" id="reset" class="toolbutton">Reset all</button>
 </div>
-<p class="notice" id="selectionNote">Select a service to personalise your calendar.</p>
+<p class="notice" id="selectionNote">Select your subscriptions.</p>
 <span class="hint" id="message" role="status"></span>
 </section>
 </aside>
-
-<section class="panel calendarpanel" aria-labelledby="calendarTitle">
+<section class="panel calendarpanel">
 <div class="calendarhead">
 <div class="step">YOUR PERSONALISED LINEUP</div>
-<h2 id="calendarTitle">The next 30 days ↗</h2>
-<p class="hint">Game times and viewing services, matched to your subscriptions.</p>
+<h2>The next 30 days ↗</h2>
+<p class="hint">Your subscriptions. Your sports. Across countries.</p>
 <div class="toolbar" id="filters">
 <button class="toolbutton" type="button" data-filter="mine">✦ My subscriptions</button>
 <button class="toolbutton" type="button" data-filter="confirmed">✓ Confirmed only</button>
@@ -218,7 +221,7 @@ body{background:var(--paper)}
 <div class="toolbar">
 <label class="step" for="timezone">TIMEZONE</label>
 <select id="timezone">
-<option value="auto">My country</option>
+<option value="auto">My home country</option>
 <option value="Europe/London">UK</option>
 <option value="America/New_York">US Eastern</option>
 <option value="America/Los_Angeles">US Pacific</option>
@@ -230,17 +233,22 @@ body{background:var(--paper)}
 <div class="stats" id="stats" aria-live="polite"></div>
 </div>
 <div class="calendar" id="calendar" aria-live="polite"><div class="empty">Loading fixtures…</div></div>
-<p class="explain">A confirmed league-wide agreement is not always a match-specific listing. Blackouts, add-ons and rights changes may apply. Official watch links often lead to a service homepage rather than a specific stream.</p>
+<p class="explain">Broadcast regions and display timezone are independent. League rights do not always guarantee individual match availability. Blackouts, regional restrictions, add-ons and rights changes may apply.</p>
 </section>
 </div>
 <footer>SPORTS ALMANAC · BUILT FOR SPORTS FANS · YOUR PREFERENCES STAY ON YOUR DEVICE</footer>
 </main>
-
 <script>
 (()=>{
 'use strict';
+
 const $=id=>document.getElementById(id);
-const KEY='sports-almanac-v6-preferences';
+const KEY='sports-almanac-v7-preferences';
+const REGIONS=['UK','US'];
+const FLAGS={UK:'🇬🇧',US:'🇺🇸'};
+const REGION_NAMES={UK:'United Kingdom',US:'United States'};
+const ZONES=['auto','Europe/London','America/New_York','America/Los_Angeles','UTC'];
+
 const CATALOG={
 'Football':['Premier League','Champions League','Europa League','MLS','La Liga','Bundesliga','Serie A','WSL','Women’s Champions League','UEFA Nations League'],
 'Basketball':['NBA','WNBA'],
@@ -248,48 +256,96 @@ const CATALOG={
 'American football':['NFL'],
 'Ice hockey':['NHL']
 };
+
 const EMOJI={'Football':'⚽','Basketball':'🏀','Baseball':'⚾','American football':'🏈','Ice hockey':'🏒'};
 const COLORS={'Football':'#43845a','Basketball':'#db7c44','Baseball':'#9f6753','American football':'#8161ac','Ice hockey':'#6b9fbd'};
+
 const OPTIONS={
 UK:['Prime Video','Apple TV','Netflix','Disney+','DAZN','NBA League Pass','WNBA League Pass','MLB.TV','NFL Game Pass','NHL.TV','Sky Sports','NOW','TNT Sports','HBO Max','Premier Sports','BBC iPlayer','ITVX','Channel 4','Channel 5','YouTube','FIFA+','LaLigaTV'],
 US:['Prime Video','Apple TV','Netflix','Disney+','Paramount+','Peacock','ESPN+','ESPN','ESPN2','DAZN','NBA League Pass','WNBA League Pass','MLB.TV','NFL+','NFL Sunday Ticket','FOX One','YouTube TV','Hulu + Live TV','Fubo','HBO Max','Fandango','YouTube','ABC','CBS','FOX','NBC','TNT','TBS','FS1','FS2','USA Network','CBS Sports Network','NBA TV','NFL Network','MLB Network','NHL Network','The CW','NBCSN','FIFA+']
 };
+
 const DOMAINS={
 'Prime Video':'primevideo.com','Apple TV':'apple.com','Netflix':'netflix.com','Disney+':'disneyplus.com','DAZN':'dazn.com','NBA League Pass':'nba.com','WNBA League Pass':'wnba.com','MLB.TV':'mlb.com','NFL Game Pass':'dazn.com','NHL.TV':'nhl.com','Sky Sports':'skysports.com','NOW':'nowtv.com','TNT Sports':'tntsports.co.uk','HBO Max':'hbomax.com','Premier Sports':'premiersports.com','BBC iPlayer':'bbc.co.uk','ITVX':'itv.com','Channel 4':'channel4.com','Channel 5':'channel5.com','YouTube':'youtube.com','Paramount+':'paramountplus.com','Peacock':'peacocktv.com','ESPN+':'espn.com','ESPN':'espn.com','ESPN2':'espn.com','NFL+':'nfl.com','NFL Sunday Ticket':'youtube.com','FOX One':'fox.com','YouTube TV':'youtube.com','Hulu + Live TV':'hulu.com','Fubo':'fubo.tv','Fandango':'fandango.com','ABC':'abc.com','CBS':'cbs.com','FOX':'fox.com','NBC':'nbc.com','TNT':'tntdrama.com','TBS':'tbs.com','FS1':'foxsports.com','FS2':'foxsports.com','USA Network':'usanetwork.com','CBS Sports Network':'cbssports.com','NBA TV':'nba.com','NFL Network':'nfl.com','MLB Network':'mlb.com','NHL Network':'nhl.com','The CW':'cwtv.com','NBCSN':'nbcsports.com','FIFA+':'fifa.com','LaLigaTV':'laliga.com'
 };
+
 const WATCH={
 'Apple TV':'https://tv.apple.com/sports',
 'NBA League Pass':'https://www.nba.com/games',
 'WNBA League Pass':'https://www.wnba.com/schedule',
 'MLB.TV':'https://www.mlb.com/live-stream-games/',
 'NFL Game Pass':'https://www.dazn.com/en-GB/',
-'NHL.TV':'https://www.dazn.com/en-GB/',
 'Prime Video':'https://www.primevideo.com/',
 'Disney+':'https://www.disneyplus.com/',
 'ESPN+':'https://www.espn.com/watch/',
 'BBC iPlayer':'https://www.bbc.co.uk/iplayer',
 'ITVX':'https://www.itv.com/watch',
 'Channel 5':'https://www.channel5.com/',
-'NOW':'https://www.nowtv.com/watch-sky-sports-online'
+'NOW':'https://www.nowtv.com/watch-sky-sports-online',
+'Peacock':'https://www.peacocktv.com/'
 };
+
+const REGIONAL_WATCH={
+'UK::Prime Video':'https://www.amazon.co.uk/gp/video/storefront',
+'US::Prime Video':'https://www.amazon.com/gp/video/storefront',
+'UK::DAZN':'https://www.dazn.com/en-GB/',
+'US::DAZN':'https://www.dazn.com/en-US/',
+'UK::NHL.TV':'https://www.dazn.com/en-GB/'
+};
+
 const allLeagues=()=>Object.values(CATALOG).flat();
-const defaults=()=>({country:'UK',sports:Object.keys(CATALOG),leagues:allLeagues(),services:[],includeConditional:false});
+const key=(country,service)=>country+'::'+service;
+const regionOf=k=>k.split('::')[0];
+const serviceOf=k=>k.split('::').slice(1).join('::');
+const label=k=>FLAGS[regionOf(k)]+' '+serviceOf(k);
+
+const defaults=()=>({
+country:'UK',
+regions:['UK'],
+timezone:'auto',
+sports:Object.keys(CATALOG),
+leagues:allLeagues(),
+services:[],
+includeConditional:false
+});
+
 let prefs=defaults(),games=[],updated='',loaded=false,error='',filter='all';
+
 try{
-let raw=localStorage.getItem(KEY)||localStorage.getItem('sports-almanac-v4-preferences')||localStorage.getItem('sports-almanac-v2-preferences');
+const raw=localStorage.getItem(KEY)||
+localStorage.getItem('sports-almanac-v6-preferences')||
+localStorage.getItem('sports-almanac-v4-preferences')||
+localStorage.getItem('sports-almanac-v2-preferences');
+
 if(raw){
-let p=JSON.parse(raw);
-if(p.country==='UK'||p.country==='US'){
-prefs.country=p.country;
+const p=JSON.parse(raw);
+if(REGIONS.includes(p.country))prefs.country=p.country;
+prefs.regions=Array.isArray(p.regions)?[...new Set(p.regions.filter(x=>REGIONS.includes(x)))]:[prefs.country];
+if(!prefs.regions.length)prefs.regions=[prefs.country];
+prefs.timezone=ZONES.includes(p.timezone)?p.timezone:'auto';
 prefs.sports=Array.isArray(p.sports)?p.sports.filter(x=>Object.hasOwn(CATALOG,x)):prefs.sports;
 prefs.leagues=Array.isArray(p.leagues)?p.leagues.filter(x=>allLeagues().includes(x)):prefs.leagues;
-prefs.services=Array.isArray(p.services)?[...new Set(p.services.filter(x=>typeof x==='string'))]:[];
+prefs.services=Array.isArray(p.services)?[...new Set(p.services.filter(x=>typeof x==='string'&&x.trim()).map(x=>x.includes('::')?x:key(prefs.country,x)).filter(x=>REGIONS.includes(regionOf(x))))]:[];
 prefs.includeConditional=p.includeConditional===true;
 }
-}
 }catch{}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(prefs));return true}catch{return false}};
+
+const save=()=>{
+try{localStorage.setItem(KEY,JSON.stringify(prefs));return true}
+catch{return false}
+};
+
 const toggle=(xs,x)=>xs.includes(x)?xs.filter(y=>y!==x):[...xs,x];
+const activeServices=()=>prefs.services.filter(x=>prefs.regions.includes(regionOf(x)));
+
+function add(parent,tag,txt,cls){
+const e=document.createElement(tag);
+e.textContent=txt;
+if(cls)e.className=cls;
+parent.append(e);
+return e;
+}
+
 function logo(name){
 const box=document.createElement('span');
 box.className='logo';
@@ -306,35 +362,100 @@ box.append(im);
 box.append(initial);
 return box;
 }
+
 function buttons(id,names,selected,change){
 const el=$(id);
 el.replaceChildren();
 for(const name of names){
-const btn=document.createElement('button');
+const btn=add(el,'button','','choice');
 btn.type='button';
-btn.className='choice';
 btn.setAttribute('aria-pressed',String(selected.includes(name)));
-if(id==='sports'){
-const i=document.createElement('span');
-i.textContent=EMOJI[name]||'🏆';
-btn.append(i);
-}
-if(id==='services')btn.append(logo(name));
-const lbl=document.createElement('span');
-lbl.textContent=name;
-btn.append(lbl);
+if(id==='sports')add(btn,'span',EMOJI[name]||'🏆');
+add(btn,'span',id==='countries'||id==='regions'?FLAGS[name]+' '+name:name);
 btn.onclick=()=>change(name);
-el.append(btn);
 }
 }
-function services(){
-let names=new Set(OPTIONS[prefs.country]);
-for(const g of games)
-for(const e of [...(g.broadcasts||[]),...(g.broadcastLeads||[])])
-if(e.country===prefs.country&&e.service)names.add(e.service);
-prefs.services.forEach(x=>names.add(x));
+
+function rawEntries(g){
+return [
+...(Array.isArray(g.broadcastLeads)?g.broadcastLeads:[]),
+...(Array.isArray(g.broadcasts)?g.broadcasts:[])
+];
+}
+
+function servicesFor(country){
+const names=new Set(OPTIONS[country]||[]);
+for(const g of games){
+for(const e of rawEntries(g)){
+if(e&&e.country===country&&e.service)names.add(e.service);
+}
+}
+for(const k of prefs.services){
+if(regionOf(k)===country)names.add(serviceOf(k));
+}
 return [...names];
 }
+
+function renderServices(){
+const root=$('services');
+root.replaceChildren();
+for(const country of REGIONS){
+if(!prefs.regions.includes(country))continue;
+const heading=add(root,'div',FLAGS[country]+' '+REGION_NAMES[country],'regionheading');
+add(heading,'span',prefs.services.filter(k=>regionOf(k)===country).length+' selected','regioncount');
+const grid=add(root,'div','','choices services');
+for(const name of servicesFor(country)){
+const k=key(country,name);
+const btn=add(grid,'button','','choice');
+btn.type='button';
+btn.setAttribute('aria-pressed',String(prefs.services.includes(k)));
+btn.append(logo(name));
+add(btn,'span',name);
+btn.onclick=()=>{
+prefs.services=toggle(prefs.services,k);
+save();
+controls();
+setFilter(activeServices().length?'mine':'all');
+};
+}
+}
+}
+
+function controls(){
+buttons('countries',REGIONS,[prefs.country],x=>{
+prefs.country=x;
+save();controls();draw();
+});
+
+buttons('regions',REGIONS,prefs.regions,x=>{
+const next=toggle(prefs.regions,x);
+if(!next.length){
+$('message').textContent='Keep at least one broadcast region enabled.';
+return;
+}
+prefs.regions=next;
+$('message').textContent='';
+save();controls();
+setFilter(activeServices().length?'mine':'all');
+});
+
+buttons('sports',Object.keys(CATALOG),prefs.sports,x=>{
+prefs.sports=toggle(prefs.sports,x);
+save();controls();draw();
+});
+
+buttons('leagues',prefs.sports.flatMap(x=>CATALOG[x]||[]),prefs.leagues,x=>{
+prefs.leagues=toggle(prefs.leagues,x);
+save();controls();draw();
+});
+
+renderServices();
+const selected=activeServices();
+$('serviceCount').textContent=selected.length+' selected';
+$('mobileToggleText').textContent=selected.length?'⚙ Subscriptions ('+selected.length+' selected) · Edit filters':'⚙ Choose subscriptions & filters';
+$('selectionNote').textContent=selected.length?'Showing matches on: '+selected.map(label).join(', ')+'.':'Select a service to personalise your calendar.';
+}
+
 function setFilter(v){
 filter=v;
 document.querySelectorAll('[data-filter]').forEach(b=>{
@@ -343,61 +464,56 @@ b.setAttribute('aria-pressed',String(b.dataset.filter===v));
 });
 draw();
 }
-function controls(){
-buttons('countries',['UK','US'],[prefs.country],x=>{
-if(x===prefs.country)return;
-prefs.country=x;
-prefs.services=[];
-save();
-setFilter('all');
-controls();
-});
-buttons('sports',Object.keys(CATALOG),prefs.sports,x=>{
-prefs.sports=toggle(prefs.sports,x);
-save();controls();draw();
-});
-buttons('leagues',prefs.sports.flatMap(x=>CATALOG[x]||[]),prefs.leagues,x=>{
-prefs.leagues=toggle(prefs.leagues,x);
-save();controls();draw();
-});
-buttons('services',services(),prefs.services,x=>{
-prefs.services=toggle(prefs.services,x);
-save();setFilter(prefs.services.length?'mine':'all');controls();
-});
-$('serviceCount').textContent=prefs.services.length+' selected';
-$('mobileToggleText').textContent=prefs.services.length?'⚙ Subscriptions ('+prefs.services.length+' selected) · Edit filters':'⚙ Choose subscriptions & filters';
-$('selectionNote').textContent=prefs.services.length?'Showing matches on: '+prefs.services.join(', ')+'.':'Select a service to personalise your calendar.';
-}
+
+const specific=e=>e.verified===true||[
+'matched-tv-listing',
+'event-schedule',
+'official-event-schedule',
+'official-exclusive-remainder',
+'official-channel-simulcast',
+'network-simulcast'
+].includes(e.basis);
+
+const rank=e=>e.verified===true?3:specific(e)?2:1;
+
 function entries(g){
 const m=new Map();
-for(const e of [...(g.broadcastLeads||[]),...(g.broadcasts||[])]){
-if(!e||e.country!==prefs.country||!e.service)continue;
-const old=m.get(e.service);
-if(!old||(e.verified===true&&old.verified!==true))m.set(e.service,e);
+for(const e of rawEntries(g)){
+if(!e||!e.service||!prefs.regions.includes(e.country))continue;
+const k=key(e.country,e.service);
+const old=m.get(k);
+if(!old||rank(e)>rank(old))m.set(k,e);
 }
 return [...m.values()];
 }
-const specific=e=>e.verified===true||['matched-tv-listing','event-schedule','official-event-schedule','official-exclusive-remainder','official-channel-simulcast','network-simulcast'].includes(e.basis);
+
 function shown(g){
-return entries(g).filter(e=>(!prefs.services.length||prefs.services.includes(e.service))&&(filter!=='confirmed'||e.verified===true)&&(specific(e)||prefs.includeConditional));
+const selected=new Set(activeServices());
+return entries(g).filter(e=>
+(filter==='all'||selected.has(key(e.country,e.service)))&&
+(filter!=='confirmed'||e.verified===true)&&
+(specific(e)||prefs.includeConditional)
+);
 }
+
 function eligible(g,strict=false){
-return prefs.services.length&&entries(g).some(e=>prefs.services.includes(e.service)&&(strict?e.verified===true:(specific(e)||prefs.includeConditional)));
+const selected=new Set(activeServices());
+return entries(g).some(e=>
+selected.has(key(e.country,e.service))&&
+(strict?e.verified===true:specific(e)||prefs.includeConditional)
+);
 }
+
 function zone(){
-return $('timezone').value==='auto'?(prefs.country==='UK'?'Europe/London':'America/New_York'):$('timezone').value;
+return prefs.timezone==='auto'?(prefs.country==='UK'?'Europe/London':'America/New_York'):prefs.timezone;
 }
+
 function stamp(d,fmt){
 return new Intl.DateTimeFormat('en-GB',{timeZone:zone(),...fmt}).format(d);
 }
-function add(parent,tag,txt,cls){
-const e=document.createElement(tag);
-e.textContent=txt;
-if(cls)e.className=cls;
-parent.append(e);
-return e;
-}
+
 function link(parent,label,href){
+if(!href)return;
 try{
 const u=new URL(href);
 if(u.protocol!=='https:')return;
@@ -407,66 +523,146 @@ a.target='_blank';
 a.rel='noopener noreferrer';
 }catch{}
 }
+
 function renderGame(box,g){
-const d=new Date(g.start),el=document.createElement('article');
-el.className='game';
+const d=new Date(g.start);
+const el=add(box,'article','','game');
 el.style.setProperty('--sport-color',COLORS[g.sport]||'#b44');
+
 add(el,'div',stamp(d,{hour:'2-digit',minute:'2-digit',hourCycle:'h23'}),'time');
 add(el,'div',EMOJI[g.sport]||'🏆','sporttile');
-const main=document.createElement('div');
+
+const main=add(el,'div','');
 add(main,'div',g.title||'Fixture','gametitle');
 add(main,'div',(g.sport||'')+' / '+(g.competition||''),'meta');
+
 const es=shown(g);
+
 if(es.length){
-const tags=add(main,'div','','tags'),links=add(main,'div','','links');
+const tags=add(main,'div','','tags');
+const links=add(main,'div','','links');
+
 for(const e of es){
-const t=add(tags,'span','','tag '+(e.verified?'verified':specific(e)?'lead':'conditional'));
+const t=add(tags,'span','','tag '+(e.verified===true?'verified':specific(e)?'lead':'conditional'));
 t.append(logo(e.service));
-const name=add(t,'span',e.service);
-add(name,'small',e.verified?(e.basis==='official-league-wide-coverage'?'League rights':'Confirmed'):e.basis==='matched-tv-listing'?'TV guide listing':'Unverified');
-link(links,'Watch · '+e.service,e.watchUrl||WATCH[e.service]||('https://'+(DOMAINS[e.service]||'example.invalid')));
-if(e.sourceUrl)link(links,'Source',e.sourceUrl);
-if(e.note&&e.verified!==true)add(main,'p',e.service+': '+e.note,'footnote');
+
+const name=add(t,'span',FLAGS[e.country]+' '+e.service+' · '+e.country);
+
+const status=e.verified===true?
+(e.basis==='official-league-wide-coverage'?'League rights':'Confirmed'):
+e.basis==='matched-tv-listing'?'TV guide listing':
+specific(e)?'Event listing':'Unverified';
+
+add(name,'small',status);
+
+link(links,'Watch · '+e.service+' ('+e.country+')',
+e.watchUrl||
+REGIONAL_WATCH[key(e.country,e.service)]||
+WATCH[e.service]||
+(DOMAINS[e.service]?'https://'+DOMAINS[e.service]:null));
+
+if(e.sourceUrl)link(links,'Source · '+e.country,e.sourceUrl);
+if(e.note&&e.verified!==true)add(main,'p',e.service+' ('+e.country+'): '+e.note,'footnote');
 }
-}else add(main,'div','No matching service identified','meta');
+}else{
+add(main,'div','No matching service identified','meta');
+}
+
 if(g.fixtureSource){
 const row=add(main,'div','','links');
 link(row,'Fixture information',g.fixtureSource);
 }
-el.append(main);
-box.append(el);
 }
+
+function mergeFixtures(items){
+const map=new Map();
+const norm=x=>String(x||'').trim().toLowerCase();
+
+for(const g of items){
+if(!g||!Number.isFinite(Date.parse(g.start)))continue;
+
+const k=JSON.stringify([
+norm(g.sport),
+norm(g.competition),
+Date.parse(g.start),
+norm(g.homeTeam||g.title),
+norm(g.awayTeam)
+]);
+
+if(!map.has(k)){
+map.set(k,{
+...g,
+broadcasts:Array.isArray(g.broadcasts)?[...g.broadcasts]:[],
+broadcastLeads:Array.isArray(g.broadcastLeads)?[...g.broadcastLeads]:[]
+});
+}else{
+const old=map.get(k);
+old.broadcasts.push(...(Array.isArray(g.broadcasts)?g.broadcasts:[]));
+old.broadcastLeads.push(...(Array.isArray(g.broadcastLeads)?g.broadcastLeads:[]));
+if(!old.fixtureSource&&g.fixtureSource)old.fixtureSource=g.fixtureSource;
+}
+}
+return [...map.values()];
+}
+
 function draw(){
 const cal=$('calendar');
 cal.replaceChildren();
 $('stats').replaceChildren();
-if(!loaded){add(cal,'div','Loading fixtures…','empty');return;}
-if(error){add(cal,'div','Could not load sports-fixtures.json: '+error,'empty');return;}
-if(filter!=='all'&&!prefs.services.length){
-add(cal,'div','Choose your subscriptions using the filters button above.','empty');
+
+if(!loaded){
+add(cal,'div','Loading fixtures…','empty');
 return;
 }
-const now=Date.now(),q=$('search').value.toLowerCase().trim();
+
+if(error){
+add(cal,'div','Could not load sports-fixtures.json: '+error,'empty');
+return;
+}
+
+if(filter!=='all'&&!activeServices().length){
+add(cal,'div','Choose your subscriptions using the filters above.','empty');
+return;
+}
+
+const now=Date.now();
+const q=$('search').value.toLowerCase().trim();
+
 const found=games.filter(g=>{
 const t=Date.parse(g.start);
-return Number.isFinite(t)&&t>=now&&t<now+30*86400000&&prefs.sports.includes(g.sport)&&prefs.leagues.includes(g.competition)&&(!q||[g.title,g.homeTeam,g.awayTeam,g.sport,g.competition].some(x=>String(x||'').toLowerCase().includes(q)))&&(filter==='all'||eligible(g,filter==='confirmed'));
-}).sort((a,b)=>a.start.localeCompare(b.start));
-for(const s of [
+return Number.isFinite(t)&&
+t>=now&&t<now+30*86400000&&
+prefs.sports.includes(g.sport)&&
+prefs.leagues.includes(g.competition)&&
+(!q||[g.title,g.homeTeam,g.awayTeam,g.sport,g.competition].some(x=>String(x||'').toLowerCase().includes(q)))&&
+(filter==='all'||eligible(g,filter==='confirmed'));
+}).sort((a,b)=>Date.parse(a.start)-Date.parse(b.start));
+
+const stats=[
 found.length+' fixtures',
 found.filter(g=>shown(g).some(e=>e.verified===true)).length+' with confirmed coverage',
-updated?'Updated '+stamp(new Date(updated),{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):''
-]){
+prefs.regions.map(r=>FLAGS[r]+' '+r).join(' + '),
+zone().replaceAll('_',' '),
+updated&&Number.isFinite(Date.parse(updated))?'Updated '+stamp(new Date(updated),{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):''
+];
+
+for(const s of stats){
 if(s)add($('stats'),'span',s);
 }
+
 if(!found.length){
-add(cal,'div','No matches fit these filters. Try All fixtures or include unconfirmed rights.','empty');
+add(cal,'div','No matches fit these filters. Try All fixtures or check your subscription selections.','empty');
 return;
 }
-let key='',box;
+
+let previous='',box;
+
 for(const g of found){
-const d=new Date(g.start),date=stamp(d,{year:'numeric',month:'2-digit',day:'2-digit'});
-if(date!==key){
-key=date;
+const d=new Date(g.start);
+const date=stamp(d,{year:'numeric',month:'2-digit',day:'2-digit'});
+
+if(date!==previous){
+previous=date;
 box=add(cal,'section','','day');
 const head=add(box,'div',stamp(d,{weekday:'long',day:'numeric',month:'long'}),'dayhead');
 add(head,'small',date);
@@ -474,49 +670,81 @@ add(head,'small',date);
 renderGame(box,g);
 }
 }
+
 async function load(){
 loaded=false;
 draw();
+
 try{
 const r=await fetch('./sports-fixtures.json?v='+Date.now(),{cache:'no-store'});
 if(!r.ok)throw Error('HTTP '+r.status);
+
 const data=await r.json();
 if(!Array.isArray(data.items))throw Error('Missing items array');
-games=data.items;
+
+games=mergeFixtures(data.items);
 updated=data.updatedAt||'';
 error='';
 }catch(e){
 error=String(e.message||e);
 games=[];
 }
+
 loaded=true;
 controls();
 draw();
 }
+
 $('mobileToggle').onclick=()=>{
-const panel=$('settings');
-const open=panel.classList.toggle('open');
+const open=$('settings').classList.toggle('open');
 $('mobileToggle').setAttribute('aria-expanded',String(open));
 $('mobileToggle').querySelector('.arrow').textContent=open?'⌃':'⌄';
 };
+
 $('conditional').checked=prefs.includeConditional;
-$('conditional').onchange=e=>{prefs.includeConditional=e.target.checked;save();draw();};
-$('save').onclick=()=>{$('message').textContent=save()?'Saved on this device':'Could not save in this browser';};
-$('clear').onclick=()=>{prefs.services=[];save();setFilter('all');controls();};
+
+$('conditional').onchange=e=>{
+prefs.includeConditional=e.target.checked;
+save();draw();
+};
+
+$('save').onclick=()=>{
+$('message').textContent=save()?'Saved on this device':'Could not save in this browser';
+};
+
+$('clear').onclick=()=>{
+prefs.services=[];
+save();controls();setFilter('all');
+};
+
 $('reset').onclick=()=>{
 prefs=defaults();
 $('conditional').checked=false;
 $('search').value='';
 $('timezone').value='auto';
-save();setFilter('all');controls();
+$('message').textContent='';
+save();controls();setFilter('all');
 };
-document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>setFilter(b.dataset.filter));
+
+document.querySelectorAll('[data-filter]').forEach(b=>{
+b.onclick=()=>setFilter(b.dataset.filter);
+});
+
 $('search').oninput=draw;
-$('timezone').onchange=draw;
+
+$('timezone').value=prefs.timezone;
+$('timezone').onchange=()=>{
+prefs.timezone=$('timezone').value;
+save();draw();
+};
+
 $('reload').onclick=load;
-setFilter(prefs.services.length?'mine':'all');
+
+save();
+setFilter(activeServices().length?'mine':'all');
 controls();
 load();
+
 })();
 </script>
 </body>
