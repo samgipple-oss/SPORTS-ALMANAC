@@ -267,7 +267,8 @@ const CATALOG={
   ],
   "Ice hockey": [
     "NHL",
-    "NCAA Men's Hockey"
+    "NCAA Men's Hockey",
+    "PWHL"
   ],
   "Football": [
     "Premier League",
@@ -285,11 +286,44 @@ const CATALOG={
     "League Cup",
     "Ligue 1",
     "NWSL",
-    "FIFA World Cup"
+    "FIFA World Cup",
+    "Scottish Premiership",
+    "Eredivisie",
+    "Conference League"
+  ],
+  "Rugby Union": [
+    "Six Nations",
+    "Premiership Rugby",
+    "United Rugby Championship",
+    "Champions Cup"
+  ],
+  "Rugby League": [
+    "NRL",
+    "Super League"
+  ],
+  "Tennis": [
+    "ATP",
+    "WTA"
+  ],
+  "Golf": [
+    "PGA Tour",
+    "LPGA"
+  ],
+  "Motorsport": [
+    "Formula 1",
+    "NASCAR Cup",
+    "IndyCar"
+  ],
+  "Combat sports": [
+    "UFC",
+    "Boxing"
+  ],
+  "Cricket": [
+    "International cricket"
   ]
 };
 
-const EMOJI={'Football':'⚽','Basketball':'🏀','Baseball':'⚾','American football':'🏈','Ice hockey':'🏒'};
+const EMOJI={'Football':'⚽','Basketball':'🏀','Baseball':'⚾','American football':'🏈','Ice hockey':'🏒','Tennis':'🎾','Golf':'⛳','Motorsport':'🏎️','Cricket':'🏏','Rugby Union':'🏉','Rugby League':'🏉','Combat sports':'🥊'};
 const COLORS={'Football':'#43845a','Basketball':'#db7c44','Baseball':'#9f6753','American football':'#8161ac','Ice hockey':'#6b9fbd'};
 
 const OPTIONS={
@@ -359,6 +393,8 @@ prefs.sports=Array.isArray(p.sports)?p.sports.filter(x=>Object.hasOwn(CATALOG,x)
 prefs.leagues=Array.isArray(p.leagues)?p.leagues.filter(x=>allLeagues().includes(x)):prefs.leagues;
 if(!p.expandedCatalog){const oldLeagues=['NBA','WNBA','MLB','NFL','NHL','Premier League','Champions League','Europa League','MLS','La Liga','Bundesliga','Serie A','WSL','Women’s Champions League','UEFA Nations League'];prefs.leagues=[...new Set([...prefs.leagues,...prefs.sports.flatMap(x=>CATALOG[x]||[]).filter(x=>!oldLeagues.includes(x))])];}
 prefs.expandedCatalog=true;
+if(!p.multiSportCatalog){const previous={"Basketball":["NBA","WNBA","NCAA Men's Basketball","NCAA Women's Basketball"],"Baseball":["MLB","NCAA Baseball","NCAA Softball"],"American football":["NFL","NCAA Football"],"Ice hockey":["NHL","NCAA Men's Hockey"],"Football":["Premier League","Champions League","Europa League","MLS","La Liga","Bundesliga","Serie A","WSL","Women’s Champions League","UEFA Nations League","FA Cup","Championship","League Cup","Ligue 1","NWSL","FIFA World Cup"]};const newSports=Object.keys(CATALOG).filter(x=>!Object.hasOwn(previous,x));prefs.sports=[...new Set([...prefs.sports,...newSports])];prefs.leagues=[...new Set([...prefs.leagues,...prefs.sports.flatMap(x=>(CATALOG[x]||[]).filter(y=>!(previous[x]||[]).includes(y)))])];}
+prefs.multiSportCatalog=true;
 prefs.services=Array.isArray(p.services)?[...new Set(p.services.filter(x=>typeof x==='string'&&x.trim()).map(x=>x.includes('::')?x:key(prefs.country,x)).filter(x=>REGIONS.includes(regionOf(x))))]:[];
 prefs.includeConditional=p.includeConditional===true;
 }
