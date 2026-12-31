@@ -48,6 +48,18 @@ LEAGUES = [
     ("Football", "WSL", "soccer/eng.w.1"),
     ("Football", "Women’s Champions League", "soccer/uefa.wchampions"),
     ("Football", "UEFA Nations League", "soccer/uefa.nations"),
+    ("American football", "NCAA Football", "football/college-football"),
+    ("Basketball", "NCAA Men's Basketball", "basketball/mens-college-basketball"),
+    ("Basketball", "NCAA Women's Basketball", "basketball/womens-college-basketball"),
+    ("Baseball", "NCAA Baseball", "baseball/college-baseball"),
+    ("Baseball", "NCAA Softball", "baseball/college-softball"),
+    ("Ice hockey", "NCAA Men's Hockey", "hockey/mens-college-hockey"),
+    ("Football", "FA Cup", "soccer/eng.fa"),
+    ("Football", "Championship", "soccer/eng.2"),
+    ("Football", "League Cup", "soccer/eng.league_cup"),
+    ("Football", "Ligue 1", "soccer/fra.1"),
+    ("Football", "NWSL", "soccer/usa.nwsl"),
+    ("Football", "FIFA World Cup", "soccer/fifa.world"),
 ]
 
 # ESPN event-level broadcast leads. ESPN is an unofficial source and a lead
@@ -55,7 +67,7 @@ LEAGUES = [
 NETWORKS = {
     "ABC": "ABC", "CBS": "CBS", "FOX": "FOX", "NBC": "NBC",
     "ESPN": "ESPN", "ESPN2": "ESPN2", "ESPN+": "ESPN+",
-    "ESPN SELECT": "ESPN+", "PEACOCK": "Peacock",
+    "ESPN SELECT": "ESPN+", "ESPNU": "ESPNU", "SEC NETWORK": "SEC Network", "ACCN": "ACC Network", "ACC NETWORK": "ACC Network", "BTN": "Big Ten Network", "BIG TEN NETWORK": "Big Ten Network", "PEACOCK": "Peacock",
     "PRIME VIDEO": "Prime Video", "AMAZON PRIME VIDEO": "Prime Video",
     "AMAZON": "Prime Video", "NBA TV": "NBA TV", "TNT": "TNT",
     "TBS": "TBS", "FS1": "FS1", "FS2": "FS2",
@@ -251,7 +263,7 @@ def espn_leads(event, competition, url):
 
 def fetch_day(job):
     sport, league, path, day = job
-    params = urllib.parse.urlencode({"dates": day.strftime("%Y%m%d"), "limit": 300})
+    params = urllib.parse.urlencode({"dates": day.strftime("%Y%m%d"), "limit": 1000, **({"groups": 50} if path == "football/college-football" or path in ("basketball/mens-college-basketball", "basketball/womens-college-basketball") else {})})
     url = f"https://site.api.espn.com/apis/site/v2/sports/{path}/scoreboard?{params}"
     try:
         payload = get_json(url)
@@ -544,6 +556,8 @@ def add_network_streaming_leads(games):
                 options.append(("FOX One", "fox_one", "FOX One streams FOX NFL games only in your applicable market."))
             if "ESPN" in networks or "ABC" in networks:
                 options.append(("ESPN", "ESPN", "ESPN streaming access may require a TV provider or ESPN plan."))
+        if comp.startswith("NCAA") and networks & {"NBC", "NBCSN"}:
+            options.append(("Peacock", "", "Possible NBC college sports simulcast; check the specific event and plan."))
         if comp == "NHL" and ("TNT" in networks or "TBS" in networks):
             options.append(("HBO Max", "nhl_us", "NHL games on TNT/TBS can stream with the appropriate HBO Max sports access."))
         if comp == "Premier League" and "NBC" in networks:
