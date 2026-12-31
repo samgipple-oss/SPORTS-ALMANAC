@@ -250,11 +250,43 @@ const REGION_NAMES={UK:'United Kingdom',US:'United States'};
 const ZONES=['auto','Europe/London','America/New_York','America/Los_Angeles','UTC'];
 
 const CATALOG={
-'Football':['Premier League','Champions League','Europa League','MLS','La Liga','Bundesliga','Serie A','WSL','Women’s Champions League','UEFA Nations League'],
-'Basketball':['NBA','WNBA'],
-'Baseball':['MLB'],
-'American football':['NFL'],
-'Ice hockey':['NHL']
+  "Basketball": [
+    "NBA",
+    "WNBA",
+    "NCAA Men's Basketball",
+    "NCAA Women's Basketball"
+  ],
+  "Baseball": [
+    "MLB",
+    "NCAA Baseball",
+    "NCAA Softball"
+  ],
+  "American football": [
+    "NFL",
+    "NCAA Football"
+  ],
+  "Ice hockey": [
+    "NHL",
+    "NCAA Men's Hockey"
+  ],
+  "Football": [
+    "Premier League",
+    "Champions League",
+    "Europa League",
+    "MLS",
+    "La Liga",
+    "Bundesliga",
+    "Serie A",
+    "WSL",
+    "Women’s Champions League",
+    "UEFA Nations League",
+    "FA Cup",
+    "Championship",
+    "League Cup",
+    "Ligue 1",
+    "NWSL",
+    "FIFA World Cup"
+  ]
 };
 
 const EMOJI={'Football':'⚽','Basketball':'🏀','Baseball':'⚾','American football':'🏈','Ice hockey':'🏒'};
@@ -325,6 +357,8 @@ if(!prefs.regions.length)prefs.regions=[prefs.country];
 prefs.timezone=ZONES.includes(p.timezone)?p.timezone:'auto';
 prefs.sports=Array.isArray(p.sports)?p.sports.filter(x=>Object.hasOwn(CATALOG,x)):prefs.sports;
 prefs.leagues=Array.isArray(p.leagues)?p.leagues.filter(x=>allLeagues().includes(x)):prefs.leagues;
+if(!p.expandedCatalog){const oldLeagues=['NBA','WNBA','MLB','NFL','NHL','Premier League','Champions League','Europa League','MLS','La Liga','Bundesliga','Serie A','WSL','Women’s Champions League','UEFA Nations League'];prefs.leagues=[...new Set([...prefs.leagues,...prefs.sports.flatMap(x=>CATALOG[x]||[]).filter(x=>!oldLeagues.includes(x))])];}
+prefs.expandedCatalog=true;
 prefs.services=Array.isArray(p.services)?[...new Set(p.services.filter(x=>typeof x==='string'&&x.trim()).map(x=>x.includes('::')?x:key(prefs.country,x)).filter(x=>REGIONS.includes(regionOf(x))))]:[];
 prefs.includeConditional=p.includeConditional===true;
 }
