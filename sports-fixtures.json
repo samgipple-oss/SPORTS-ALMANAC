@@ -1,17 +1,17 @@
 {
-  "updatedAt": "2026-12-31T02:08:38Z",
+  "updatedAt": "2026-12-31T06:47:12Z",
   "schemaVersion": 5,
   "rightsRulesCheckedAsOf": "2026-11-04",
   "source": "ESPN fixtures and US event listings, UK football guides, optional XMLTV, NHL official UK blackout listings, rights rules, verified manual overrides",
   "broadcastAuditVersion": 1,
   "coverageByCompetition": {
     "ATP": {
-      "fixtures": 761,
+      "fixtures": 782,
       "UK": {
         "confirmedFixtures": 0,
         "possibleFixtures": 0,
         "anyCoverageFixtures": 0,
-        "uncoveredFixtures": 761,
+        "uncoveredFixtures": 782,
         "eventSpecificFixtures": 0,
         "confirmedPct": 0.0,
         "anyCoveragePct": 0.0
@@ -20,7 +20,7 @@
         "confirmedFixtures": 0,
         "possibleFixtures": 0,
         "anyCoverageFixtures": 0,
-        "uncoveredFixtures": 761,
+        "uncoveredFixtures": 782,
         "eventSpecificFixtures": 0,
         "confirmedPct": 0.0,
         "anyCoveragePct": 0.0
@@ -237,54 +237,54 @@
       }
     },
     "NBA": {
-      "fixtures": 228,
+      "fixtures": 229,
       "UK": {
-        "confirmedFixtures": 228,
+        "confirmedFixtures": 229,
         "possibleFixtures": 0,
-        "anyCoverageFixtures": 228,
+        "anyCoverageFixtures": 229,
         "uncoveredFixtures": 0,
         "eventSpecificFixtures": 0,
         "confirmedPct": 100.0,
         "anyCoveragePct": 100.0
       },
       "US": {
-        "confirmedFixtures": 28,
-        "possibleFixtures": 228,
-        "anyCoverageFixtures": 228,
+        "confirmedFixtures": 29,
+        "possibleFixtures": 229,
+        "anyCoverageFixtures": 229,
         "uncoveredFixtures": 0,
-        "eventSpecificFixtures": 56,
-        "confirmedPct": 12.3,
+        "eventSpecificFixtures": 57,
+        "confirmedPct": 12.7,
         "anyCoveragePct": 100.0
       }
     },
     "NCAA Men's Basketball": {
-      "fixtures": 1442,
+      "fixtures": 1456,
       "UK": {
         "confirmedFixtures": 0,
         "possibleFixtures": 0,
         "anyCoverageFixtures": 0,
-        "uncoveredFixtures": 1442,
+        "uncoveredFixtures": 1456,
         "eventSpecificFixtures": 0,
         "confirmedPct": 0.0,
         "anyCoveragePct": 0.0
       },
       "US": {
         "confirmedFixtures": 0,
-        "possibleFixtures": 1052,
-        "anyCoverageFixtures": 1052,
-        "uncoveredFixtures": 390,
-        "eventSpecificFixtures": 1052,
+        "possibleFixtures": 1057,
+        "anyCoverageFixtures": 1057,
+        "uncoveredFixtures": 399,
+        "eventSpecificFixtures": 1057,
         "confirmedPct": 0.0,
-        "anyCoveragePct": 73.0
+        "anyCoveragePct": 72.6
       }
     },
     "NCAA Men's Hockey": {
-      "fixtures": 225,
+      "fixtures": 226,
       "UK": {
         "confirmedFixtures": 0,
         "possibleFixtures": 0,
         "anyCoverageFixtures": 0,
-        "uncoveredFixtures": 225,
+        "uncoveredFixtures": 226,
         "eventSpecificFixtures": 0,
         "confirmedPct": 0.0,
         "anyCoveragePct": 0.0
@@ -293,31 +293,31 @@
         "confirmedFixtures": 0,
         "possibleFixtures": 44,
         "anyCoverageFixtures": 44,
-        "uncoveredFixtures": 181,
+        "uncoveredFixtures": 182,
         "eventSpecificFixtures": 44,
         "confirmedPct": 0.0,
-        "anyCoveragePct": 19.6
+        "anyCoveragePct": 19.5
       }
     },
     "NCAA Women's Basketball": {
-      "fixtures": 1449,
+      "fixtures": 1451,
       "UK": {
         "confirmedFixtures": 0,
         "possibleFixtures": 0,
         "anyCoverageFixtures": 0,
-        "uncoveredFixtures": 1449,
+        "uncoveredFixtures": 1451,
         "eventSpecificFixtures": 0,
         "confirmedPct": 0.0,
         "anyCoveragePct": 0.0
       },
       "US": {
         "confirmedFixtures": 0,
-        "possibleFixtures": 1034,
-        "anyCoverageFixtures": 1034,
-        "uncoveredFixtures": 415,
-        "eventSpecificFixtures": 1034,
+        "possibleFixtures": 1035,
+        "anyCoverageFixtures": 1035,
+        "uncoveredFixtures": 416,
+        "eventSpecificFixtures": 1035,
         "confirmedPct": 0.0,
-        "anyCoveragePct": 71.4
+        "anyCoveragePct": 71.3
       }
     },
     "NFL": {
@@ -531,12 +531,12 @@
       }
     },
     "WTA": {
-      "fixtures": 851,
+      "fixtures": 874,
       "UK": {
         "confirmedFixtures": 0,
         "possibleFixtures": 0,
         "anyCoverageFixtures": 0,
-        "uncoveredFixtures": 851,
+        "uncoveredFixtures": 874,
         "eventSpecificFixtures": 0,
         "confirmedPct": 0.0,
         "anyCoveragePct": 0.0
@@ -545,7 +545,7 @@
         "confirmedFixtures": 0,
         "possibleFixtures": 0,
         "anyCoverageFixtures": 0,
-        "uncoveredFixtures": 851,
+        "uncoveredFixtures": 874,
         "eventSpecificFixtures": 0,
         "confirmedPct": 0.0,
         "anyCoveragePct": 0.0
@@ -553,32 +553,32 @@
     }
   },
   "anyCoverageGamesByCountry": {
-    "UK": 730,
-    "US": 2958
+    "UK": 731,
+    "US": 2965
   },
   "eventSpecificGamesByCountry": {
     "UK": 173,
-    "US": 2512
+    "US": 2519
   },
   "officialNHLBlackoutFixtureMatches": 0,
-  "nbaOfficialUSNationalBroadcastEntries": 28,
+  "nbaOfficialUSNationalBroadcastEntries": 29,
   "nbaOfficialSourceWarnings": [],
   "nhlBlackoutSourceWarning": null,
-  "successfulChecks": 1375,
+  "successfulChecks": 1376,
   "totalChecks": 1504,
   "xmltvMatches": 2,
   "footballTVListingMatches": 235,
   "specificNFLFreeBroadcasts": 0,
   "footballTVListingSourceErrors": 0,
-  "networkStreamingLeads": 773,
-  "officialRightsEntries": 2087,
+  "networkStreamingLeads": 782,
+  "officialRightsEntries": 2089,
   "verifiedGamesByCountry": {
-    "UK": 319,
-    "US": 227
+    "UK": 320,
+    "US": 228
   },
   "possibleGamesByCountry": {
     "UK": 493,
-    "US": 2798
+    "US": 2805
   },
   "errors": [
     "rugby/270558 2026-12-31: HTTP Error 400: Bad Request",
@@ -1029,6 +1029,29 @@
       "title": "Marquette Golden Eagles vs Providence Friars",
       "homeTeam": "Providence Friars",
       "awayTeam": "Marquette Golden Eagles",
+      "start": "2026-12-31T18:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/scoreboard?dates=20261231&limit=1000&groups=50",
+      "broadcasts": [],
+      "broadcastLeads": [
+        {
+          "country": "US",
+          "service": "ESPN+",
+          "verified": false,
+          "basis": "event-schedule",
+          "sourceUrl": "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/scoreboard?dates=20261231&limit=1000&groups=50",
+          "note": "ESPN lists this network for this game; regional access and blackouts unverified.",
+          "watchUrl": "https://www.espn.com/watch/"
+        }
+      ]
+    },
+    {
+      "id": "espn:basketball/womens-college-basketball:401926099",
+      "sport": "Basketball",
+      "competition": "NCAA Women's Basketball",
+      "title": "Bellarmine Knights vs North Alabama Lions",
+      "homeTeam": "North Alabama Lions",
+      "awayTeam": "Bellarmine Knights",
       "start": "2026-12-31T18:00:00Z",
       "liveStatus": "Scheduled",
       "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/scoreboard?dates=20261231&limit=1000&groups=50",
@@ -1596,29 +1619,6 @@
       "title": "Northwestern State Lady Demons vs Nicholls Colonels",
       "homeTeam": "Nicholls Colonels",
       "awayTeam": "Northwestern State Lady Demons",
-      "start": "2026-12-31T19:00:00Z",
-      "liveStatus": "Scheduled",
-      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/scoreboard?dates=20261231&limit=1000&groups=50",
-      "broadcasts": [],
-      "broadcastLeads": [
-        {
-          "country": "US",
-          "service": "ESPN+",
-          "verified": false,
-          "basis": "event-schedule",
-          "sourceUrl": "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/scoreboard?dates=20261231&limit=1000&groups=50",
-          "note": "ESPN lists this network for this game; regional access and blackouts unverified.",
-          "watchUrl": "https://www.espn.com/watch/"
-        }
-      ]
-    },
-    {
-      "id": "espn:basketball/womens-college-basketball:401926099",
-      "sport": "Basketball",
-      "competition": "NCAA Women's Basketball",
-      "title": "Bellarmine Knights vs North Alabama Lions",
-      "homeTeam": "North Alabama Lions",
-      "awayTeam": "Bellarmine Knights",
       "start": "2026-12-31T19:00:00Z",
       "liveStatus": "Scheduled",
       "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/scoreboard?dates=20261231&limit=1000&groups=50",
@@ -2984,6 +2984,29 @@
       ]
     },
     {
+      "id": "espn:basketball/womens-college-basketball:401921585",
+      "sport": "Basketball",
+      "competition": "NCAA Women's Basketball",
+      "title": "California Baptist Lancers vs UC Santa Barbara Gauchos",
+      "homeTeam": "UC Santa Barbara Gauchos",
+      "awayTeam": "California Baptist Lancers",
+      "start": "2026-12-31T22:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/scoreboard?dates=20261231&limit=1000&groups=50",
+      "broadcasts": [],
+      "broadcastLeads": [
+        {
+          "country": "US",
+          "service": "ESPN+",
+          "verified": false,
+          "basis": "event-schedule",
+          "sourceUrl": "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/scoreboard?dates=20261231&limit=1000&groups=50",
+          "note": "ESPN lists this network for this game; regional access and blackouts unverified.",
+          "watchUrl": "https://www.espn.com/watch/"
+        }
+      ]
+    },
+    {
       "id": "espn:basketball/womens-college-basketball:401921623",
       "sport": "Basketball",
       "competition": "NCAA Women's Basketball",
@@ -3567,6 +3590,29 @@
       ]
     },
     {
+      "id": "espn:basketball/mens-college-basketball:401913427",
+      "sport": "Basketball",
+      "competition": "NCAA Men's Basketball",
+      "title": "Utah Tech Trailblazers vs Idaho Vandals",
+      "homeTeam": "Idaho Vandals",
+      "awayTeam": "Utah Tech Trailblazers",
+      "start": "2027-01-01T01:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261231&limit=1000&groups=50",
+      "broadcasts": [],
+      "broadcastLeads": [
+        {
+          "country": "US",
+          "service": "ESPN+",
+          "verified": false,
+          "basis": "event-schedule",
+          "sourceUrl": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261231&limit=1000&groups=50",
+          "note": "ESPN lists this network for this game; regional access and blackouts unverified.",
+          "watchUrl": "https://www.espn.com/watch/"
+        }
+      ]
+    },
+    {
       "id": "espn:basketball/mens-college-basketball:401924727",
       "sport": "Basketball",
       "competition": "NCAA Men's Basketball",
@@ -3923,29 +3969,6 @@
       ]
     },
     {
-      "id": "espn:basketball/mens-college-basketball:401913427",
-      "sport": "Basketball",
-      "competition": "NCAA Men's Basketball",
-      "title": "Utah Tech Trailblazers vs Idaho Vandals",
-      "homeTeam": "Idaho Vandals",
-      "awayTeam": "Utah Tech Trailblazers",
-      "start": "2027-01-01T02:00:00Z",
-      "liveStatus": "Scheduled",
-      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261231&limit=1000&groups=50",
-      "broadcasts": [],
-      "broadcastLeads": [
-        {
-          "country": "US",
-          "service": "ESPN+",
-          "verified": false,
-          "basis": "event-schedule",
-          "sourceUrl": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261231&limit=1000&groups=50",
-          "note": "ESPN lists this network for this game; regional access and blackouts unverified.",
-          "watchUrl": "https://www.espn.com/watch/"
-        }
-      ]
-    },
-    {
       "id": "espn:basketball/mens-college-basketball:401917389",
       "sport": "Basketball",
       "competition": "NCAA Men's Basketball",
@@ -4055,29 +4078,6 @@
           "basis": "event-schedule",
           "sourceUrl": "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/scoreboard?dates=20261231&limit=1000&groups=50",
           "note": "ESPN lists this network for this game; regional access and blackouts unverified."
-        }
-      ]
-    },
-    {
-      "id": "espn:basketball/womens-college-basketball:401921585",
-      "sport": "Basketball",
-      "competition": "NCAA Women's Basketball",
-      "title": "California Baptist Lancers vs UC Santa Barbara Gauchos",
-      "homeTeam": "UC Santa Barbara Gauchos",
-      "awayTeam": "California Baptist Lancers",
-      "start": "2027-01-01T02:00:00Z",
-      "liveStatus": "Scheduled",
-      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/scoreboard?dates=20261231&limit=1000&groups=50",
-      "broadcasts": [],
-      "broadcastLeads": [
-        {
-          "country": "US",
-          "service": "ESPN+",
-          "verified": false,
-          "basis": "event-schedule",
-          "sourceUrl": "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/scoreboard?dates=20261231&limit=1000&groups=50",
-          "note": "ESPN lists this network for this game; regional access and blackouts unverified.",
-          "watchUrl": "https://www.espn.com/watch/"
         }
       ]
     },
@@ -5737,6 +5737,318 @@
           "watchUrl": "https://www.nba.com/games"
         }
       ]
+    },
+    {
+      "id": "espn:tennis/atp:970-2027:188948",
+      "sport": "Tennis",
+      "competition": "ATP",
+      "title": "Maddison Inglis vs Aliaksandra Sasnovich",
+      "homeTeam": "Aliaksandra Sasnovich",
+      "awayTeam": "Maddison Inglis",
+      "start": "2027-01-02T05:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20270110&limit=1000",
+      "broadcasts": [],
+      "broadcastLeads": []
+    },
+    {
+      "id": "espn:tennis/atp:970-2027:188949",
+      "sport": "Tennis",
+      "competition": "ATP",
+      "title": "Kristina Liutova vs Lizette Cabrera",
+      "homeTeam": "Lizette Cabrera",
+      "awayTeam": "Kristina Liutova",
+      "start": "2027-01-02T05:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20270110&limit=1000",
+      "broadcasts": [],
+      "broadcastLeads": []
+    },
+    {
+      "id": "espn:tennis/atp:970-2027:188950",
+      "sport": "Tennis",
+      "competition": "ATP",
+      "title": "Rebecca Sramkova vs Polina Kudermetova",
+      "homeTeam": "Polina Kudermetova",
+      "awayTeam": "Rebecca Sramkova",
+      "start": "2027-01-02T05:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20270110&limit=1000",
+      "broadcasts": [],
+      "broadcastLeads": []
+    },
+    {
+      "id": "espn:tennis/atp:970-2027:188951",
+      "sport": "Tennis",
+      "competition": "ATP",
+      "title": "Lucia Bronzetti vs Tahlia Kokkinis",
+      "homeTeam": "Tahlia Kokkinis",
+      "awayTeam": "Lucia Bronzetti",
+      "start": "2027-01-02T05:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20270110&limit=1000",
+      "broadcasts": [],
+      "broadcastLeads": []
+    },
+    {
+      "id": "espn:tennis/atp:970-2027:188952",
+      "sport": "Tennis",
+      "competition": "ATP",
+      "title": "Irina-Camelia Begu-Crivoi vs Anastasia Zakharova",
+      "homeTeam": "Anastasia Zakharova",
+      "awayTeam": "Irina-Camelia Begu-Crivoi",
+      "start": "2027-01-02T05:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20270110&limit=1000",
+      "broadcasts": [],
+      "broadcastLeads": []
+    },
+    {
+      "id": "espn:tennis/atp:970-2027:188953",
+      "sport": "Tennis",
+      "competition": "ATP",
+      "title": "Kayla Day vs Jodie Burrage",
+      "homeTeam": "Jodie Burrage",
+      "awayTeam": "Kayla Day",
+      "start": "2027-01-02T05:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20270110&limit=1000",
+      "broadcasts": [],
+      "broadcastLeads": []
+    },
+    {
+      "id": "espn:tennis/atp:970-2027:188954",
+      "sport": "Tennis",
+      "competition": "ATP",
+      "title": "Storm Hunter vs Zhang Shuai",
+      "homeTeam": "Zhang Shuai",
+      "awayTeam": "Storm Hunter",
+      "start": "2027-01-02T05:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20270110&limit=1000",
+      "broadcasts": [],
+      "broadcastLeads": []
+    },
+    {
+      "id": "espn:tennis/atp:970-2027:188955",
+      "sport": "Tennis",
+      "competition": "ATP",
+      "title": "Elizara Yaneva vs Mia Wan",
+      "homeTeam": "Mia Wan",
+      "awayTeam": "Elizara Yaneva",
+      "start": "2027-01-02T05:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20270110&limit=1000",
+      "broadcasts": [],
+      "broadcastLeads": []
+    },
+    {
+      "id": "espn:tennis/atp:970-2027:188956",
+      "sport": "Tennis",
+      "competition": "ATP",
+      "title": "Noma Noha Akugue vs Anastasiia Sobolieva",
+      "homeTeam": "Anastasiia Sobolieva",
+      "awayTeam": "Noma Noha Akugue",
+      "start": "2027-01-02T05:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20270110&limit=1000",
+      "broadcasts": [],
+      "broadcastLeads": []
+    },
+    {
+      "id": "espn:tennis/atp:970-2027:188957",
+      "sport": "Tennis",
+      "competition": "ATP",
+      "title": "Katarzyna Kawa vs Jil Teichmann",
+      "homeTeam": "Jil Teichmann",
+      "awayTeam": "Katarzyna Kawa",
+      "start": "2027-01-02T05:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20270110&limit=1000",
+      "broadcasts": [],
+      "broadcastLeads": []
+    },
+    {
+      "id": "espn:tennis/atp:970-2027:188958",
+      "sport": "Tennis",
+      "competition": "ATP",
+      "title": "Olivia Gadecki vs Oleksandra Oliynykova",
+      "homeTeam": "Oleksandra Oliynykova",
+      "awayTeam": "Olivia Gadecki",
+      "start": "2027-01-02T05:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20270110&limit=1000",
+      "broadcasts": [],
+      "broadcastLeads": []
+    },
+    {
+      "id": "espn:tennis/atp:970-2027:188959",
+      "sport": "Tennis",
+      "competition": "ATP",
+      "title": "Teodora Kostovic vs Maria Timofeeva",
+      "homeTeam": "Maria Timofeeva",
+      "awayTeam": "Teodora Kostovic",
+      "start": "2027-01-02T05:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20270110&limit=1000",
+      "broadcasts": [],
+      "broadcastLeads": []
+    },
+    {
+      "id": "espn:tennis/wta:970-2027:188948",
+      "sport": "Tennis",
+      "competition": "WTA",
+      "title": "Maddison Inglis vs Aliaksandra Sasnovich",
+      "homeTeam": "Aliaksandra Sasnovich",
+      "awayTeam": "Maddison Inglis",
+      "start": "2027-01-02T05:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20270110&limit=1000",
+      "broadcasts": [],
+      "broadcastLeads": []
+    },
+    {
+      "id": "espn:tennis/wta:970-2027:188949",
+      "sport": "Tennis",
+      "competition": "WTA",
+      "title": "Kristina Liutova vs Lizette Cabrera",
+      "homeTeam": "Lizette Cabrera",
+      "awayTeam": "Kristina Liutova",
+      "start": "2027-01-02T05:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20270110&limit=1000",
+      "broadcasts": [],
+      "broadcastLeads": []
+    },
+    {
+      "id": "espn:tennis/wta:970-2027:188950",
+      "sport": "Tennis",
+      "competition": "WTA",
+      "title": "Rebecca Sramkova vs Polina Kudermetova",
+      "homeTeam": "Polina Kudermetova",
+      "awayTeam": "Rebecca Sramkova",
+      "start": "2027-01-02T05:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20270110&limit=1000",
+      "broadcasts": [],
+      "broadcastLeads": []
+    },
+    {
+      "id": "espn:tennis/wta:970-2027:188951",
+      "sport": "Tennis",
+      "competition": "WTA",
+      "title": "Lucia Bronzetti vs Tahlia Kokkinis",
+      "homeTeam": "Tahlia Kokkinis",
+      "awayTeam": "Lucia Bronzetti",
+      "start": "2027-01-02T05:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20270110&limit=1000",
+      "broadcasts": [],
+      "broadcastLeads": []
+    },
+    {
+      "id": "espn:tennis/wta:970-2027:188952",
+      "sport": "Tennis",
+      "competition": "WTA",
+      "title": "Irina-Camelia Begu-Crivoi vs Anastasia Zakharova",
+      "homeTeam": "Anastasia Zakharova",
+      "awayTeam": "Irina-Camelia Begu-Crivoi",
+      "start": "2027-01-02T05:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20270110&limit=1000",
+      "broadcasts": [],
+      "broadcastLeads": []
+    },
+    {
+      "id": "espn:tennis/wta:970-2027:188953",
+      "sport": "Tennis",
+      "competition": "WTA",
+      "title": "Kayla Day vs Jodie Burrage",
+      "homeTeam": "Jodie Burrage",
+      "awayTeam": "Kayla Day",
+      "start": "2027-01-02T05:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20270110&limit=1000",
+      "broadcasts": [],
+      "broadcastLeads": []
+    },
+    {
+      "id": "espn:tennis/wta:970-2027:188954",
+      "sport": "Tennis",
+      "competition": "WTA",
+      "title": "Storm Hunter vs Zhang Shuai",
+      "homeTeam": "Zhang Shuai",
+      "awayTeam": "Storm Hunter",
+      "start": "2027-01-02T05:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20270110&limit=1000",
+      "broadcasts": [],
+      "broadcastLeads": []
+    },
+    {
+      "id": "espn:tennis/wta:970-2027:188955",
+      "sport": "Tennis",
+      "competition": "WTA",
+      "title": "Elizara Yaneva vs Mia Wan",
+      "homeTeam": "Mia Wan",
+      "awayTeam": "Elizara Yaneva",
+      "start": "2027-01-02T05:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20270110&limit=1000",
+      "broadcasts": [],
+      "broadcastLeads": []
+    },
+    {
+      "id": "espn:tennis/wta:970-2027:188956",
+      "sport": "Tennis",
+      "competition": "WTA",
+      "title": "Noma Noha Akugue vs Anastasiia Sobolieva",
+      "homeTeam": "Anastasiia Sobolieva",
+      "awayTeam": "Noma Noha Akugue",
+      "start": "2027-01-02T05:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20270110&limit=1000",
+      "broadcasts": [],
+      "broadcastLeads": []
+    },
+    {
+      "id": "espn:tennis/wta:970-2027:188957",
+      "sport": "Tennis",
+      "competition": "WTA",
+      "title": "Katarzyna Kawa vs Jil Teichmann",
+      "homeTeam": "Jil Teichmann",
+      "awayTeam": "Katarzyna Kawa",
+      "start": "2027-01-02T05:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20270110&limit=1000",
+      "broadcasts": [],
+      "broadcastLeads": []
+    },
+    {
+      "id": "espn:tennis/wta:970-2027:188958",
+      "sport": "Tennis",
+      "competition": "WTA",
+      "title": "Olivia Gadecki vs Oleksandra Oliynykova",
+      "homeTeam": "Oleksandra Oliynykova",
+      "awayTeam": "Olivia Gadecki",
+      "start": "2027-01-02T05:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20270110&limit=1000",
+      "broadcasts": [],
+      "broadcastLeads": []
+    },
+    {
+      "id": "espn:tennis/wta:970-2027:188959",
+      "sport": "Tennis",
+      "competition": "WTA",
+      "title": "Teodora Kostovic vs Maria Timofeeva",
+      "homeTeam": "Maria Timofeeva",
+      "awayTeam": "Teodora Kostovic",
+      "start": "2027-01-02T05:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20270110&limit=1000",
+      "broadcasts": [],
+      "broadcastLeads": []
     },
     {
       "id": "espn:soccer/ita.1:401875057",
@@ -15035,6 +15347,84 @@
       "broadcastLeads": []
     },
     {
+      "id": "espn:tennis/atp:970-2027:188960",
+      "sport": "Tennis",
+      "competition": "ATP",
+      "title": "TBD vs TBD",
+      "homeTeam": "TBD",
+      "awayTeam": "TBD",
+      "start": "2027-01-03T05:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20270110&limit=1000",
+      "broadcasts": [],
+      "broadcastLeads": []
+    },
+    {
+      "id": "espn:tennis/atp:970-2027:188961",
+      "sport": "Tennis",
+      "competition": "ATP",
+      "title": "TBD vs TBD",
+      "homeTeam": "TBD",
+      "awayTeam": "TBD",
+      "start": "2027-01-03T05:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20270110&limit=1000",
+      "broadcasts": [],
+      "broadcastLeads": []
+    },
+    {
+      "id": "espn:tennis/atp:970-2027:188962",
+      "sport": "Tennis",
+      "competition": "ATP",
+      "title": "TBD vs TBD",
+      "homeTeam": "TBD",
+      "awayTeam": "TBD",
+      "start": "2027-01-03T05:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20270110&limit=1000",
+      "broadcasts": [],
+      "broadcastLeads": []
+    },
+    {
+      "id": "espn:tennis/atp:970-2027:188963",
+      "sport": "Tennis",
+      "competition": "ATP",
+      "title": "TBD vs TBD",
+      "homeTeam": "TBD",
+      "awayTeam": "TBD",
+      "start": "2027-01-03T05:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20270110&limit=1000",
+      "broadcasts": [],
+      "broadcastLeads": []
+    },
+    {
+      "id": "espn:tennis/atp:970-2027:188964",
+      "sport": "Tennis",
+      "competition": "ATP",
+      "title": "TBD vs TBD",
+      "homeTeam": "TBD",
+      "awayTeam": "TBD",
+      "start": "2027-01-03T05:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20270110&limit=1000",
+      "broadcasts": [],
+      "broadcastLeads": []
+    },
+    {
+      "id": "espn:tennis/atp:970-2027:188965",
+      "sport": "Tennis",
+      "competition": "ATP",
+      "title": "TBD vs TBD",
+      "homeTeam": "TBD",
+      "awayTeam": "TBD",
+      "start": "2027-01-03T05:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20270110&limit=1000",
+      "broadcasts": [],
+      "broadcastLeads": []
+    },
+    {
       "id": "espn:tennis/wta:970-2027:187953",
       "sport": "Tennis",
       "competition": "WTA",
@@ -15439,6 +15829,84 @@
     },
     {
       "id": "espn:tennis/wta:970-2027:187984",
+      "sport": "Tennis",
+      "competition": "WTA",
+      "title": "TBD vs TBD",
+      "homeTeam": "TBD",
+      "awayTeam": "TBD",
+      "start": "2027-01-03T05:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20270110&limit=1000",
+      "broadcasts": [],
+      "broadcastLeads": []
+    },
+    {
+      "id": "espn:tennis/wta:970-2027:188960",
+      "sport": "Tennis",
+      "competition": "WTA",
+      "title": "TBD vs TBD",
+      "homeTeam": "TBD",
+      "awayTeam": "TBD",
+      "start": "2027-01-03T05:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20270110&limit=1000",
+      "broadcasts": [],
+      "broadcastLeads": []
+    },
+    {
+      "id": "espn:tennis/wta:970-2027:188961",
+      "sport": "Tennis",
+      "competition": "WTA",
+      "title": "TBD vs TBD",
+      "homeTeam": "TBD",
+      "awayTeam": "TBD",
+      "start": "2027-01-03T05:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20270110&limit=1000",
+      "broadcasts": [],
+      "broadcastLeads": []
+    },
+    {
+      "id": "espn:tennis/wta:970-2027:188962",
+      "sport": "Tennis",
+      "competition": "WTA",
+      "title": "TBD vs TBD",
+      "homeTeam": "TBD",
+      "awayTeam": "TBD",
+      "start": "2027-01-03T05:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20270110&limit=1000",
+      "broadcasts": [],
+      "broadcastLeads": []
+    },
+    {
+      "id": "espn:tennis/wta:970-2027:188963",
+      "sport": "Tennis",
+      "competition": "WTA",
+      "title": "TBD vs TBD",
+      "homeTeam": "TBD",
+      "awayTeam": "TBD",
+      "start": "2027-01-03T05:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20270110&limit=1000",
+      "broadcasts": [],
+      "broadcastLeads": []
+    },
+    {
+      "id": "espn:tennis/wta:970-2027:188964",
+      "sport": "Tennis",
+      "competition": "WTA",
+      "title": "TBD vs TBD",
+      "homeTeam": "TBD",
+      "awayTeam": "TBD",
+      "start": "2027-01-03T05:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20270110&limit=1000",
+      "broadcasts": [],
+      "broadcastLeads": []
+    },
+    {
+      "id": "espn:tennis/wta:970-2027:188965",
       "sport": "Tennis",
       "competition": "WTA",
       "title": "TBD vs TBD",
@@ -25274,29 +25742,6 @@
       ]
     },
     {
-      "id": "espn:basketball/mens-college-basketball:401922535",
-      "sport": "Basketball",
-      "competition": "NCAA Men's Basketball",
-      "title": "Indiana State Sycamores vs Evansville Purple Aces",
-      "homeTeam": "Evansville Purple Aces",
-      "awayTeam": "Indiana State Sycamores",
-      "start": "2027-01-06T01:00:00Z",
-      "liveStatus": "Scheduled",
-      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20270105&limit=1000&groups=50",
-      "broadcasts": [],
-      "broadcastLeads": [
-        {
-          "country": "US",
-          "service": "ESPN+",
-          "verified": false,
-          "basis": "event-schedule",
-          "sourceUrl": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20270105&limit=1000&groups=50",
-          "note": "ESPN lists this network for this game; regional access and blackouts unverified.",
-          "watchUrl": "https://www.espn.com/watch/"
-        }
-      ]
-    },
-    {
       "id": "espn:basketball/mens-college-basketball:401922777",
       "sport": "Basketball",
       "competition": "NCAA Men's Basketball",
@@ -25768,6 +26213,29 @@
           "sourceUrl": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20270105&limit=1000&groups=50",
           "note": "ESPN lists this network for this game; regional access and blackouts unverified.",
           "watchUrl": "https://www.peacocktv.com/sports"
+        }
+      ]
+    },
+    {
+      "id": "espn:basketball/mens-college-basketball:401922535",
+      "sport": "Basketball",
+      "competition": "NCAA Men's Basketball",
+      "title": "Indiana State Sycamores vs Evansville Purple Aces",
+      "homeTeam": "Evansville Purple Aces",
+      "awayTeam": "Indiana State Sycamores",
+      "start": "2027-01-06T02:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20270105&limit=1000&groups=50",
+      "broadcasts": [],
+      "broadcastLeads": [
+        {
+          "country": "US",
+          "service": "ESPN+",
+          "verified": false,
+          "basis": "event-schedule",
+          "sourceUrl": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20270105&limit=1000&groups=50",
+          "note": "ESPN lists this network for this game; regional access and blackouts unverified.",
+          "watchUrl": "https://www.espn.com/watch/"
         }
       ]
     },
@@ -127390,6 +127858,512 @@
           "note": "Selected NHL games only; check the Premier Sports listings."
         }
       ]
+    },
+    {
+      "id": "espn:basketball/nba:401910450",
+      "sport": "Basketball",
+      "competition": "NBA",
+      "title": "Charlotte Hornets vs Minnesota Timberwolves",
+      "homeTeam": "Minnesota Timberwolves",
+      "awayTeam": "Charlotte Hornets",
+      "start": "2027-01-30T02:30:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20270129&limit=1000",
+      "broadcasts": [
+        {
+          "country": "UK",
+          "service": "NBA League Pass",
+          "verified": true,
+          "basis": "official-league-wide-coverage",
+          "sourceUrl": "https://support.watch.nba.com/hc/en-us/articles/115002481154-League-Pass-Blackout-Guide",
+          "note": "Every NBA game is live on League Pass outside the US and Canada.",
+          "watchUrl": "https://www.nba.com/games"
+        },
+        {
+          "country": "US",
+          "service": "ESPN",
+          "verified": true,
+          "basis": "official-event-schedule",
+          "sourceUrl": "https://www.nba.com/news/every-nba-game-on-abc-espn-in-2026-27",
+          "note": "Individual teams, tip-off and date match NBA's official 2026-27 national broadcast schedule.",
+          "watchUrl": "https://www.espn.com/watch/"
+        }
+      ],
+      "broadcastLeads": [
+        {
+          "country": "US",
+          "service": "NBA League Pass",
+          "verified": false,
+          "basis": "blackout-dependent-coverage",
+          "sourceUrl": "https://support.watch.nba.com/hc/en-us/articles/115002481154-League-Pass-Blackout-Guide",
+          "note": "Out-of-market games only; local and national live blackouts vary by location.",
+          "watchUrl": "https://www.nba.com/games"
+        },
+        {
+          "country": "US",
+          "service": "YouTube TV",
+          "verified": false,
+          "basis": "network-simulcast",
+          "sourceUrl": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20270129&limit=1000",
+          "note": "May carry the ESPN-listed linear network; channel, region and subscription package must be checked.",
+          "watchUrl": "https://tv.youtube.com/"
+        },
+        {
+          "country": "US",
+          "service": "Hulu + Live TV",
+          "verified": false,
+          "basis": "network-simulcast",
+          "sourceUrl": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20270129&limit=1000",
+          "note": "May carry the ESPN-listed linear network; channel, region and subscription package must be checked.",
+          "watchUrl": "https://www.hulu.com/live-tv"
+        },
+        {
+          "country": "US",
+          "service": "Fubo",
+          "verified": false,
+          "basis": "network-simulcast",
+          "sourceUrl": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20270129&limit=1000",
+          "note": "May carry the ESPN-listed linear network; channel, region and subscription package must be checked.",
+          "watchUrl": "https://www.fubo.tv/"
+        }
+      ]
+    },
+    {
+      "id": "espn:basketball/mens-college-basketball:401902364",
+      "sport": "Basketball",
+      "competition": "NCAA Men's Basketball",
+      "title": "Auburn Tigers vs Alabama Crimson Tide",
+      "homeTeam": "Alabama Crimson Tide",
+      "awayTeam": "Auburn Tigers",
+      "start": "2027-01-30T05:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20270130&limit=1000&groups=50",
+      "broadcasts": [],
+      "broadcastLeads": []
+    },
+    {
+      "id": "espn:basketball/mens-college-basketball:401902369",
+      "sport": "Basketball",
+      "competition": "NCAA Men's Basketball",
+      "title": "Florida Gators vs Tennessee Volunteers",
+      "homeTeam": "Tennessee Volunteers",
+      "awayTeam": "Florida Gators",
+      "start": "2027-01-30T05:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20270130&limit=1000&groups=50",
+      "broadcasts": [],
+      "broadcastLeads": []
+    },
+    {
+      "id": "espn:basketball/mens-college-basketball:401912715",
+      "sport": "Basketball",
+      "competition": "NCAA Men's Basketball",
+      "title": "Illinois Fighting Illini vs North Carolina Tar Heels",
+      "homeTeam": "North Carolina Tar Heels",
+      "awayTeam": "Illinois Fighting Illini",
+      "start": "2027-01-30T05:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20270130&limit=1000&groups=50",
+      "broadcasts": [],
+      "broadcastLeads": []
+    },
+    {
+      "id": "espn:basketball/mens-college-basketball:401918170",
+      "sport": "Basketball",
+      "competition": "NCAA Men's Basketball",
+      "title": "Duke Blue Devils vs Clemson Tigers",
+      "homeTeam": "Clemson Tigers",
+      "awayTeam": "Duke Blue Devils",
+      "start": "2027-01-30T05:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20270130&limit=1000&groups=50",
+      "broadcasts": [],
+      "broadcastLeads": []
+    },
+    {
+      "id": "espn:basketball/mens-college-basketball:401921947",
+      "sport": "Basketball",
+      "competition": "NCAA Men's Basketball",
+      "title": "Ohio State Buckeyes vs Michigan Wolverines",
+      "homeTeam": "Michigan Wolverines",
+      "awayTeam": "Ohio State Buckeyes",
+      "start": "2027-01-30T05:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20270130&limit=1000&groups=50",
+      "broadcasts": [],
+      "broadcastLeads": [
+        {
+          "country": "US",
+          "service": "FOX",
+          "verified": false,
+          "basis": "event-schedule",
+          "sourceUrl": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20270130&limit=1000&groups=50",
+          "note": "ESPN lists this network for this game; regional access and blackouts unverified."
+        },
+        {
+          "country": "US",
+          "service": "YouTube TV",
+          "verified": false,
+          "basis": "network-simulcast",
+          "sourceUrl": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20270130&limit=1000&groups=50",
+          "note": "May carry the ESPN-listed linear network; channel, region and subscription package must be checked.",
+          "watchUrl": "https://tv.youtube.com/"
+        },
+        {
+          "country": "US",
+          "service": "Hulu + Live TV",
+          "verified": false,
+          "basis": "network-simulcast",
+          "sourceUrl": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20270130&limit=1000&groups=50",
+          "note": "May carry the ESPN-listed linear network; channel, region and subscription package must be checked.",
+          "watchUrl": "https://www.hulu.com/live-tv"
+        },
+        {
+          "country": "US",
+          "service": "Fubo",
+          "verified": false,
+          "basis": "network-simulcast",
+          "sourceUrl": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20270130&limit=1000&groups=50",
+          "note": "May carry the ESPN-listed linear network; channel, region and subscription package must be checked.",
+          "watchUrl": "https://www.fubo.tv/"
+        }
+      ]
+    },
+    {
+      "id": "espn:basketball/mens-college-basketball:401921948",
+      "sport": "Basketball",
+      "competition": "NCAA Men's Basketball",
+      "title": "Purdue Boilermakers vs Michigan State Spartans",
+      "homeTeam": "Michigan State Spartans",
+      "awayTeam": "Purdue Boilermakers",
+      "start": "2027-01-30T05:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20270130&limit=1000&groups=50",
+      "broadcasts": [],
+      "broadcastLeads": [
+        {
+          "country": "US",
+          "service": "FOX",
+          "verified": false,
+          "basis": "event-schedule",
+          "sourceUrl": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20270130&limit=1000&groups=50",
+          "note": "ESPN lists this network for this game; regional access and blackouts unverified."
+        },
+        {
+          "country": "US",
+          "service": "YouTube TV",
+          "verified": false,
+          "basis": "network-simulcast",
+          "sourceUrl": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20270130&limit=1000&groups=50",
+          "note": "May carry the ESPN-listed linear network; channel, region and subscription package must be checked.",
+          "watchUrl": "https://tv.youtube.com/"
+        },
+        {
+          "country": "US",
+          "service": "Hulu + Live TV",
+          "verified": false,
+          "basis": "network-simulcast",
+          "sourceUrl": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20270130&limit=1000&groups=50",
+          "note": "May carry the ESPN-listed linear network; channel, region and subscription package must be checked.",
+          "watchUrl": "https://www.hulu.com/live-tv"
+        },
+        {
+          "country": "US",
+          "service": "Fubo",
+          "verified": false,
+          "basis": "network-simulcast",
+          "sourceUrl": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20270130&limit=1000&groups=50",
+          "note": "May carry the ESPN-listed linear network; channel, region and subscription package must be checked.",
+          "watchUrl": "https://www.fubo.tv/"
+        }
+      ]
+    },
+    {
+      "id": "espn:basketball/mens-college-basketball:401922571",
+      "sport": "Basketball",
+      "competition": "NCAA Men's Basketball",
+      "title": "Belmont Bruins vs Southern Illinois Salukis",
+      "homeTeam": "Southern Illinois Salukis",
+      "awayTeam": "Belmont Bruins",
+      "start": "2027-01-30T05:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20270130&limit=1000&groups=50",
+      "broadcasts": [],
+      "broadcastLeads": [
+        {
+          "country": "US",
+          "service": "ESPN+",
+          "verified": false,
+          "basis": "event-schedule",
+          "sourceUrl": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20270130&limit=1000&groups=50",
+          "note": "ESPN lists this network for this game; regional access and blackouts unverified.",
+          "watchUrl": "https://www.espn.com/watch/"
+        }
+      ]
+    },
+    {
+      "id": "espn:basketball/mens-college-basketball:401922573",
+      "sport": "Basketball",
+      "competition": "NCAA Men's Basketball",
+      "title": "Evansville Purple Aces vs Indiana State Sycamores",
+      "homeTeam": "Indiana State Sycamores",
+      "awayTeam": "Evansville Purple Aces",
+      "start": "2027-01-30T05:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20270130&limit=1000&groups=50",
+      "broadcasts": [],
+      "broadcastLeads": []
+    },
+    {
+      "id": "espn:basketball/mens-college-basketball:401922574",
+      "sport": "Basketball",
+      "competition": "NCAA Men's Basketball",
+      "title": "Valparaiso Beacons vs Murray State Racers",
+      "homeTeam": "Murray State Racers",
+      "awayTeam": "Valparaiso Beacons",
+      "start": "2027-01-30T05:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20270130&limit=1000&groups=50",
+      "broadcasts": [],
+      "broadcastLeads": [
+        {
+          "country": "US",
+          "service": "ESPN+",
+          "verified": false,
+          "basis": "event-schedule",
+          "sourceUrl": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20270130&limit=1000&groups=50",
+          "note": "ESPN lists this network for this game; regional access and blackouts unverified.",
+          "watchUrl": "https://www.espn.com/watch/"
+        }
+      ]
+    },
+    {
+      "id": "espn:basketball/mens-college-basketball:401922575",
+      "sport": "Basketball",
+      "competition": "NCAA Men's Basketball",
+      "title": "Northern Iowa Panthers vs Drake Bulldogs",
+      "homeTeam": "Drake Bulldogs",
+      "awayTeam": "Northern Iowa Panthers",
+      "start": "2027-01-30T05:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20270130&limit=1000&groups=50",
+      "broadcasts": [],
+      "broadcastLeads": [
+        {
+          "country": "US",
+          "service": "ESPN+",
+          "verified": false,
+          "basis": "event-schedule",
+          "sourceUrl": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20270130&limit=1000&groups=50",
+          "note": "ESPN lists this network for this game; regional access and blackouts unverified.",
+          "watchUrl": "https://www.espn.com/watch/"
+        }
+      ]
+    },
+    {
+      "id": "espn:basketball/mens-college-basketball:401925650",
+      "sport": "Basketball",
+      "competition": "NCAA Men's Basketball",
+      "title": "Alabama A&M Bulldogs vs Florida A&M Rattlers",
+      "homeTeam": "Florida A&M Rattlers",
+      "awayTeam": "Alabama A&M Bulldogs",
+      "start": "2027-01-30T05:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20270130&limit=1000&groups=50",
+      "broadcasts": [],
+      "broadcastLeads": []
+    },
+    {
+      "id": "espn:basketball/mens-college-basketball:401925673",
+      "sport": "Basketball",
+      "competition": "NCAA Men's Basketball",
+      "title": "Alabama State Hornets vs Bethune-Cookman Wildcats",
+      "homeTeam": "Bethune-Cookman Wildcats",
+      "awayTeam": "Alabama State Hornets",
+      "start": "2027-01-30T05:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20270130&limit=1000&groups=50",
+      "broadcasts": [],
+      "broadcastLeads": []
+    },
+    {
+      "id": "espn:basketball/mens-college-basketball:401925746",
+      "sport": "Basketball",
+      "competition": "NCAA Men's Basketball",
+      "title": "Mississippi Valley State Delta Devils vs Arkansas-Pine Bluff Golden Lions",
+      "homeTeam": "Arkansas-Pine Bluff Golden Lions",
+      "awayTeam": "Mississippi Valley State Delta Devils",
+      "start": "2027-01-30T05:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20270130&limit=1000&groups=50",
+      "broadcasts": [],
+      "broadcastLeads": []
+    },
+    {
+      "id": "espn:basketball/mens-college-basketball:401926125",
+      "sport": "Basketball",
+      "competition": "NCAA Men's Basketball",
+      "title": "Prairie View A&M Panthers vs Texas Southern Tigers",
+      "homeTeam": "Texas Southern Tigers",
+      "awayTeam": "Prairie View A&M Panthers",
+      "start": "2027-01-30T05:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20270130&limit=1000&groups=50",
+      "broadcasts": [],
+      "broadcastLeads": []
+    },
+    {
+      "id": "espn:basketball/womens-college-basketball:401915334",
+      "sport": "Basketball",
+      "competition": "NCAA Women's Basketball",
+      "title": "Princeton Tigers vs Columbia Lions",
+      "homeTeam": "Columbia Lions",
+      "awayTeam": "Princeton Tigers",
+      "start": "2027-01-30T05:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/scoreboard?dates=20270130&limit=1000&groups=50",
+      "broadcasts": [],
+      "broadcastLeads": []
+    },
+    {
+      "id": "espn:basketball/womens-college-basketball:401922438",
+      "sport": "Basketball",
+      "competition": "NCAA Women's Basketball",
+      "title": "UIC Flames vs Indiana State Sycamores",
+      "homeTeam": "Indiana State Sycamores",
+      "awayTeam": "UIC Flames",
+      "start": "2027-01-30T05:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/scoreboard?dates=20270130&limit=1000&groups=50",
+      "broadcasts": [],
+      "broadcastLeads": [
+        {
+          "country": "US",
+          "service": "ESPN+",
+          "verified": false,
+          "basis": "event-schedule",
+          "sourceUrl": "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/scoreboard?dates=20270130&limit=1000&groups=50",
+          "note": "ESPN lists this network for this game; regional access and blackouts unverified.",
+          "watchUrl": "https://www.espn.com/watch/"
+        }
+      ]
+    },
+    {
+      "id": "espn:hockey/mens-college-hockey:401923215",
+      "sport": "Ice hockey",
+      "competition": "NCAA Men's Hockey",
+      "title": "Penn State Nittany Lions vs Notre Dame Fighting Irish",
+      "homeTeam": "Notre Dame Fighting Irish",
+      "awayTeam": "Penn State Nittany Lions",
+      "start": "2027-01-30T05:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/hockey/mens-college-hockey/scoreboard?dates=20270130&limit=1000",
+      "broadcasts": [],
+      "broadcastLeads": []
+    },
+    {
+      "id": "espn:tennis/atp:154-2027:188776",
+      "sport": "Tennis",
+      "competition": "ATP",
+      "title": "TBD vs TBD",
+      "homeTeam": "TBD",
+      "awayTeam": "TBD",
+      "start": "2027-01-30T05:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20270131&limit=1000",
+      "broadcasts": [],
+      "broadcastLeads": []
+    },
+    {
+      "id": "espn:tennis/atp:154-2027:188853",
+      "sport": "Tennis",
+      "competition": "ATP",
+      "title": "TBD vs TBD",
+      "homeTeam": "TBD",
+      "awayTeam": "TBD",
+      "start": "2027-01-30T05:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20270131&limit=1000",
+      "broadcasts": [],
+      "broadcastLeads": []
+    },
+    {
+      "id": "espn:tennis/atp:154-2027:188916",
+      "sport": "Tennis",
+      "competition": "ATP",
+      "title": "TBD vs TBD",
+      "homeTeam": "TBD",
+      "awayTeam": "TBD",
+      "start": "2027-01-30T05:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20270131&limit=1000",
+      "broadcasts": [],
+      "broadcastLeads": []
+    },
+    {
+      "id": "espn:tennis/wta:1055-2027:188383",
+      "sport": "Tennis",
+      "competition": "WTA",
+      "title": "TBD vs TBD",
+      "homeTeam": "TBD",
+      "awayTeam": "TBD",
+      "start": "2027-01-30T05:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20270130&limit=1000",
+      "broadcasts": [],
+      "broadcastLeads": []
+    },
+    {
+      "id": "espn:tennis/wta:1055-2027:188394",
+      "sport": "Tennis",
+      "competition": "WTA",
+      "title": "TBD vs TBD",
+      "homeTeam": "TBD",
+      "awayTeam": "TBD",
+      "start": "2027-01-30T05:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20270130&limit=1000",
+      "broadcasts": [],
+      "broadcastLeads": []
+    },
+    {
+      "id": "espn:tennis/wta:154-2027:188776",
+      "sport": "Tennis",
+      "competition": "WTA",
+      "title": "TBD vs TBD",
+      "homeTeam": "TBD",
+      "awayTeam": "TBD",
+      "start": "2027-01-30T05:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20270131&limit=1000",
+      "broadcasts": [],
+      "broadcastLeads": []
+    },
+    {
+      "id": "espn:tennis/wta:154-2027:188853",
+      "sport": "Tennis",
+      "competition": "WTA",
+      "title": "TBD vs TBD",
+      "homeTeam": "TBD",
+      "awayTeam": "TBD",
+      "start": "2027-01-30T05:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20270131&limit=1000",
+      "broadcasts": [],
+      "broadcastLeads": []
+    },
+    {
+      "id": "espn:tennis/wta:154-2027:188916",
+      "sport": "Tennis",
+      "competition": "WTA",
+      "title": "TBD vs TBD",
+      "homeTeam": "TBD",
+      "awayTeam": "TBD",
+      "start": "2027-01-30T05:00:00Z",
+      "liveStatus": "Scheduled",
+      "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20270131&limit=1000",
+      "broadcasts": [],
+      "broadcastLeads": []
     }
   ]
 }
