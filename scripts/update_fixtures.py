@@ -60,6 +60,26 @@ LEAGUES = [
     ("Football", "Ligue 1", "soccer/fra.1"),
     ("Football", "NWSL", "soccer/usa.nwsl"),
     ("Football", "FIFA World Cup", "soccer/fifa.world"),
+    ("Rugby Union", "Six Nations", "rugby/180659"),
+    ("Rugby Union", "Premiership Rugby", "rugby/270557"),
+    ("Rugby Union", "United Rugby Championship", "rugby/270558"),
+    ("Rugby Union", "Champions Cup", "rugby/271937"),
+    ("Rugby League", "NRL", "rugby-league/nrl"),
+    ("Rugby League", "Super League", "rugby-league/super-league"),
+    ("Tennis", "ATP", "tennis/atp"),
+    ("Tennis", "WTA", "tennis/wta"),
+    ("Golf", "PGA Tour", "golf/pga"),
+    ("Golf", "LPGA", "golf/lpga"),
+    ("Motorsport", "Formula 1", "racing/f1"),
+    ("Motorsport", "NASCAR Cup", "racing/nascar-premier"),
+    ("Motorsport", "IndyCar", "racing/irl"),
+    ("Combat sports", "UFC", "mma/ufc"),
+    ("Combat sports", "Boxing", "boxing/boxing"),
+    ("Cricket", "International cricket", "cricket/8048"),
+    ("Football", "Scottish Premiership", "soccer/sco.1"),
+    ("Football", "Eredivisie", "soccer/ned.1"),
+    ("Football", "Conference League", "soccer/uefa.europa.conf"),
+    ("Ice hockey", "PWHL", "hockey/pwhl"),
 ]
 
 # ESPN event-level broadcast leads. ESPN is an unofficial source and a lead
@@ -231,8 +251,8 @@ def get_json(url):
 
 
 def team_name(competitor):
-    team = competitor.get("team") or {}
-    return team.get("displayName") or team.get("name") or "TBC"
+    team = competitor.get("team") or competitor.get("athlete") or {}
+    return team.get("displayName") or team.get("fullName") or team.get("name") or "TBC"
 
 
 def espn_leads(event, competition, url):
@@ -272,21 +292,35 @@ def fetch_day(job):
         games = []
         for event in payload["events"]:
             try:
-                competition = event["competitions"][0]
-                competitors = competition["competitors"]
-                home = next(t for t in competitors if t.get("homeAway") == "home")
-                away = next(t for t in competitors if t.get("homeAway") == "away")
-                start = utc_time(event["date"])
-                games.append({
-                    "id": f"espn:{path}:{event['id']}",
-                    "sport": sport, "competition": league,
-                    "title": f"{team_name(away)} at {team_name(home)}",
-                    "homeTeam": team_name(home), "awayTeam": team_name(away),
-                    "start": timestamp(start),
-                    "liveStatus": event.get("status", {}).get("type", {}).get("description", "Scheduled"),
-                    "fixtureSource": url,
-                    "broadcasts": [], "broadcastLeads": espn_leads(event, competition, url),
-                })
+                competitions = event.get("competitions") or []
+                if sport == "Tennis":
+                    competitions = [match for group in event.get("groupings", []) for match in group.get("competitions", [])] or competitions
+                if not competitions:
+                    competitions = [event]
+                if sport not in ("Tennis", "Combat sports"):
+                    competitions = competitions[:1]
+                for competition in competitions:
+                    competitors = competition.get("competitors") or []
+                    home = next((t for t in competitors if t.get("homeAway") == "home"), None)
+                    away = next((t for t in competitors if t.get("homeAway") == "away"), None)
+                    if (home is None or away is None) and len(competitors) == 2:
+                        away, home = competitors
+                    start = utc_time(competition.get("date") or competition.get("startDate") or event["date"])
+                    title = event.get("name") or event.get("shortName") or league
+                    if home is not None and away is not None:
+                        title = f"{team_name(away)} vs {team_name(home)}"
+                    elif sport not in ("Tennis", "Golf", "Motorsport", "Combat sports", "Cricket"):
+                        continue
+                    games.append({
+                        "id": f"espn:{path}:{event['id']}:{competition.get('id', event['id'])}" if sport in ("Tennis", "Combat sports") else f"espn:{path}:{event['id']}",
+                        "sport": sport, "competition": league, "title": title,
+                        "homeTeam": team_name(home) if home is not None else "",
+                        "awayTeam": team_name(away) if away is not None else "",
+                        "start": timestamp(start),
+                        "liveStatus": event.get("status", {}).get("type", {}).get("description", "Scheduled"),
+                        "fixtureSource": url,
+                        "broadcasts": [], "broadcastLeads": espn_leads(event, competition, url),
+                    })
             except (KeyError, IndexError, StopIteration, TypeError, ValueError, AttributeError):
                 continue
         return games, None
@@ -892,7 +926,7 @@ def load_xmltv(games):
             difference = (start - utc_time(game["start"])).total_seconds()
             if not -14400 <= difference <= 1800:
                 continue
-            if not team_in_text(game["homeTeam"], content) or not team_in_text(game["awayTeam"], content):
+            if not game["homeTeam"] or not game["awayTeam"] or not team_in_text(game["homeTeam"], content) or not team_in_text(game["awayTeam"], content):
                 continue
             entry = build_entry(
                 channel["country"], channel["service"], channel.get("sourceUrl") or url,
