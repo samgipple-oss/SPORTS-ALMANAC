@@ -220,6 +220,7 @@ body{background:var(--paper)}
 <button class="toolbutton" type="button" data-filter="mine">✦ My subscriptions</button>
 <button class="toolbutton" type="button" data-filter="confirmed">✓ Confirmed only</button>
 <button class="toolbutton" type="button" data-filter="all">All fixtures</button>
+<button class="toolbutton" type="button" id="hideCollege" aria-pressed="false">Hide college games</button>
 </div>
 <label class="option"><input type="checkbox" id="conditional">Include unconfirmed league-rights possibilities (off by default)</label>
 <div class="toolbar">
@@ -378,6 +379,7 @@ timezone:'auto',
 sports:Object.keys(CATALOG),
 leagues:allLeagues(),
 services:[],
+hideCollege:false,
 includeConditional:false
 });
 
@@ -402,6 +404,7 @@ prefs.expandedCatalog=true;
 if(!p.multiSportCatalog){const previous={"Basketball":["NBA","WNBA","NCAA Men's Basketball","NCAA Women's Basketball"],"Baseball":["MLB","NCAA Baseball","NCAA Softball"],"American football":["NFL","NCAA Football"],"Ice hockey":["NHL","NCAA Men's Hockey"],"Football":["Premier League","Champions League","Europa League","MLS","La Liga","Bundesliga","Serie A","WSL","Women’s Champions League","UEFA Nations League","FA Cup","Championship","League Cup","Ligue 1","NWSL","FIFA World Cup"]};const newSports=Object.keys(CATALOG).filter(x=>!Object.hasOwn(previous,x));prefs.sports=[...new Set([...prefs.sports,...newSports])];prefs.leagues=[...new Set([...prefs.leagues,...prefs.sports.flatMap(x=>(CATALOG[x]||[]).filter(y=>!(previous[x]||[]).includes(y)))])];}
 prefs.multiSportCatalog=true;
 prefs.services=Array.isArray(p.services)?[...new Set(p.services.filter(x=>typeof x==='string'&&x.trim()).map(x=>x.includes('::')?x:key(prefs.country,x)).filter(x=>REGIONS.includes(regionOf(x))))]:[];
+prefs.hideCollege=p.hideCollege===true;
 prefs.includeConditional=p.includeConditional===true;
 }
 }catch{}
@@ -502,7 +505,15 @@ setFilter(activeServices().length?'mine':'all');
 }
 }
 
+function syncCollegeButton(){
+const b=$('hideCollege');
+b.classList.toggle('active',prefs.hideCollege);
+b.setAttribute('aria-pressed',String(prefs.hideCollege));
+b.textContent=prefs.hideCollege?'✓ Hide college games':'Hide college games';
+}
+
 function controls(){
+syncCollegeButton();
 buttons('countries',REGIONS,[prefs.country],x=>{
 prefs.country=x;
 save();controls();draw();
@@ -789,7 +800,8 @@ const now=Date.now();
 const q=$('search').value.toLowerCase().trim();
 
 const found=games.filter(g=>{
-return playingWindow(g,now)&&
+return (!prefs.hideCollege||!/^NCAA\b/i.test(g.competition))&&
+playingWindow(g,now)&&
 prefs.sports.includes(g.sport)&&
 prefs.leagues.includes(g.competition)&&
 (!q||[g.title,g.homeTeam,g.awayTeam,g.sport,g.competition].some(x=>String(x||'').toLowerCase().includes(q)))&&
@@ -861,6 +873,11 @@ $('mobileToggle').onclick=()=>{
 const open=$('settings').classList.toggle('open');
 $('mobileToggle').setAttribute('aria-expanded',String(open));
 $('mobileToggle').querySelector('.arrow').textContent=open?'⌃':'⌄';
+};
+
+$('hideCollege').onclick=()=>{
+prefs.hideCollege=!prefs.hideCollege;
+save();syncCollegeButton();draw();
 };
 
 $('conditional').checked=prefs.includeConditional;
