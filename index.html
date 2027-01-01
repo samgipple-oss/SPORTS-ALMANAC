@@ -111,6 +111,22 @@ dialog select{width:100%!important;max-width:100%!important;min-height:40px;font
 #settings,#box{max-height:none!important;overflow:visible!important}
 #search{font-size:16px!important}
 }
+@media(max-width:850px){
+#preferences #settings{max-height:none!important;overflow:visible!important;display:flex;flex-direction:column;gap:12px}
+#preferences .subscription-extra,#preferences #settings>.toolbar{display:none!important}
+#preferences #settings>.option{order:3;font-size:12px!important}
+#preferences .panel{margin:0!important;padding:12px!important;background:#fffaf2;border:1px solid #ded9ce;border-radius:10px}
+#preferences .panel h2{font-size:17px!important;margin:4px 0!important}
+#preferences .step{font-size:10px!important;letter-spacing:.07em}
+#preferences .hint{font-size:12px!important;line-height:1.4;margin:4px 0;padding:4px 0;border:0}
+#preferences .choices{gap:6px;margin:8px 0}
+#preferences .choice{min-height:38px;font-size:12px!important;padding:7px 9px!important;white-space:normal;text-align:left}
+#preferences #services .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#preferences #services .choice{width:100%;min-width:0;overflow-wrap:anywhere}
+#preferences .regionheading{margin-top:12px;padding:8px 0;border-bottom:1px solid #ded9ce}
+#preferences .actions{gap:6px;flex-wrap:wrap}
+#preferences .actions button{min-height:38px;padding:8px 10px;font-size:12px}
+}
 </style></head><body>
 <header><div class="brand image-brand"><h1><img class="approved-logo" src="./download.png" alt="Sports Almanac"></h1><div class="caps"><span id=edition>Live sports guide</span></div></div><nav class=push><button id=guide>▦ Schedule</button><button id=live>● Live now</button><button id=saved>☆ Favourites</button><button id="mobileSubs" class="mobile-only">▱ Subscriptions</button></nav><button id="mobileSearch" class="mobile-only" aria-label="Search fixtures">⌕</button><button class="btn push" id=edit>Subscriptions</button></header>
 <main><div class="guide-layout"><section class="guide-main">
@@ -134,7 +150,7 @@ dialog select{width:100%!important;max-width:100%!important;min-height:40px;font
 <div class="flex title"><h2 id=heading></h2><small id=count></small></div><div class="column-labels"><span>Time</span><span>Competition</span><span>Fixture</span><span>Watch on</span><span></span></div><div id=list></div></section><aside class="guide-side"><section class="side-card"><div class="flex"><h2>My subscriptions</h2><button id="sideEdit" class="push" aria-label="Manage subscriptions">›</button></div><div id="sideServices" class="service-grid"></div><button id="manageServices" class="btn">Manage subscriptions</button></section><section class="side-card"><h2>Choose sports</h2><p class="muted">Choose which sports appear in your guide.</p><div class="sport-actions"><button id="sideAll">Select all</button><button id="sideNone">Clear all</button></div><div id="sideSports" class="sport-checks"></div></section></aside></div></main>
 <footer><button class=btn id=reload>Refresh</button> <span id=update></span><p>“May be live” uses estimated game lengths. Listings can be subject to regional restrictions.</p></footer>
 <dialog id="mobileFilterDialog"><div class="flex"><h2>Filters</h2><button id="mobileFilterDone" class="btn push">Done</button></div><div class="mobile-filter-options"><details id="mobileSportDetails"><summary>Choose sports</summary><div class="sport-actions"><button id="mobileAll">Select all</button><button id="mobileNone">Clear all</button></div><div id="mobileSports" class="sport-checks"></div></details><label><input type="checkbox" id="mobileWomen"> Exclude women’s sports</label><label><input type="checkbox" id="mobileCollege"> Exclude college sports</label><label><input type="checkbox" id="mobileConfirmed"> Confirmed broadcasts only</label><label>Timezone<select id="mobileZone"><option value="auto">Home timezone</option><option value="Europe/London">UK</option><option value="America/New_York">US Eastern</option><option value="America/Los_Angeles">US Pacific</option><option value="UTC">UTC</option></select></label></div></dialog><dialog id="sportsDialog"><div class="flex"><h2>Choose sports</h2><button class="push btn" id="sportsDone">Done</button></div><p class="muted">Choose which sports appear in your schedule. Changes are saved automatically.</p><p class="muted">Use Filters to manage sports on mobile.</p></dialog><dialog id=panel><div class=flex><h2 id=label></h2><button class="push btn" id=closeBtn>Close</button></div><div id=box></div></dialog>
-<dialog id=preferences><div class=flex><h2>Services & filters</h2><button class="push btn" id=done>Done</button></div><span hidden id=mobileToggleText></span><aside id=settings><label class="option"><input type="checkbox" id="conditional">Include unconfirmed league-rights possibilities (off by default)</label>
+<dialog id=preferences><div class=flex><h2>Subscriptions</h2><button class="push btn" id=done>Done</button></div><span hidden id=mobileToggleText></span><aside id=settings><label class="option"><input type="checkbox" id="conditional">Include unconfirmed league-rights possibilities (off by default)</label>
 <div class="toolbar">
 <label class="step" for="timezone">TIMEZONE</label>
 <select id="timezone">
@@ -146,7 +162,7 @@ dialog select{width:100%!important;max-width:100%!important;min-height:40px;font
 </select>
 </div>
 <section class="panel">
-<div class="step">01 / YOUR REGION</div>
+<div class="step">REGION</div>
 <h2>Your home country</h2>
 <p class="hint">Sets your default timezone without restricting your subscriptions.</p>
 <div class="choices" id="countries"></div>
@@ -155,18 +171,18 @@ dialog select{width:100%!important;max-width:100%!important;min-height:40px;font
 <p class="hint">Choose both countries if you have UK and US subscriptions.</p>
 <div class="choices" id="regions"></div>
 </section>
-<section class="panel">
+<section class="panel subscription-extra">
 <div class="step">02 / CHOOSE SPORTS</div>
 <h2>Follow your favourites</h2>
 <div class="choices" id="sports"></div>
 </section>
-<section class="panel">
+<section class="panel subscription-extra">
 <div class="step">03 / COMPETITIONS</div>
 <h2>Choose your leagues</h2>
 <div class="choices" id="leagues"></div>
 </section>
 <section class="panel">
-<div class="step">04 / STREAMING & TV</div>
+<div class="step">STREAMING & TV</div>
 <div class="panelhead">
 <h2>Your subscriptions</h2>
 <span class="count" id="serviceCount">0 selected</span>
