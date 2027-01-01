@@ -86,6 +86,7 @@ footer{padding-bottom:calc(85px + env(safe-area-inset-bottom))!important}.mobile
 #mobileSubs{pointer-events:auto;touch-action:manipulation}
 }
 @media(max-width:850px){header nav #mobileSubs{flex:1.35;white-space:nowrap;font-size:11px!important}}
+@media(max-width:850px){#featurePrev,#featureNext,#featurePause{display:none!important}#hero .feature-nav{justify-content:flex-end;gap:0}#featurePosition{display:inline-block;font-size:12px;font-weight:700}}
 </style></head><body>
 <header><div class="brand image-brand"><h1><img class="approved-logo" src="./download.png" alt="Sports Almanac"></h1><div class="caps"><span id=edition>Live sports guide</span></div></div><nav class=push><button id=guide>▦ Schedule</button><button id=live>● Live now</button><button id=saved>☆ Favourites</button><button id="mobileSubs" class="mobile-only">▱ Subscriptions</button></nav><button id="mobileSearch" class="mobile-only" aria-label="Search fixtures">⌕</button><button class="btn push" id=edit>Subscriptions</button></header>
 <main><div class="guide-layout"><section class="guide-main">
