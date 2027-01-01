@@ -16,8 +16,12 @@
 
 [hidden]{display:none!important}.active,.choice[aria-pressed=true]{background:#172738;color:white}.toolbutton,.choice{border:1px solid #afa99b;padding:9px;border-radius:5px;font-size:14px}.choices,.actions{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.choice{display:inline-flex;align-items:center;gap:6px}.logo img{width:18px;height:18px}.logo img:not([hidden])+span{display:none}.panel{margin-top:18px}.panel h2{font-size:21px}.step,.hint,.notice,.regionheading{font-size:14px}.regioncount{float:right}.step,.regionheading{font-weight:bold;color:var(--red)}dialog{max-height:90vh}#settings{max-height:68vh;overflow:auto}#settings select{max-width:100%}#settings hr{border:0}#hero h2{max-width:53%;font-size:clamp(26px,4.4vw,53px);overflow-wrap:anywhere}.datebar{display:flex;justify-content:space-between;align-items:center;margin:12px 0;font-size:14px}.datebar button{padding:6px}.datebar button:disabled{opacity:.35}.service{overflow-wrap:anywhere}.game h3{overflow-wrap:anywhere}.bar input{flex:1}.game time{width:65px}.star{min-height:42px}#box a{color:var(--red)}#box p{font-size:14px}#hero:not(.football) svg{display:none}#hero:not(.football){background:repeating-linear-gradient(120deg,#142b40 0 18px,#193349 18px 20px)}#hero:not(.football) h2{max-width:95%}.bar{gap:6px}#filters{display:contents}#filters button{font-size:14px}#feature{max-width:100%}
 @media(max-width:740px){.bar input{flex-basis:100%}.bar select{max-width:100%}#filters button{flex:auto;font-size:13px}#hero .flex{max-width:80%}#hero h2{font-size:26px}.game{grid-template-columns:56px minmax(0,1fr) 34px}.service{text-align:left;justify-self:start}#hero svg{height:65%}#hero small{font-size:11px}.caps{letter-spacing:0}}
+
+/* Compact, editorial listings */
+body{background:#f8f8f6;color:#202724;--red:#24604b;--line:#dedfda;font:15px system-ui,-apple-system,sans-serif}
+header{border-bottom:1px solid var(--line)}h1{font:800 clamp(23px,4vw,36px)/1 system-ui;letter-spacing:-.055em}h1 i{font-style:normal}h2,.game h3{font-family:inherit;letter-spacing:-.025em}.game h3{font-size:16px;font-weight:650}.caps,small{font-family:inherit;letter-spacing:0;text-transform:none}.game time{font-family:inherit;font-size:16px}.game small{color:#626b65}.btn,select,input,.toolbutton,.choice{background:white;border-color:#d5d9d4;border-radius:8px}.active,.choice[aria-pressed=true],.primary{background:#24604b;color:white;border-color:#24604b}.game:hover{background:#f0f3ef}.badge{border:0;border-radius:8px;font:700 11px system-ui;width:39px;height:39px}.title{border-bottom:1px solid var(--line)}#hero{display:none!important}#days{background:white;border-color:var(--line)}#days b{font:700 21px system-ui}#days .on{background:#24604b}.service{font-weight:650}.service span{color:#68716b}dialog{background:#fff;border-top:0;box-shadow:0 12px 50px #0003}dialog .flex{position:sticky;top:0;background:white;z-index:1;padding-bottom:8px}#edit{background:#24604b;color:white;border-color:#24604b}#settings{max-height:65vh}.game .star{color:#818b84}.game .star.on{color:#24604b}
 </style></head><body>
-<header><img src="./almanac-180.png" alt=""><div><h1>Sports <i>Almanac</i></h1><div class=caps><span id=edition>Live sports guide</span></div></div><nav class=push><button id=guide>Guide</button><button id=live>Live now</button><button id=saved>★ Saved</button></nav><button class="btn push" id=edit>Services</button></header>
+<header><img src="./almanac-180.png" alt=""><div><h1>Sports <i>Almanac</i></h1><div class=caps><span id=edition>Live sports guide</span></div></div><nav class=push><button id=guide>Guide</button><button id=live>Live now</button><button id=saved>★ Saved</button></nav><button class="btn push" id=edit>Subscriptions</button></header>
 <main>
 <section id=hero hidden>
 <svg viewBox="0 0 520 260" preserveAspectRatio="xMidYMid slice" aria-hidden=true>
@@ -33,7 +37,7 @@
 <button class="toolbutton" type="button" data-filter="mine">My subscriptions</button>
 <button class="toolbutton" type="button" data-filter="confirmed">Confirmed only</button>
 <button class="toolbutton" type="button" data-filter="all">All fixtures</button>
-<button class="toolbutton" type="button" id="hideCollege" aria-pressed="false">Hide college games</button>
+<button class="toolbutton" type="button" id="hideCollege" aria-pressed="false">Hide college games</button><button class="toolbutton" type="button" id="hideWomen" aria-pressed="false">Hide women’s sports</button>
 </div>
 <input class=push id=search type=search placeholder="Search teams or leagues" aria-label=Search></div>
 <div class="flex title"><h2 id=heading></h2><small id=count></small></div><div id=list></div></main>
@@ -224,6 +228,7 @@ sports:Object.keys(CATALOG),
 leagues:allLeagues(),
 services:[],
 hideCollege:false,
+hideWomen:false,
 includeConditional:false
 });
 
@@ -249,6 +254,7 @@ if(!p.multiSportCatalog){const previous={"Basketball":["NBA","WNBA","NCAA Men's 
 prefs.multiSportCatalog=true;
 prefs.services=Array.isArray(p.services)?[...new Set(p.services.filter(x=>typeof x==='string'&&x.trim()).map(x=>x.includes('::')?x:key(prefs.country,x)).filter(x=>REGIONS.includes(regionOf(x))))]:[];
 prefs.hideCollege=p.hideCollege===true;
+prefs.hideWomen=p.hideWomen===true;
 prefs.includeConditional=p.includeConditional===true;
 }
 }catch{}
@@ -358,6 +364,7 @@ b.textContent=prefs.hideCollege?'✓ Hide college games':'Hide college games';
 
 function controls(){
 syncCollegeButton();
+const w=$('hideWomen');w.classList.toggle('active',prefs.hideWomen);w.setAttribute('aria-pressed',String(prefs.hideWomen));w.textContent=prefs.hideWomen?'✓ Hide women’s sports':'Hide women’s sports';
 buttons('countries',REGIONS,[prefs.country],x=>{
 prefs.country=x;
 save();controls();draw();
@@ -586,8 +593,9 @@ if(!shown(g).length)add(box,'p','No matching broadcaster listed.');
 link(box,'Fixture information',g.fixtureSource);
 $('panel').showModal();
 }
-$('edit').onclick=()=>$('preferences').showModal();
-$('done').onclick=()=>$('preferences').close();
+function openPrefs(){const d=$('preferences');if(d.open)return;try{d.showModal()}catch{d.setAttribute('open','');d.style.position='fixed';d.style.inset='0';d.style.zIndex='1000'}} 
+$('edit').onclick=openPrefs;
+$('done').onclick=()=>{const d=$('preferences');if(typeof d.close==='function')d.close();else d.removeAttribute('open');};
 $('closeBtn').onclick=()=>$('panel').close();
 for(const name of ['guide','live','saved'])$(name).onclick=()=>{mode=name;draw()};
 function jump(n){offset=Math.max(0,Math.min(29,n));mode='guide';draw()}
@@ -617,6 +625,7 @@ $('update').textContent=error?'Could not refresh fixtures. '+error:updated?'Upda
 if(!loaded||(!games.length&&error)){add(list,'p',error?'Could not load the schedule. Try Refresh.':'Loading fixtures…','empty');return}
 const q=$('search').value.trim().toLowerCase(),sport=$('sport').value;
 const found=games.filter(g=>{
+if(prefs.hideWomen && (/women|female/i.test(String(g.gender||'')+' '+g.competition)||/^(WNBA|WSL|NWSL|PWHL|WTA|LPGA|NCAA Softball)$/i.test(g.competition)))return false;
 if(!playingWindow(g,now)||prefs.hideCollege&&/^NCAA\b/i.test(g.competition)||sport&&sport!==g.sport||!prefs.sports.includes(g.sport)||!prefs.leagues.includes(g.competition))return false;
 const t=Date.parse(g.start);
 if(mode==='guide'&&date.format(t)!==selected||mode==='live'&&t>now||mode==='saved'&&!stars.includes(gameKey(g)))return false;
@@ -682,6 +691,7 @@ prefs.hideCollege=!prefs.hideCollege;
 save();syncCollegeButton();draw();
 };
 
+$('hideWomen').onclick=()=>{prefs.hideWomen=!prefs.hideWomen;save();controls();draw()};
 $('conditional').checked=prefs.includeConditional;
 
 $('conditional').onchange=e=>{
