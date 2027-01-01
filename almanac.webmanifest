@@ -4,18 +4,14 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "theme_color": "#a40c16",
+  "theme_color": "#101d2b",
   "background_color": "#f4ecdd",
   "icons": [
     {
-      "src": "almanac-192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "almanac-512.png",
-      "sizes": "512x512",
-      "type": "image/png"
+      "src": "dad9fb4a-72ec-4da3-81ba-a00dda81e4ab.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }
