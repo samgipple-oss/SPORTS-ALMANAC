@@ -319,6 +319,7 @@ def fetch_day(job):
                         "homeTeam": team_name(home) if home is not None else "",
                         "awayTeam": team_name(away) if away is not None else "",
                         "start": timestamp(start),
+                        "eventState": (competition.get("status") or event.get("status") or {}).get("type", {}).get("state"),
                         "liveStatus": event.get("status", {}).get("type", {}).get("description", "Scheduled"),
                         **({"roundLabel": " ".join(str(n.get("headline") or "") for n in
                             (competition.get("notes") or []) if isinstance(n, dict))}
@@ -1193,7 +1194,7 @@ def valid_override(item):
 def main():
     now = dt.datetime.now(UTC)
     jobs = [(sport, league, path, now.date() + dt.timedelta(days=i))
-            for sport, league, path in LEAGUES for i in range(32)]
+            for sport, league, path in LEAGUES for i in range(-1, 32)]
     all_games, errors = [], []
     with concurrent.futures.ThreadPoolExecutor(max_workers=10) as executor:
         for games, error in executor.map(fetch_day, jobs):
@@ -1202,7 +1203,7 @@ def main():
                 errors.append(error)
     unique = {}
     for game in all_games:
-        if now <= utc_time(game["start"]) < now + dt.timedelta(days=30):
+        if now - dt.timedelta(hours=6) <= utc_time(game["start"]) < now + dt.timedelta(days=30):
             unique[game["id"]] = game
     if not unique:
         raise RuntimeError("No future fixtures retrieved; existing JSON has not been changed")
