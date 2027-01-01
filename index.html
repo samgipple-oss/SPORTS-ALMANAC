@@ -707,6 +707,25 @@ function renderFeatured(){
  $('featurePrev').disabled=$('featureNext').disabled=featured.length<2;
  $('featurePause').textContent=featurePaused?'Play':'Pause';
 }
+// Native horizontal touch gestures on the featured card; preserve vertical scrolling.
+const swipeHero=$('hero');
+swipeHero.style.touchAction='pan-y pinch-zoom';
+let featureTouch=null,featureSwipeTime=0;
+swipeHero.addEventListener('touchstart',e=>{
+ if(e.touches.length!==1||e.target.closest('button,a,input,select')){featureTouch=null;return;}
+ const t=e.touches[0];featureTouch={x:t.clientX,y:t.clientY,id:t.identifier};
+},{passive:true});
+swipeHero.addEventListener('touchcancel',()=>{featureTouch=null},{passive:true});
+swipeHero.addEventListener('touchend',e=>{
+ if(!featureTouch)return;
+ const start=featureTouch;featureTouch=null;
+ const t=[...e.changedTouches].find(t=>t.identifier===start.id);
+ if(!t||featured.length<2)return;
+ const dx=t.clientX-start.x,dy=t.clientY-start.y;
+ if(Math.abs(dx)<45||Math.abs(dx)<Math.abs(dy)*1.5)return;
+ featureSwipeTime=Date.now();featureIndex+=dx<0?1:-1;renderFeatured();
+},{passive:true});
+swipeHero.addEventListener('click',e=>{if(Date.now()-featureSwipeTime<350){e.preventDefault();e.stopPropagation()}},true);
 $('featurePrev').onclick=()=>{featureIndex--;renderFeatured()};
 $('featureNext').onclick=()=>{featureIndex++;renderFeatured()};
 $('featurePause').onclick=()=>{featurePaused=!featurePaused;renderFeatured()};
