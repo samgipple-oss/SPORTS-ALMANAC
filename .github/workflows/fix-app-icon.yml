@@ -1,0 +1,46 @@
+name: Generate borderless app icon
+on:
+  push:
+    paths:
+      - '.github/workflows/fix-app-icon.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  icon:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow
+      - run: |
+          python - <<'PY'
+          from PIL import Image
+          im=Image.open('dad9fb4a-72ec-4da3-81ba-a00dda81e4ab.png').convert('RGB')
+          w,h=im.size
+          # Keep the central artwork at its original proportions; remove the baked-in perimeter.
+          out=Image.new('RGB',(w,h), '#101d2b')
+          from PIL import ImageDraw, ImageFilter
+          mask=Image.new('L',(w,h),0)
+          d=ImageDraw.Draw(mask)
+          d.rounded_rectangle((int(w*.10),int(h*.10),int(w*.90),int(h*.90)),radius=int(w*.08),fill=255)
+          mask=mask.filter(ImageFilter.GaussianBlur(w*.025))
+          out.paste(im,(0,0),mask)
+          out.resize((1024,1024),Image.Resampling.LANCZOS).save('almanac-icon-flat.png')
+          from pathlib import Path
+          p=Path('index.html')
+          s=p.read_text()
+          import re
+          s=re.sub(r'(<link rel="(?:icon|apple-touch-icon)"[^>]*href=")[^"]+',r'\g<1>./almanac-icon-flat.png',s)
+          p.write_text(s)
+          p=Path('almanac.webmanifest')
+          import json
+          m=json.loads(p.read_text())
+          m['icons']=[{'src':'almanac-icon-flat.png','sizes':'1024x1024','type':'image/png','purpose':'any'}]
+          p.write_text(json.dumps(m,indent=2)+'\n')
+          PY
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add almanac-icon-flat.png index.html almanac.webmanifest
+          git diff --cached --quiet || git commit -m "Publish flat iOS app icon"
+          git push
