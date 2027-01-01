@@ -668,6 +668,26 @@ link(row,'Fixture information',g.fixtureSource);
 }
 }
 
+// NBC's 2026–27 Notre Dame home slate. Match by local date and opponent,
+// so road games and other sports never inherit Peacock coverage.
+function notreDameHockey(g){
+if(g?.competition!=="NCAA Men's Hockey"||g.homeTeam!=='Notre Dame Fighting Irish'||!Number.isFinite(Date.parse(g.start)))return g;
+const day=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York'}).format(new Date(g.start));
+const slot={
+'2027-01-01':['Stonehill',18],'2027-01-02':['Stonehill',16],
+'2027-01-15':['Michigan',19],'2027-01-16':['Michigan',17],
+'2027-01-29':['Penn State',19],'2027-01-30':['Penn State',17],
+'2027-02-05':['Ohio State',19],'2027-02-06':['Ohio State',17],
+'2027-03-04':['Wisconsin',19],'2027-03-05':['Wisconsin',19]
+}[day];
+if(!slot||!(g.awayTeam===slot[0]||g.awayTeam?.startsWith(slot[0]+' '))||g.awayTeam.startsWith('Michigan State'))return g;
+const start=g.start.startsWith(day+'T05:00:00')?day+'T'+slot[1]+':00:00-05:00':g.start;
+const listing={country:'US',service:'Peacock',verified:true,basis:'official-event-schedule',
+sourceUrl:'https://www.nbcsports.com/pressbox/press-releases/nbc-sports-presents-entire-notre-dame-home-hockey-schedule-for-2026-27-season-across-peacock-and-nbcsn',
+watchUrl:'https://www.peacocktv.com/sports'};
+return {...g,start,broadcasts:[...(Array.isArray(g.broadcasts)?g.broadcasts:[]),listing]};
+}
+
 function mergeFixtures(items){
 const map=new Map();
 const norm=x=>String(x||'').trim().toLowerCase();
@@ -774,7 +794,7 @@ if(!r.ok)throw Error('HTTP '+r.status);
 const data=await r.json();
 if(!Array.isArray(data.items))throw Error('Missing items array');
 
-games=mergeFixtures(data.items);
+games=mergeFixtures(data.items.map(notreDameHockey));
 updated=data.updatedAt||'';
 error='';
 }catch(e){
