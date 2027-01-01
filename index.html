@@ -41,6 +41,7 @@ main,footer{width:min(1400px,94%)}main{padding-top:35px}.guide-layout{display:gr
 header .image-brand{display:flex;flex-direction:column;align-items:flex-start;gap:0;flex:0 1 390px;min-width:0}header .image-brand h1{margin:0;width:100%;line-height:0}header .image-brand .approved-logo{display:block;width:100%;height:auto;max-width:390px;aspect-ratio:3/1;object-fit:contain;border-radius:0}header .image-brand .caps{margin:0 0 0 8px}@media(max-width:850px){header .image-brand{flex:1 1 240px;max-width:300px}header .image-brand .approved-logo{width:100%;max-width:300px}header .image-brand .caps{margin-left:4px}}
 /* Blend the approved artwork into the masthead and crop its empty margins. */
 header .image-brand h1{height:48px;overflow:hidden;position:relative}header .image-brand .approved-logo{position:absolute;top:50%;left:0;transform:translateY(-50%);width:100%;height:auto;max-width:none;mix-blend-mode:lighten}header .image-brand .caps{margin-top:5px}header .image-brand{flex-basis:330px}header{padding-top:16px;padding-bottom:16px}@media(max-width:850px){header .image-brand h1{height:34px}header .image-brand{flex-basis:220px}header .image-brand .approved-logo{max-width:none}header{padding-top:12px;padding-bottom:12px}}
+#hero #featureReason{position:relative;font-size:12px;margin-top:10px;opacity:.9}#hero .feature-nav{position:relative;display:flex;align-items:center;gap:10px;margin-top:8px;font-size:12px}#hero .feature-nav button{color:inherit;border:1px solid currentColor;border-radius:5px;padding:4px 10px}#hero .feature-nav button:disabled{opacity:.35}#hero:not(.football)>svg{opacity:.12}#hero:not(.football){background:linear-gradient(115deg,#101d2b,var(--feature-color,#24364a))} @media(prefers-reduced-motion:reduce){#hero{transition:none}}
 </style></head><body>
 <header><div class="brand image-brand"><h1><img class="approved-logo" src="./download.png" alt="Sports Almanac"></h1><div class="caps"><span id=edition>Live sports guide</span></div></div><nav class=push><button id=guide>▦ Schedule</button><button id=live>● Live now</button><button id=saved>☆ Favourites</button></nav><button class="btn push" id=edit>Subscriptions</button></header>
 <main><div class="guide-layout"><section class="guide-main">
@@ -53,7 +54,7 @@ header .image-brand h1{height:48px;overflow:hidden;position:relative}header .ima
 <path d="M100 226L500 14M70 219L468 8M152 237L525 39" stroke="#ffda86" stroke-width="4"/>
 <g fill="#ffda86"><use href="#star" x="154" y="67"/><use href="#star" x="453" y="186"/><use href="#star" x="87" y="132"/></g>
 <g transform="translate(300 132) rotate(-26)"><g clip-path="url(#ball)"><path fill="#e49049" d="M-170-100H170V100H-170Z"/><path d="M-165 0Q0-42 165 0V110H-165Z" fill="#813622"/><path d="M-165 0Q0 95 165 0V110H-165Z" fill="#312330"/><path d="M-100-95Q-63 0-100 95M100-95Q63 0 100 95" fill="none" stroke="#ffe7b0" stroke-width="22"/><path fill="url(#dots)" d="M-170-100H170V100H-170Z"/><path d="M-160 0Q0-42 160 0" fill="none" stroke="#192537" stroke-width="9"/><path d="M-60-18Q0-25 60-18M-49-30v22M-35-31v22M-21-32v22M-7-33v22M7-33v22M21-32v22M35-31v22M49-30v22" stroke="#fff0c8" stroke-width="6" stroke-linecap="round" fill="none"/></g><path d="M-161 0Q-100-100 0-93Q100-100 161 0Q100 100 0 93Q-100 100-161 0Z" stroke="#fff1cc" stroke-width="6" fill="none"/></g></svg>
-<small id=eyebrow></small><h2 id=match></h2><div class=flex><span id=when></span><button class=btn id=feature></button></div></section>
+<small id=eyebrow></small><h2 id=match></h2><div class=flex><span id=when></span><button class=btn id=feature></button></div><div id="featureReason"></div><div class="feature-nav"><button id="featurePrev" aria-label="Previous featured game">‹</button><span id="featurePosition"></span><button id="featureNext" aria-label="Next featured game">›</button><button id="featurePause" aria-label="Pause featured games">Pause</button></div></section>
 <div class="datebar"><button id=prev aria-label="Previous week">‹</button><h2 id="dateTitle">Today</h2><button id=next aria-label="Next week">›</button><button id=today class="btn">Today</button><select id="quickZone" aria-label="Display timezone"><option value="auto">Home timezone</option><option value="Europe/London">UK time</option><option value="America/New_York">US Eastern</option><option value="America/Los_Angeles">US Pacific</option><option value="UTC">UTC</option></select></div><div id=days></div><div class="sports-quick"><button class="btn" id="openSports">Sports</button><span id="sportsSummary"></span></div><div class=bar><select id=sport aria-label=Sport><option value="">All sports</option></select><div class="toolbar" id="filters">
 <button class="toolbutton" type="button" data-filter="mine">My subscriptions</button>
 <button class="toolbutton" type="button" data-filter="confirmed">Confirmed only</button>
@@ -634,6 +635,49 @@ $('prev').onclick=()=>jump(offset>=23?21:offset-7);
 $('next').onclick=()=>jump(offset+7);
 $('today').onclick=()=>jump(0);
 $('sport').onchange=()=>{if($('sport').value){const x=$('sport').value;if(!prefs.sports.includes(x))prefs.sports.push(x);if(!CATALOG[x].some(l=>prefs.leagues.includes(l)))prefs.leagues.push(...CATALOG[x]);save();controls()}draw()};
+
+let featured=[],featureIndex=0,featurePaused=false,featureSignature='';
+function featureRank(g,now){
+ const text=[g.title,g.competition,g.stage,g.round,g.notes].filter(Boolean).join(' ');
+ const minutes=(Date.parse(g.start)-now)/60000;
+ const final=/\b(finals?|championship game|super bowl|world series|grand final)\b/i.test(text)&&!/\b(quarter|semi)[ -]?final/i.test(text);
+ const playoff=/playoffs?|postseason|semi[ -]?final|quarter[ -]?final|knockout|bowl game/i.test(text);
+ const rivalry=/\b(derby|rivalry|el clasico|el clásico)\b/i.test(text)||(/arsenal/i.test(text)&&/tottenham/i.test(text))||(/liverpool/i.test(text)&&/manchester united/i.test(text))||(/yankees/i.test(text)&&/red sox/i.test(text));
+ const major=/^(Premier League|Champions League|NBA|MLB|NFL|NHL|FIFA World Cup|Six Nations|Formula 1|Wimbledon|Australian Open|US Open|French Open)$/i.test(g.competition);
+ const live=g.eventState==='in'&&minutes<=0&&now-Date.parse(updated)<900000;
+ const saved=stars.includes(gameKey(g));
+ let score=(final?65:playoff?40:0)+(rivalry?22:0)+(major?16:0)+(live?32:minutes>=0&&minutes<=60?22:minutes>=0&&minutes<=180?12:0)+(saved?38:0);
+ const reason=[final?'Championship or final':playoff?'Knockout or playoff':null,saved?'Saved fixture':null,rivalry?'Major rivalry':null,live?'Live now':minutes>=0&&minutes<=60?'Starting within an hour':null,major?'Major competition':null].filter(Boolean);
+ return {g,score,reason,live,final,minutes};
+}
+function setFeatured(found,now){
+ const selected=new Set(activeServices());
+ const ranked=found.filter(g=>! /\b(TBD|TBA)\b/i.test(g.title)&&shown(g).some(e=>e.verified===true&&(filter==='all'||selected.has(key(e.country,e.service))))).map(g=>featureRank(g,now)).sort((a,b)=>b.score-a.score||Date.parse(a.g.start)-Date.parse(b.g.start));
+ featured=ranked.slice(0,3);
+ const signature=featured.map(x=>gameKey(x.g)).join('|');
+ if(signature!==featureSignature){featureIndex=0;featureSignature=signature;}
+ renderFeatured();
+}
+function renderFeatured(){
+ const hero=$('hero');hero.hidden=!featured.length;if(!featured.length)return;
+ featureIndex=(featureIndex+featured.length)%featured.length;
+ const x=featured[featureIndex],g=x.g,e=shown(g).find(e=>e.verified===true);
+ if(!e){hero.hidden=true;return;}
+ hero.classList.toggle('football',g.sport==='American football');
+ hero.style.setProperty('--feature-color',COLORS[g.sport]||'#172738');
+ $('eyebrow').textContent=(x.live?'● LIVE NOW':x.final?'★ CHAMPIONSHIP':x.minutes>=0&&x.minutes<=60?'★ STARTING SOON':'★ FEATURED GAME')+' / '+g.competition;
+ $('match').textContent=g.title;$('when').textContent=shortDate(g)+' · '+clock(g);
+ $('feature').textContent=serviceName(g,e)+' · '+e.country;$('feature').onclick=()=>detail(g);
+ $('featureReason').textContent=x.reason.slice(0,2).join(' · ')||'Verified broadcast';
+ $('featurePosition').textContent=(featureIndex+1)+' / '+featured.length;
+ $('featurePrev').disabled=$('featureNext').disabled=featured.length<2;
+ $('featurePause').textContent=featurePaused?'Play':'Pause';
+}
+$('featurePrev').onclick=()=>{featureIndex--;renderFeatured()};
+$('featureNext').onclick=()=>{featureIndex++;renderFeatured()};
+$('featurePause').onclick=()=>{featurePaused=!featurePaused;renderFeatured()};
+setInterval(()=>{if(!featurePaused&&!document.hidden&&!document.querySelector('dialog[open]')&&featured.length>1&&!$('hero').matches(':hover,:focus-within')){featureIndex++;renderFeatured()}},12000);
+
 function draw(){
 $('quickZone').value=prefs.timezone;
 const now=Date.now(),tz=zone(),date=new Intl.DateTimeFormat('sv-SE',{timeZone:tz});
@@ -666,14 +710,7 @@ return filter==='all'||eligible(g,filter==='confirmed')
 }).sort((a,b)=>Date.parse(a.start)-Date.parse(b.start));
 $('count').textContent=found.length+' games · '+({'Europe/London':'UK','America/New_York':'ET','America/Los_Angeles':'PT','UTC':'UTC'}[tz]||tz);
 if(!found.length)add(list,'p',filter!=='all'&&!activeServices().length?'Select your services or choose All fixtures.':mode==='saved'?'No saved games match. Tap a star in the guide to save a game.':'No matching games. Try another date or change your filters.','empty');
-const pick=mode==='guide'&&(found.find(g=>g.competition==='NFL'&&shown(g).some(e=>e.verified))||found.find(g=>shown(g).some(e=>e.verified)&&!g.title.includes('TBD')));
-if(pick){
-$('hero').hidden=false;$('hero').classList.toggle('football',pick.competition==='NFL');
-$('eyebrow').textContent='★ Featured / '+pick.competition;
-$('match').textContent=pick.title;$('when').textContent=shortDate(pick)+' · '+clock(pick);
-const e=shown(pick).find(e=>e.verified);$('feature').textContent=serviceName(pick,e)+' · '+e.country;
-$('feature').onclick=()=>detail(pick);
-}
+setFeatured(mode==='guide'?found:[],now);
 for(const g of found){
 const row=add(list,'div','','game'),time=add(row,'time',clock(g));
 if(mode!=='guide')add(time,'small',shortDate(g));
