@@ -93,6 +93,7 @@ footer{padding-bottom:calc(85px + env(safe-area-inset-bottom))!important}.mobile
 @media(max-width:850px){#mobileSport{min-height:44px;max-width:45%;border-radius:7px;padding:6px 10px;font-size:16px}}
 @media(max-width:850px){.mobile-view-switch{display:flex;flex:1;min-width:0;gap:0;border:1px solid #ded9ce;border-radius:8px;overflow:hidden}.mobile-tools .mobile-view-switch button{flex:1;border:0;border-radius:0;white-space:nowrap;padding:6px 8px}.mobile-view-switch button.active{background:#101d2b;color:#fff1cc}.mobile-tools #mobileFilters{margin-left:0}.mobile-filter-options #mobileChooseSports{width:100%;justify-content:center}}
 @media(max-width:850px){.mobile-tools .mobile-view-switch button,.mobile-tools #mobileFilters{min-height:36px;padding:4px 8px}.mobile-tools{margin-bottom:8px}#hero .feature-nav{margin-bottom:0!important}}
+@media(max-width:850px){#mobileFilterDialog{max-height:85dvh;overflow:auto}#mobileFilterDialog> .flex{position:sticky;top:0;z-index:5;background:#fffaf0}#mobileSportDetails summary{padding:12px 0;font-weight:700;cursor:pointer}#mobileSportDetails .sport-checks{max-height:42dvh;overflow:auto}}
 </style></head><body>
 <header><div class="brand image-brand"><h1><img class="approved-logo" src="./download.png" alt="Sports Almanac"></h1><div class="caps"><span id=edition>Live sports guide</span></div></div><nav class=push><button id=guide>▦ Schedule</button><button id=live>● Live now</button><button id=saved>☆ Favourites</button><button id="mobileSubs" class="mobile-only">▱ Subscriptions</button></nav><button id="mobileSearch" class="mobile-only" aria-label="Search fixtures">⌕</button><button class="btn push" id=edit>Subscriptions</button></header>
 <main><div class="guide-layout"><section class="guide-main">
@@ -115,7 +116,7 @@ footer{padding-bottom:calc(85px + env(safe-area-inset-bottom))!important}.mobile
 <input class=push id=search type=search placeholder="Search teams or leagues" aria-label=Search></div>
 <div class="flex title"><h2 id=heading></h2><small id=count></small></div><div class="column-labels"><span>Time</span><span>Competition</span><span>Fixture</span><span>Watch on</span><span></span></div><div id=list></div></section><aside class="guide-side"><section class="side-card"><div class="flex"><h2>My subscriptions</h2><button id="sideEdit" class="push" aria-label="Manage subscriptions">›</button></div><div id="sideServices" class="service-grid"></div><button id="manageServices" class="btn">Manage subscriptions</button></section><section class="side-card"><h2>Choose sports</h2><p class="muted">Choose which sports appear in your guide.</p><div class="sport-actions"><button id="sideAll">Select all</button><button id="sideNone">Clear all</button></div><div id="sideSports" class="sport-checks"></div></section></aside></div></main>
 <footer><button class=btn id=reload>Refresh</button> <span id=update></span><p>“May be live” uses estimated game lengths. Listings can be subject to regional restrictions.</p></footer>
-<dialog id="mobileFilterDialog"><div class="flex"><h2>Filters</h2><button id="mobileFilterDone" class="btn push">Done</button></div><div class="mobile-filter-options"><button id="mobileChooseSports" class="btn">Choose sports</button><label><input type="checkbox" id="mobileWomen"> Exclude women’s sports</label><label><input type="checkbox" id="mobileCollege"> Exclude college sports</label><label>Broadcast listings<select id="mobileBroadcast"><option value="mine">My subscriptions</option><option value="confirmed">Confirmed only</option><option value="all">All fixtures</option></select></label><label>Timezone<select id="mobileZone"><option value="auto">Home timezone</option><option value="Europe/London">UK</option><option value="America/New_York">US Eastern</option><option value="America/Los_Angeles">US Pacific</option><option value="UTC">UTC</option></select></label></div></dialog><dialog id="sportsDialog"><div class="flex"><h2>Choose sports</h2><button class="push btn" id="sportsDone">Done</button></div><p class="muted">Choose which sports appear in your schedule. Changes are saved automatically.</p><div class="sport-actions"><button id="mobileAll">Select all</button><button id="mobileNone">Clear all</button></div><label class="sport-broadcast">Broadcast listings <select id="sportBroadcast"><option value="mine">My subscriptions</option><option value="confirmed">Confirmed only</option><option value="all">All fixtures</option></select></label><div id="mobileSports" class="sport-checks"></div></dialog><dialog id=panel><div class=flex><h2 id=label></h2><button class="push btn" id=closeBtn>Close</button></div><div id=box></div></dialog>
+<dialog id="mobileFilterDialog"><div class="flex"><h2>Filters</h2><button id="mobileFilterDone" class="btn push">Done</button></div><div class="mobile-filter-options"><details id="mobileSportDetails"><summary>Choose sports</summary><div class="sport-actions"><button id="mobileAll">Select all</button><button id="mobileNone">Clear all</button></div><div id="mobileSports" class="sport-checks"></div></details><label><input type="checkbox" id="mobileWomen"> Exclude women’s sports</label><label><input type="checkbox" id="mobileCollege"> Exclude college sports</label><label><input type="checkbox" id="mobileConfirmed"> Confirmed broadcasts only</label><label>Timezone<select id="mobileZone"><option value="auto">Home timezone</option><option value="Europe/London">UK</option><option value="America/New_York">US Eastern</option><option value="America/Los_Angeles">US Pacific</option><option value="UTC">UTC</option></select></label></div></dialog><dialog id="sportsDialog"><div class="flex"><h2>Choose sports</h2><button class="push btn" id="sportsDone">Done</button></div><p class="muted">Choose which sports appear in your schedule. Changes are saved automatically.</p><p class="muted">Use Filters to manage sports on mobile.</p></dialog><dialog id=panel><div class=flex><h2 id=label></h2><button class="push btn" id=closeBtn>Close</button></div><div id=box></div></dialog>
 <dialog id=preferences><div class=flex><h2>Services & filters</h2><button class="push btn" id=done>Done</button></div><span hidden id=mobileToggleText></span><aside id=settings><label class="option"><input type="checkbox" id="conditional">Include unconfirmed league-rights possibilities (off by default)</label>
 <div class="toolbar">
 <label class="step" for="timezone">TIMEZONE</label>
@@ -888,21 +889,21 @@ b.onclick=()=>setFilter(b.dataset.filter);
 
 function syncMobile(){
 for(const [id,mode] of [['mobileViewMine','mine'],['mobileViewAll','all']]){const el=$(id);el.classList.toggle('active',filter===mode);el.setAttribute('aria-pressed',String(filter===mode));}
-$('mobileWomen').checked=!!prefs.hideWomen;$('mobileCollege').checked=!!prefs.hideCollege;$('mobileBroadcast').value=filter;$('mobileZone').value=prefs.timezone;
-$('sportBroadcast').value=filter;
+$('mobileWomen').checked=!!prefs.hideWomen;$('mobileCollege').checked=!!prefs.hideCollege;$('mobileConfirmed').checked=filter==='confirmed';$('mobileZone').value=prefs.timezone;
+
 }
 $('mobileSubs').onclick=e=>{e.preventDefault();openPrefs()};
 
 
-$('mobileChooseSports').onclick=()=>{syncMobile();$('mobileFilterDialog').close();$('sportsDialog').showModal()};
+
 $('mobileViewMine').onclick=()=>setFilter('mine');$('mobileViewAll').onclick=()=>setFilter('all');
-$('sportBroadcast').onchange=()=>setFilter($('sportBroadcast').value);
+
 $('mobileSearch').onclick=()=>{const bar=$('search').closest('.bar');bar.classList.toggle('search-open');if(bar.classList.contains('search-open'))$('search').focus();else{$('search').value='';draw()}};
 $('mobileFilters').onclick=()=>{syncMobile();$('mobileFilterDialog').showModal()};
 $('mobileFilterDone').onclick=()=> $('mobileFilterDialog').close();
 $('mobileWomen').onchange=()=> $('hideWomen').click();
 $('mobileCollege').onchange=()=> $('hideCollege').click();
-$('mobileBroadcast').onchange=()=>setFilter($('mobileBroadcast').value);
+$('mobileConfirmed').onchange=()=>setFilter($('mobileConfirmed').checked?'confirmed':'mine');
 $('mobileZone').onchange=()=>{prefs.timezone=$('mobileZone').value;$('timezone').value=prefs.timezone;save();draw()};
 $('search').oninput=draw;
 
