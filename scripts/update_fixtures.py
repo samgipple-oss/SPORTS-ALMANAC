@@ -284,8 +284,13 @@ def espn_leads(event, competition, url):
 
 
 def fetch_day(job):
-    sport, league, path, day = job
-    params = urllib.parse.urlencode({"dates": day.strftime("%Y%m%d"), "limit": 1000, **({"groups": 50} if path == "football/college-football" or path in ("basketball/mens-college-basketball", "basketball/womens-college-basketball") else {})})
+    sport, league, path, day, *group = job
+    query = {"dates": day.strftime("%Y%m%d"), "limit": 1000}
+    if group:
+        query["groups"] = group[0]
+    elif path in ("basketball/mens-college-basketball", "basketball/womens-college-basketball"):
+        query["groups"] = 50
+    params = urllib.parse.urlencode(query)
     url = f"https://site.api.espn.com/apis/site/v2/sports/{path}/scoreboard?{params}"
     try:
         payload = get_json(url)
@@ -1193,8 +1198,9 @@ def valid_override(item):
 
 def main():
     now = dt.datetime.now(UTC)
-    jobs = [(sport, league, path, now.date() + dt.timedelta(days=i))
-            for sport, league, path in LEAGUES for i in range(-1, 32)]
+    jobs = [(sport, league, path, now.date() + dt.timedelta(days=i), *group)
+            for sport, league, path in LEAGUES for i in range(-1, 32)
+            for group in ([(80,), (81,)] if path == "football/college-football" else [()])]
     all_games, errors = [], []
     with concurrent.futures.ThreadPoolExecutor(max_workers=10) as executor:
         for games, error in executor.map(fetch_day, jobs):
