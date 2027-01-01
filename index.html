@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#a40c16">
+<meta name="theme-color" content="#101d2b">
 <link rel="icon" type="image/png" sizes="32x32" href="./almanac-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./almanac-180.png">
 <meta name="apple-mobile-web-app-title" content="Sports Almanac">
@@ -20,9 +20,17 @@
 /* Compact, editorial listings */
 body{background:#f8f8f6;color:#202724;--red:#24604b;--line:#dedfda;font:15px system-ui,-apple-system,sans-serif}
 header{border-bottom:1px solid var(--line)}h1{font:800 clamp(23px,4vw,36px)/1 system-ui;letter-spacing:-.055em}h1 i{font-style:normal}h2,.game h3{font-family:inherit;letter-spacing:-.025em}.game h3{font-size:16px;font-weight:650}.caps,small{font-family:inherit;letter-spacing:0;text-transform:none}.game time{font-family:inherit;font-size:16px}.game small{color:#626b65}.btn,select,input,.toolbutton,.choice{background:white;border-color:#d5d9d4;border-radius:8px}.active,.choice[aria-pressed=true],.primary{background:#24604b;color:white;border-color:#24604b}.game:hover{background:#f0f3ef}.badge{border:0;border-radius:8px;font:700 11px system-ui;width:39px;height:39px}.title{border-bottom:1px solid var(--line)}#hero{display:none!important}#days{background:white;border-color:var(--line)}#days b{font:700 21px system-ui}#days .on{background:#24604b}.service{font-weight:650}.service span{color:#68716b}dialog{background:#fff;border-top:0;box-shadow:0 12px 50px #0003}dialog .flex{position:sticky;top:0;background:white;z-index:1;padding-bottom:8px}#edit{background:#24604b;color:white;border-color:#24604b}#settings{max-height:65vh}.game .star{color:#818b84}.game .star.on{color:#24604b}
+
+/* Sports Almanac — modern guide */
+:root{color-scheme:light}body{--red:#b52230;--line:#ded9ce;background:#faf6ed;color:#101d2b;font:15px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{width:100%;max-width:none;background:#101d2b;color:#fff5e4;padding:18px max(24px,calc((100vw - 1400px)/2));border:0;position:relative;gap:22px}header:after{content:"";position:absolute;bottom:-8px;left:0;right:0;height:8px;background:linear-gradient(to bottom,#f4b62f 0 33%,#ed782d 33% 66%,#bd2634 66%)}.brand{display:flex;align-items:center;gap:12px}.brand img{width:52px;border-radius:9px}h1{font:850 italic clamp(22px,2.7vw,33px)/1.05 system-ui;letter-spacing:-.045em;text-transform:uppercase}h1 i{color:inherit;font-style:inherit}.caps{font-size:11px;color:#b8c3cf;letter-spacing:.06em}header nav{gap:10px}header nav button{border:0;padding:11px 14px;border-radius:8px;color:inherit}header nav .on{background:#fff0d4;color:#101d2b}#edit{background:transparent;border:1px solid #647080;color:#fff5e4}
+main,footer{width:min(1400px,94%)}main{padding-top:35px}.guide-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px}.guide-main{min-width:0}.guide-side{padding-top:8px;display:flex;flex-direction:column;gap:18px}.side-card{border:1px solid #d8d3c9;border-radius:12px;padding:16px;background:#fffaf2}.side-card h2{font:750 19px/1.2 system-ui;letter-spacing:-.035em}.side-card .flex{margin-bottom:12px}.side-card .push{font-size:26px}.service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:12px}.service-grid button{display:flex;align-items:center;gap:7px;text-align:left;padding:9px 7px;border:1px solid #ded9ce;border-radius:7px;background:#fffdf8;font-size:12px;overflow-wrap:anywhere}.service-grid .logo{flex:none}.service-grid .logo img{width:22px;height:22px}.side-card .btn{width:100%}.muted{font-size:12px;color:#68717a;margin:7px 0 12px}.upcoming{display:block;text-align:left;width:100%;border-top:1px solid var(--line);padding:12px 0}.upcoming small{display:block;color:#68717a;font-weight:500}
+.datebar{gap:12px;margin:0 0 20px;justify-content:flex-start}.datebar h2{font:800 clamp(22px,3vw,36px)/1.15 system-ui;letter-spacing:-.055em;flex:1}.datebar button{border:1px solid var(--line);border-radius:7px;min-width:38px;background:#fffaf2;font-size:23px}.datebar #today{font-size:13px}.datebar select{max-width:160px}#days{gap:7px;border:0;background:none;border-radius:0}#days button{border:1px solid #ddd8cf;border-radius:8px;background:#fffaf2;padding:9px 2px;font-size:12px}#days b{font:750 20px system-ui}#days .on{background:#101d2b;color:#fff5e4;border-color:#101d2b}.sport-tabs{display:flex;gap:7px;overflow:auto;margin:20px 0 12px;padding-bottom:3px}.sport-tabs button{flex:none;border:1px solid #ded9ce;border-radius:7px;padding:9px 12px;background:#fffaf2;font-size:13px}.sport-tabs .active{background:#101d2b;color:#fff5e4;border-color:#101d2b}.bar{margin:0 0 20px;gap:7px}.bar #sport{display:none}.bar input{flex:1;min-width:140px}.btn,select,input,.toolbutton,.choice{background:#fffaf2;border-color:#d8d3c9;color:#101d2b}.active,.choice[aria-pressed=true],.primary{background:#101d2b;color:#fff5e4;border-color:#101d2b}[data-filter="mine"].active{background:#e2e7d4;color:#26382a;border-color:#c9d2b9}#hideCollege.active,#hideWomen.active{background:#f6dfd9;color:#8f2530;border-color:#dca9a3}.title{border:0;margin-top:8px}.title h2{font:800 23px system-ui;letter-spacing:-.035em}.column-labels,.game{display:grid;grid-template-columns:76px 120px minmax(0,1fr) minmax(100px,150px) 32px;align-items:center;gap:12px}.column-labels{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#747b82;border-bottom:1px solid var(--line);padding:8px 6px}.game{padding:15px 6px;border-bottom:1px solid var(--line);border-radius:0}.game time{width:auto;font:750 15px system-ui}.game .badge{width:auto;height:auto;background:none!important;color:#101d2b;display:flex;justify-content:flex-start;gap:6px;font:650 12px system-ui;border:0;text-align:left}.game h3{font:700 15px/1.35 system-ui;letter-spacing:-.02em}.game small{font-size:11px;color:#747b82}.game .service{max-width:none;text-align:left;font-size:13px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}.game .service span:not(.logo){flex-basis:100%;margin:0;font-size:10px}.game .service .logo img{width:21px;height:21px}.game .star{color:#667381;font-size:24px}.game .star.on{color:#b52230}.game.is-live{background:#fbe8e3;box-shadow:inset 3px 0 #b52230}.game:hover{background:#f3eee4}#hero{display:none!important}dialog{background:#fffaf2;color:#101d2b;border:1px solid #ded9ce}dialog .flex{background:#fffaf2}dialog h2{font:800 23px system-ui}dialog::backdrop{background:#101d2b99}
+@media(max-width:1100px){.guide-layout{grid-template-columns:minmax(0,1fr) 240px;gap:18px}.column-labels,.game{grid-template-columns:64px 90px minmax(0,1fr) 105px 28px;gap:7px}header{gap:12px}header nav button{padding:10px 8px}}
+@media(max-width:850px){.guide-layout{display:block}.guide-side{display:none}header{padding:12px 4%;gap:8px;justify-content:space-between}.brand img{width:38px}h1{font-size:22px}header nav{position:fixed;bottom:0;left:0;right:0;z-index:5;background:#101d2b;padding:8px 4% max(8px,env(safe-area-inset-bottom));justify-content:space-around;width:100%;gap:4px}header nav button{font-size:12px}#edit{margin-left:auto;font-size:12px}main{padding-top:25px}footer{padding-bottom:100px}.datebar{gap:6px;flex-wrap:wrap;margin-bottom:12px}.datebar h2{font-size:23px}.datebar select{font-size:12px;max-width:135px}.datebar #today{font-size:12px}.sport-tabs{margin-top:14px}.bar input{order:-1;flex-basis:100%}.column-labels{display:none}.game{display:grid;grid-template-columns:48px minmax(0,1fr) 92px 28px;gap:6px;padding:12px 8px;margin:7px 0;background:#fffaf2;border:1px solid #ded9ce;border-radius:9px}.game .badge{display:none}.game time{font-size:13px;grid-column:1;grid-row:1}.game>div{grid-column:2;grid-row:1}.game .service{grid-column:3;grid-row:1;justify-self:start;font-size:11px;gap:4px}.game .star{grid-column:4;grid-row:1;font-size:21px;padding:0}.game h3{font-size:14px}.game .service .logo img{width:16px;height:16px}.title h2{font-size:20px}.bar .toolbutton{font-size:12px;padding:8px}.caps{font-size:9px}}
 </style></head><body>
-<header><img src="./almanac-180.png" alt=""><div><h1>Sports <i>Almanac</i></h1><div class=caps><span id=edition>Live sports guide</span></div></div><nav class=push><button id=guide>Guide</button><button id=live>Live now</button><button id=saved>★ Saved</button></nav><button class="btn push" id=edit>Subscriptions</button></header>
-<main>
+<header><div class="brand"><img src="./almanac-180.png" alt=""><div><h1>Sports <i>Almanac</i></h1><div class=caps><span id=edition>Live sports guide</span></div></div></div><nav class=push><button id=guide>▦ Schedule</button><button id=live>● Live now</button><button id=saved>☆ Favourites</button></nav><button class="btn push" id=edit>Subscriptions</button></header>
+<main><div class="guide-layout"><section class="guide-main">
 <section id=hero hidden>
 <svg viewBox="0 0 520 260" preserveAspectRatio="xMidYMid slice" aria-hidden=true>
 <defs><pattern id=dots width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".95" fill="#152b3c" opacity=".45"/></pattern>
@@ -33,14 +41,14 @@ header{border-bottom:1px solid var(--line)}h1{font:800 clamp(23px,4vw,36px)/1 sy
 <g fill="#ffda86"><use href="#star" x="154" y="67"/><use href="#star" x="453" y="186"/><use href="#star" x="87" y="132"/></g>
 <g transform="translate(300 132) rotate(-26)"><g clip-path="url(#ball)"><path fill="#e49049" d="M-170-100H170V100H-170Z"/><path d="M-165 0Q0-42 165 0V110H-165Z" fill="#813622"/><path d="M-165 0Q0 95 165 0V110H-165Z" fill="#312330"/><path d="M-100-95Q-63 0-100 95M100-95Q63 0 100 95" fill="none" stroke="#ffe7b0" stroke-width="22"/><path fill="url(#dots)" d="M-170-100H170V100H-170Z"/><path d="M-160 0Q0-42 160 0" fill="none" stroke="#192537" stroke-width="9"/><path d="M-60-18Q0-25 60-18M-49-30v22M-35-31v22M-21-32v22M-7-33v22M7-33v22M21-32v22M35-31v22M49-30v22" stroke="#fff0c8" stroke-width="6" stroke-linecap="round" fill="none"/></g><path d="M-161 0Q-100-100 0-93Q100-100 161 0Q100 100 0 93Q-100 100-161 0Z" stroke="#fff1cc" stroke-width="6" fill="none"/></g></svg>
 <small id=eyebrow></small><h2 id=match></h2><div class=flex><span id=when></span><button class=btn id=feature></button></div></section>
-<div class=datebar><button id=prev>Earlier</button><button id=today>Today</button><button id=next>Later</button></div><div id=days></div><div class=bar><select id=sport aria-label=Sport><option value="">All sports</option></select><div class="toolbar" id="filters">
+<div class="datebar"><button id=prev aria-label="Previous week">‹</button><h2 id="dateTitle">Today</h2><button id=next aria-label="Next week">›</button><button id=today class="btn">Today</button><select id="quickZone" aria-label="Display timezone"><option value="auto">Home timezone</option><option value="Europe/London">UK time</option><option value="America/New_York">US Eastern</option><option value="America/Los_Angeles">US Pacific</option><option value="UTC">UTC</option></select></div><div id=days></div><div id="sportTabs" class="sport-tabs"></div><div class=bar><select id=sport aria-label=Sport><option value="">All sports</option></select><div class="toolbar" id="filters">
 <button class="toolbutton" type="button" data-filter="mine">My subscriptions</button>
 <button class="toolbutton" type="button" data-filter="confirmed">Confirmed only</button>
 <button class="toolbutton" type="button" data-filter="all">All fixtures</button>
 <button class="toolbutton" type="button" id="hideCollege" aria-pressed="false">Hide college games</button><button class="toolbutton" type="button" id="hideWomen" aria-pressed="false">Hide women’s sports</button>
 </div>
 <input class=push id=search type=search placeholder="Search teams or leagues" aria-label=Search></div>
-<div class="flex title"><h2 id=heading></h2><small id=count></small></div><div id=list></div></main>
+<div class="flex title"><h2 id=heading></h2><small id=count></small></div><div class="column-labels"><span>Time</span><span>Competition</span><span>Fixture</span><span>Watch on</span><span></span></div><div id=list></div></section><aside class="guide-side"><section class="side-card"><div class="flex"><h2>My subscriptions</h2><button id="sideEdit" class="push" aria-label="Manage subscriptions">›</button></div><div id="sideServices" class="service-grid"></div><button id="manageServices" class="btn">Manage subscriptions</button></section><section class="side-card"><h2>Coming up</h2><p class="muted">Next 24 hours on your subscriptions</p><div id="comingUp"></div></section></aside></div></main>
 <footer><button class=btn id=reload>Refresh</button> <span id=update></span><p>“May be live” uses estimated game lengths. Listings can be subject to regional restrictions.</p></footer>
 <dialog id=panel><div class=flex><h2 id=label></h2><button class="push btn" id=closeBtn>Close</button></div><div id=box></div></dialog>
 <dialog id=preferences><div class=flex><h2>Services & filters</h2><button class="push btn" id=done>Done</button></div><span hidden id=mobileToggleText></span><aside id=settings><label class="option"><input type="checkbox" id="conditional">Include unconfirmed league-rights possibilities (off by default)</label>
@@ -363,7 +371,7 @@ b.textContent=prefs.hideCollege?'✓ Hide college games':'Hide college games';
 }
 
 function controls(){
-syncCollegeButton();
+syncCollegeButton();renderSidebar();
 const w=$('hideWomen');w.classList.toggle('active',prefs.hideWomen);w.setAttribute('aria-pressed',String(prefs.hideWomen));w.textContent=prefs.hideWomen?'✓ Hide women’s sports':'Hide women’s sports';
 buttons('countries',REGIONS,[prefs.country],x=>{
 prefs.country=x;
@@ -401,6 +409,11 @@ if(selected.includes('UK::DAZN NCAA College Sports')&&!prefs.includeConditional)
 $('selectionNote').textContent+=' For possible college games, tick “Include unconfirmed league-rights possibilities”.';
 }
 
+function renderSidebar(){
+const root=$('sideServices');root.replaceChildren();
+for(const k of activeServices()){const b=add(root,'button','');b.append(logo(serviceOf(k)));add(b,'span',serviceOf(k)+' · '+regionOf(k));b.onclick=openPrefs}
+if(!activeServices().length)add(root,'p','Choose your services','muted');
+}
 function setFilter(v){
 filter=v;
 document.querySelectorAll('[data-filter]').forEach(b=>{
@@ -594,7 +607,7 @@ link(box,'Fixture information',g.fixtureSource);
 $('panel').showModal();
 }
 function openPrefs(){const d=$('preferences');if(d.open)return;try{d.showModal()}catch{d.setAttribute('open','');d.style.position='fixed';d.style.inset='0';d.style.zIndex='1000'}} 
-$('edit').onclick=openPrefs;
+$('edit').onclick=openPrefs;$('sideEdit').onclick=openPrefs;$('manageServices').onclick=openPrefs;
 $('done').onclick=()=>{const d=$('preferences');if(typeof d.close==='function')d.close();else d.removeAttribute('open');};
 $('closeBtn').onclick=()=>$('panel').close();
 for(const name of ['guide','live','saved'])$(name).onclick=()=>{mode=name;draw()};
@@ -604,6 +617,8 @@ $('next').onclick=()=>jump(offset+7);
 $('today').onclick=()=>jump(0);
 $('sport').onchange=()=>{if($('sport').value){const x=$('sport').value;if(!prefs.sports.includes(x))prefs.sports.push(x);if(!CATALOG[x].some(l=>prefs.leagues.includes(l)))prefs.leagues.push(...CATALOG[x]);save();controls()}draw()};
 function draw(){
+$('quickZone').value=prefs.timezone;
+const tabs=$('sportTabs');tabs.replaceChildren();for(const name of ['',...Object.keys(CATALOG)]){const b=add(tabs,'button',name?(EMOJI[name]||'')+' '+name:'All sports');b.classList.toggle('active',$('sport').value===name);b.onclick=()=>{$('sport').value=name;$('sport').onchange()};}
 const now=Date.now(),tz=zone(),date=new Intl.DateTimeFormat('sv-SE',{timeZone:tz});
 const base=Date.parse(date.format(now)+'T12:00Z');
 const day=n=>new Date(base+n*86400000);
@@ -619,7 +634,7 @@ b.classList.toggle('on',mode==='guide'&&i===offset);
 }
 $('prev').disabled=first===0;$('next').disabled=first===23;
 for(const n of ['guide','live','saved'])$(n).classList.toggle('on',mode===n);
-$('heading').textContent=mode==='guide'?fmt(offset,{weekday:'short',day:'numeric',month:'long'}):mode==='live'?'Live now':'Saved games';
+$('dateTitle').textContent=mode==='guide'?fmt(offset,{weekday:'long',day:'numeric',month:'long'}):mode==='live'?'Live now':'Favourites';$('heading').textContent=mode==='guide'?'Live & upcoming':mode==='live'?'Live now':'Saved games';
 const list=$('list');list.replaceChildren();$('hero').hidden=true;
 $('update').textContent=error?'Could not refresh fixtures. '+error:updated?'Updated '+stamp(new Date(updated),{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
 if(!loaded||(!games.length&&error)){add(list,'p',error?'Could not load the schedule. Try Refresh.':'Loading fixtures…','empty');return}
@@ -642,16 +657,17 @@ $('match').textContent=pick.title;$('when').textContent=shortDate(pick)+' · '+c
 const e=shown(pick).find(e=>e.verified);$('feature').textContent=serviceName(pick,e)+' · '+e.country;
 $('feature').onclick=()=>detail(pick);
 }
+const upcoming=$('comingUp');upcoming.replaceChildren();const nextGames=games.filter(g=>Date.parse(g.start)>now&&Date.parse(g.start)<=now+86400000&&eligible(g)&&prefs.sports.includes(g.sport)&&prefs.leagues.includes(g.competition)&&!(prefs.hideCollege&&/^NCAA\\b/i.test(g.competition))&&!(prefs.hideWomen&&(/women|female/i.test(String(g.gender||'')+' '+g.competition)||/^(WNBA|WSL|NWSL|PWHL|WTA|LPGA|NCAA Softball)$/i.test(g.competition)))).sort((a,b)=>Date.parse(a.start)-Date.parse(b.start)).slice(0,5);for(const g of nextGames){const b=add(upcoming,'button',g.title,'upcoming');add(b,'small',shortDate(g)+' · '+clock(g)+' · '+g.competition);b.onclick=()=>detail(g)}if(!nextGames.length)add(upcoming,'p','No matching upcoming fixtures','muted');
 for(const g of found){
 const row=add(list,'div','','game'),time=add(row,'time',clock(g));
 if(mode!=='guide')add(time,'small',shortDate(g));
 if(Date.parse(g.start)<=now)add(time,'small',g.eventState==='in'&&now-Date.parse(updated)<900000?'Live':'May be live');
-const badge=add(row,'span',g.competition.startsWith('NCAA')?'NCAA':g.competition==='Premier League'?'PL':g.competition.slice(0,3).toUpperCase(),'badge');
+const badge=add(row,'span',(EMOJI[g.sport]||'')+' '+g.competition,'badge');row.classList.toggle('is-live',g.eventState==='in'&&now-Date.parse(updated)<900000);
 badge.style.background=COLORS[g.sport]||'#172738';
 const title=add(row,'div','');add(title,'small',g.competition+' · '+g.sport);add(title,'h3',g.title);
 const providers=shown(g).sort((a,b)=>rank(b)-rank(a)),e=providers[0];
 const b=add(row,'button',e?serviceName(g,e)+(providers.length>1?' +'+(providers.length-1):''):'Details','service');
-if(e)add(b,'span',e.country+' · '+status(e));b.onclick=()=>detail(g);
+if(e){b.prepend(logo(e.service));add(b,'span',e.country+' · '+status(e));}b.onclick=()=>detail(g);
 const k=gameKey(g),marked=stars.includes(k),star=add(row,'button',marked?'★':'☆','star'+(marked?' on':''));
 star.setAttribute('aria-label',(marked?'Remove ':'Save ')+g.title);star.setAttribute('aria-pressed',String(marked));
 star.onclick=()=>{stars=toggle(stars,k);try{localStorage.setItem('almanac-stars',JSON.stringify(stars))}catch{}draw()};
@@ -723,6 +739,7 @@ b.onclick=()=>setFilter(b.dataset.filter);
 
 $('search').oninput=draw;
 
+$('quickZone').onchange=()=>{prefs.timezone=$('quickZone').value;$('timezone').value=prefs.timezone;save();draw()};
 $('timezone').value=prefs.timezone;
 $('timezone').onchange=()=>{
 prefs.timezone=$('timezone').value;
