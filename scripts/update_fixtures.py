@@ -129,6 +129,7 @@ SOURCES = {
     "nhl_uk": "https://www.dazn.com/en-GB/help/articles/29693674363549-nhltv-on-dazn",
     "nhl_blackout": "https://www.dazn.com/en-HR/help/articles/29693615472541-nhl-blackout-restrictions",
     "nhl_us": "https://www.nhl.com/info/how-to-watch-and-stream-nhl-games",
+    "ncaa_uk": "https://www.dazn.com/en-GB/help/articles/38515173338781-what-do-i-get-with-an-ncaa-college-sports-subscription",
     "serie_uk": "https://dazngroup.com/press-room/dazn-renews-serie-a-rights-in-the-uk-ireland-for-the-2026-27-season/",
     "serie_us": "https://www.paramountplus.com/sneak-peak/how-to-watch-serie-a-on-paramount-plus/",
     "serie_misc": "https://football-italia.net/where-to-watch-serie-a-in-2026-27/",
@@ -166,6 +167,7 @@ WATCH_PAGES = {
     "Prime Video": "https://www.primevideo.com/salp/ucl-help/",
     "Prime Video PPV": "https://www.primevideo.com/",
     "Disney+": "https://www.disneyplus.com/",
+    "DAZN NCAA College Sports": "https://www.dazn.com/en-GB/schedule",
     "DAZN": "https://www.dazn.com/en-GB/home",
     "HBO Max": "https://www.hbomax.com/",
     "TNT Sports": "https://www.tntsports.co.uk/",
@@ -318,6 +320,9 @@ def fetch_day(job):
                         "awayTeam": team_name(away) if away is not None else "",
                         "start": timestamp(start),
                         "liveStatus": event.get("status", {}).get("type", {}).get("description", "Scheduled"),
+                        **({"roundLabel": " ".join(str(n.get("headline") or "") for n in
+                            (competition.get("notes") or []) if isinstance(n, dict))}
+                           if league.startswith("NCAA") else {}),
                         "fixtureSource": url,
                         "broadcasts": [], "broadcastLeads": espn_leads(event, competition, url),
                     })
@@ -439,6 +444,20 @@ def add_official_rights(games):
         def rule(country, service, source, note, verified=False, basis="competition-rights", **extra):
             if put(game, country, service, source, note, verified, basis, **extra):
                 counts[f"{country}: {service} ({'confirmed' if verified else 'possible'})"] += 1
+
+        if is_2026_27 and comp in {"NCAA Football", "NCAA Men's Basketball", "NCAA Women's Basketball"}:
+            stage = game.get("roundLabel", "").lower()
+            if comp == "NCAA Football":
+                covered = "college football playoff" in stage or "cfp " in stage or (
+                    when.month in (12, 1) and "bowl" in stage and "bowl series" not in stage)
+            else:
+                covered = ("ncaa" in stage or "march madness" in stage) and any(
+                    x in stage for x in ("elite eight", "elite 8", "final four", "national championship"))
+            if covered:
+                rule("UK", "DAZN NCAA College Sports", "ncaa_uk", "DAZN covers this round: " + stage,
+                     True, "official-league-wide-coverage")
+            else:
+                rule("UK", "DAZN NCAA College Sports", "ncaa_uk", "Selected games only. Check the UK schedule for this fixture.")
 
         if comp == "MLS" and when.year == 2026:
             for country in ("UK", "US"):
