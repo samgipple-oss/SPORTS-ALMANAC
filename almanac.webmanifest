@@ -1,0 +1,21 @@
+{
+  "name": "Sports Almanac",
+  "short_name": "Almanac",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#a40c16",
+  "background_color": "#f4ecdd",
+  "icons": [
+    {
+      "src": "almanac-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "almanac-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
