@@ -8,7 +8,7 @@
   "background_color": "#f4ecdd",
   "icons": [
     {
-      "src": "almanac-icon-padded.png",
+      "src": "almanac-icon-clean.png",
       "sizes": "1024x1024",
       "type": "image/png",
       "purpose": "any"
