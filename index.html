@@ -87,6 +87,7 @@ footer{padding-bottom:calc(85px + env(safe-area-inset-bottom))!important}.mobile
 }
 @media(max-width:850px){header nav #mobileSubs{flex:1.35;white-space:nowrap;font-size:11px!important}}
 @media(max-width:850px){#featurePrev,#featureNext,#featurePause{display:none!important}#hero .feature-nav{justify-content:flex-end;gap:0}#featurePosition{display:inline-block;font-size:12px;font-weight:700}}
+#sportCover [data-cover][display="none"]{display:none!important}
 </style></head><body>
 <header><div class="brand image-brand"><h1><img class="approved-logo" src="./download.png" alt="Sports Almanac"></h1><div class="caps"><span id=edition>Live sports guide</span></div></div><nav class=push><button id=guide>▦ Schedule</button><button id=live>● Live now</button><button id=saved>☆ Favourites</button><button id="mobileSubs" class="mobile-only">▱ Subscriptions</button></nav><button id="mobileSearch" class="mobile-only" aria-label="Search fixtures">⌕</button><button class="btn push" id=edit>Subscriptions</button></header>
 <main><div class="guide-layout"><section class="guide-main">
@@ -698,11 +699,7 @@ function featureRank(g,now){
 function setFeatured(found,now){
  const selected=new Set(activeServices());
  const ranked=found.filter(g=>! /\b(TBD|TBA)\b/i.test(g.title)&&shown(g).some(e=>e.verified===true&&(filter==='all'||selected.has(key(e.country,e.service))))).map(g=>featureRank(g,now)).sort((a,b)=>b.score-a.score||Date.parse(a.g.start)-Date.parse(b.g.start));
- // Prefer a mix of sports before filling remaining featured slots.
- const seenSports=new Set();
- featured=[];
- for(const item of ranked){if(seenSports.has(item.g.sport))continue;seenSports.add(item.g.sport);featured.push(item);if(featured.length===3)break;}
- if(featured.length<3){for(const item of ranked){if(featured.includes(item))continue;featured.push(item);if(featured.length===3)break;}}
+ featured=ranked.slice(0,3);
  const signature=featured.map(x=>gameKey(x.g)).join('|');
  if(signature!==featureSignature){featureIndex=0;featureSignature=signature;}
  renderFeatured();
@@ -714,7 +711,7 @@ function renderFeatured(){
  const x=featured[featureIndex],g=x.g,e=shown(g).find(e=>e.verified===true);
  if(!e){hero.hidden=true;return;}
  hero.classList.toggle('football',g.sport==='American football');
- const cover=$('sportCover');const groups=[...cover.querySelectorAll('[data-cover]')];const options=groups.filter(n=>n.dataset.cover===g.sport);const same=featured.slice(0,featureIndex).filter(x=>x.g.sport===g.sport).length;const chosen=options[same%options.length]||groups.find(n=>n.dataset.cover==='Other');groups.forEach(n=>n.style.display=n===chosen?'':'none');
+ const cover=$('sportCover');const groups=[...cover.querySelectorAll('[data-cover]')];const options=groups.filter(n=>n.dataset.cover===g.sport);const same=featured.slice(0,featureIndex).filter(x=>x.g.sport===g.sport).length;const chosen=options[same%options.length]||groups.find(n=>n.dataset.cover==='Other');groups.forEach(n=>{n.setAttribute('display',n===chosen?'inline':'none');n.style.setProperty('display',n===chosen?'inline':'none','important');});
  hero.style.setProperty('--cover-accent',({'Football':'#46734d','Basketball':'#a64c29','Baseball':'#a43d36','Ice hockey':'#4e7892','Tennis':'#58794c','Golf':'#507b52','Motorsport':'#a52f31','Cricket':'#a47b39','Rugby Union':'#386c56','Rugby League':'#a23e38','Combat sports':'#a43d36'})[g.sport]||'#a63c2c');
  hero.style.setProperty('--feature-color',COLORS[g.sport]||'#172738');
  $('eyebrow').textContent=(x.live?'● LIVE NOW':x.final?'★ CHAMPIONSHIP':x.minutes>=0&&x.minutes<=60?'★ STARTING SOON':'★ FEATURED GAME')+' / '+g.competition;
