@@ -690,42 +690,13 @@ function setFeatured(found,now){
  renderFeatured();
 }
 
-// Twenty editorial cover compositions per sport: five layouts × four ink palettes.
-const coverPalettes=[['#a63c2c','#efbc65','#ffda86'],['#365b72','#d7e2db','#e9b66b'],['#52694c','#e6c88a','#f2dfb0'],['#77503f','#e49a57','#f5d9a2']];
-const coverLayouts=[
- {x:310,y:130,scale:1.05,angle:-12,back:'<circle cx="310" cy="130" r="150"/><circle cx="310" cy="130" r="137" fill="none" stroke="currentColor" stroke-width="2"/><path d="M90 230 490 15M125 245 525 30M65 215 465 0" stroke="currentColor" stroke-width="3"/>'},
- {x:375,y:142,scale:1.35,angle:24,back:'<path d="M190 260 340 0H520V260Z"/><path d="M160 260 310 0M180 260 330 0" stroke="currentColor" stroke-width="4"/><circle cx="375" cy="142" r="108" fill="none" stroke="currentColor" stroke-width="2"/>'},
- {x:300,y:120,scale:.83,angle:-35,back:'<rect x="145" y="22" width="330" height="216" rx="22"/><g fill="none" stroke="currentColor" stroke-width="2"><rect x="158" y="35" width="304" height="190" rx="15"/><path d="M310 35V225M158 130H462"/><circle cx="310" cy="130" r="65"/></g>'},
- {x:360,y:155,scale:1.5,angle:48,back:'<circle cx="360" cy="155" r="170"/><g fill="none" stroke="currentColor" stroke-width="3"><circle cx="360" cy="155" r="155"/><circle cx="360" cy="155" r="125"/><circle cx="360" cy="155" r="95"/><path d="M100 155H520M360 0V260"/></g>'},
- {x:320,y:112,scale:.94,angle:0,back:'<path d="M120 65 520 0V200L120 260Z"/><g stroke="currentColor" stroke-width="3"><path d="M120 85 520 20M120 100 520 35M120 240 520 180"/></g><g fill="currentColor"><path d="M205 35l5 14 15 0-12 9 5 14-13-9-13 9 5-14-12-9h15Z"/><path d="M450 195l5 14 15 0-12 9 5 14-13-9-13 9 5-14-12-9h15Z"/></g>'}
-];
-function coverHash(v){let h=2166136261;for(const c of v){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
-function coverKey(g){return String(g.id||'')+'|'+g.title+'|'+g.start}
-function coverVariant(g){
- const used=new Set();let result=0;
- for(const item of featured.filter(x=>x.g.sport===g.sport).sort((a,b)=>coverKey(a.g).localeCompare(coverKey(b.g)))){
- let n=coverHash(coverKey(item.g))%20;for(let j=0;j<20&&used.has(n);j++)n=(n+1)%20;used.add(n);
- if(coverKey(item.g)===coverKey(g)){result=n;break}
- }return result;
-}
-const coverOriginal=$('sportCover').innerHTML;
-const coverFootball=$('hero').querySelector('svg:not(#sportCover)');
-function paintCover(g){
- const n=coverVariant(g),layout=coverLayouts[n%5],palette=coverPalettes[Math.floor(n/5)],cover=$('sportCover');
- const parser=document.createElementNS('http://www.w3.org/2000/svg','svg');parser.innerHTML=coverOriginal;
- const source=[...parser.querySelectorAll('[data-cover]')].find(el=>el.dataset.cover===g.sport)||parser.querySelector('[data-cover="Other"]');
- let art=source.innerHTML;
- if(g.sport==='American football')art='<g transform="rotate(-25)"><ellipse rx="122" ry="66" fill="#a65b36" stroke="#fff1cc" stroke-width="5"/><path d="M-88-42V42M88-42V42" stroke="#fff1cc" stroke-width="13"/><path d="M-40 0H40M-25-12V12M0-12V12M25-12V12" stroke="#fff1cc" stroke-width="5"/></g>';
- cover.innerHTML='<defs><pattern id="coverDots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".8" fill="#172738" opacity=".35"/></pattern></defs><g fill="'+palette[0]+'" color="'+palette[1]+'">'+layout.back+'</g><g transform="translate('+layout.x+' '+layout.y+') rotate('+layout.angle+') scale('+layout.scale+')">'+art+'</g><rect width="520" height="260" fill="url(#coverDots)" opacity=".35"/>';
- cover.style.setProperty('display','block','important');if(coverFootball)coverFootball.style.setProperty('display','none','important');
-}
 function renderFeatured(){
  const hero=$('hero');hero.hidden=!featured.length;if(!featured.length)return;
  featureIndex=(featureIndex+featured.length)%featured.length;
  const x=featured[featureIndex],g=x.g,e=shown(g).find(e=>e.verified===true);
  if(!e){hero.hidden=true;return;}
  hero.classList.toggle('football',g.sport==='American football');
- paintCover(g);
+ const cover=$('sportCover');const groups=[...cover.querySelectorAll('[data-cover]')];const chosen=groups.find(n=>n.dataset.cover===g.sport)||groups.find(n=>n.dataset.cover==='Other');groups.forEach(n=>n.style.display=n===chosen?'':'none');
  hero.style.setProperty('--cover-accent',({'Football':'#46734d','Basketball':'#a64c29','Baseball':'#a43d36','Ice hockey':'#4e7892','Tennis':'#58794c','Golf':'#507b52','Motorsport':'#a52f31','Cricket':'#a47b39','Rugby Union':'#386c56','Rugby League':'#a23e38','Combat sports':'#a43d36'})[g.sport]||'#a63c2c');
  hero.style.setProperty('--feature-color',COLORS[g.sport]||'#172738');
  $('eyebrow').textContent=(x.live?'● LIVE NOW':x.final?'★ CHAMPIONSHIP':x.minutes>=0&&x.minutes<=60?'★ STARTING SOON':'★ FEATURED GAME')+' / '+g.competition;
