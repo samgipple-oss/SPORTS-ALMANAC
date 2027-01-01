@@ -8,8 +8,8 @@
   "background_color": "#f4ecdd",
   "icons": [
     {
-      "src": "dad9fb4a-72ec-4da3-81ba-a00dda81e4ab.png",
-      "sizes": "any",
+      "src": "almanac-icon-flat.png",
+      "sizes": "1024x1024",
       "type": "image/png",
       "purpose": "any"
     }
