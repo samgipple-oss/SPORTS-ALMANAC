@@ -94,6 +94,23 @@ footer{padding-bottom:calc(85px + env(safe-area-inset-bottom))!important}.mobile
 @media(max-width:850px){.mobile-view-switch{display:flex;flex:1;min-width:0;gap:0;border:1px solid #ded9ce;border-radius:8px;overflow:hidden}.mobile-tools .mobile-view-switch button{flex:1;border:0;border-radius:0;white-space:nowrap;padding:6px 8px}.mobile-view-switch button.active{background:#101d2b;color:#fff1cc}.mobile-tools #mobileFilters{margin-left:0}.mobile-filter-options #mobileChooseSports{width:100%;justify-content:center}}
 @media(max-width:850px){.mobile-tools .mobile-view-switch button,.mobile-tools #mobileFilters{min-height:36px;padding:4px 8px}.mobile-tools{margin-bottom:8px}#hero .feature-nav{margin-bottom:0!important}}
 @media(max-width:850px){#mobileFilterDialog{max-height:85dvh;overflow:auto}#mobileFilterDialog> .flex{position:sticky;top:0;z-index:5;background:#fffaf0}#mobileSportDetails summary{padding:12px 0;font-weight:700;cursor:pointer}#mobileSportDetails .sport-checks{max-height:42dvh;overflow:auto}}
+@media(max-width:850px){
+dialog{box-sizing:border-box!important;width:calc(100% - 24px)!important;max-width:480px!important;max-height:85dvh!important;margin:auto!important;padding:16px!important;border:1px solid #ded9ce!important;border-radius:14px!important;background:#f8f5ed!important;color:#101d2b!important;overflow:auto!important;box-shadow:0 16px 48px #0004!important}
+dialog> .flex:first-child{position:sticky!important;top:-16px!important;z-index:10!important;background:#f8f5ed!important;padding:12px 0!important;margin:0 0 8px!important;border-bottom:1px solid #ded9ce;gap:10px}
+dialog> .flex:first-child h2{font-size:20px!important;line-height:1.2;margin:0}
+dialog> .flex:first-child button{min-height:36px!important;padding:6px 14px!important;background:#101d2b!important;color:#fff1cc!important;border-radius:7px!important}
+dialog label{font-size:14px!important;line-height:1.4!important;padding:10px 0!important;border-bottom:1px solid #e3ded3}
+dialog select{width:100%!important;max-width:100%!important;min-height:40px;font-size:16px!important;background:#fff!important;color:#101d2b!important}
+.mobile-filter-options{display:grid!important;gap:8px!important}
+#mobileSportDetails{border:1px solid #ded9ce;border-radius:9px;padding:0 12px;background:#fffaf2}
+#mobileSportDetails summary{padding:12px 0!important}
+#mobileSports{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important;max-height:none!important;overflow:visible!important}
+#mobileSports .sport-tile{display:flex!important;align-items:center!important;gap:6px!important;padding:8px!important;min-height:42px;border:1px solid #ded9ce!important;border-radius:7px!important}
+#mobileSports .sport-name{font-size:12px!important;flex:1;overflow-wrap:anywhere}
+#mobileSports input{flex:none;margin:0!important}
+#settings,#box{max-height:none!important;overflow:visible!important}
+#search{font-size:16px!important}
+}
 </style></head><body>
 <header><div class="brand image-brand"><h1><img class="approved-logo" src="./download.png" alt="Sports Almanac"></h1><div class="caps"><span id=edition>Live sports guide</span></div></div><nav class=push><button id=guide>▦ Schedule</button><button id=live>● Live now</button><button id=saved>☆ Favourites</button><button id="mobileSubs" class="mobile-only">▱ Subscriptions</button></nav><button id="mobileSearch" class="mobile-only" aria-label="Search fixtures">⌕</button><button class="btn push" id=edit>Subscriptions</button></header>
 <main><div class="guide-layout"><section class="guide-main">
@@ -797,20 +814,21 @@ const list=$('list');list.replaceChildren();$('hero').hidden=true;
 $('update').textContent=error?'Could not refresh fixtures. '+error:updated?'Updated '+stamp(new Date(updated),{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
 if(!loaded||(!games.length&&error)){add(list,'p',error?'Could not load the schedule. Try Refresh.':'Loading fixtures…','empty');return}
 const q=$('search').value.trim().toLowerCase(),sport=$('sport').value;
+if(q)$('heading').textContent='Search results · next 30 days';
 const found=games.filter(g=>{
 if(prefs.hideWomen && (/women|female/i.test(String(g.gender||'')+' '+g.competition)||/^(WNBA|WSL|NWSL|PWHL|WTA|LPGA|NCAA Softball)$/i.test(g.competition)))return false;
 if(!playingWindow(g,now)||prefs.hideCollege&&/^NCAA\b/i.test(g.competition)||sport&&sport!==g.sport||!prefs.sports.includes(g.sport)||!prefs.leagues.includes(g.competition))return false;
 const t=Date.parse(g.start);
-if(mode==='guide'&&date.format(t)!==selected||mode==='live'&&t>now||mode==='saved'&&!stars.includes(gameKey(g)))return false;
+if(q){if(t<now||t>=now+30*86400000)return false;}else if(mode==='guide'&&date.format(t)!==selected||mode==='live'&&t>now||mode==='saved'&&!stars.includes(gameKey(g)))return false;
 if(q&&![g.title,g.sport,g.competition].join(' ').toLowerCase().includes(q))return false;
 return filter==='all'||eligible(g,filter==='confirmed')
 }).sort((a,b)=>Date.parse(a.start)-Date.parse(b.start));
 $('count').textContent=found.length+' games · '+({'Europe/London':'UK','America/New_York':'ET','America/Los_Angeles':'PT','UTC':'UTC'}[tz]||tz);
 if(!found.length)add(list,'p',filter!=='all'&&!activeServices().length?'Select your services or choose All fixtures.':mode==='saved'?'No saved games match. Tap a star in the guide to save a game.':'No matching games. Try another date or change your filters.','empty');
-setFeatured(mode==='guide'?found:[],now);
+setFeatured(mode==='guide'&&!q?found:[],now);
 for(const g of found){
 const row=add(list,'div','','game'),time=add(row,'time',clock(g));
-if(mode!=='guide')add(time,'small',shortDate(g));
+if(mode!=='guide'||q)add(time,'small',shortDate(g));
 if(Date.parse(g.start)<=now)add(time,'small',g.eventState==='in'&&now-Date.parse(updated)<900000?'Live':'May be live');
 const badge=add(row,'span',(EMOJI[g.sport]||'')+' '+g.competition,'badge');row.classList.toggle('is-live',g.eventState==='in'&&now-Date.parse(updated)<900000);
 badge.style.background=COLORS[g.sport]||'#172738';
@@ -905,7 +923,7 @@ $('mobileWomen').onchange=()=> $('hideWomen').click();
 $('mobileCollege').onchange=()=> $('hideCollege').click();
 $('mobileConfirmed').onchange=()=>setFilter($('mobileConfirmed').checked?'confirmed':'mine');
 $('mobileZone').onchange=()=>{prefs.timezone=$('mobileZone').value;$('timezone').value=prefs.timezone;save();draw()};
-$('search').oninput=draw;
+$('search').placeholder='Search teams, sports or leagues · 30 days';$('search').oninput=draw;
 
 $('quickZone').onchange=()=>{prefs.timezone=$('quickZone').value;$('timezone').value=prefs.timezone;save();draw()};
 $('timezone').value=prefs.timezone;
