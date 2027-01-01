@@ -131,6 +131,7 @@ SOURCES = {
     "nhl_us": "https://www.nhl.com/info/how-to-watch-and-stream-nhl-games",
     "ncaa_uk": "https://www.dazn.com/en-GB/help/articles/38515173338781-what-do-i-get-with-an-ncaa-college-sports-subscription",
     "serie_uk": "https://dazngroup.com/press-room/dazn-renews-serie-a-rights-in-the-uk-ireland-for-the-2026-27-season/",
+    "serie_peacock": "https://www.peacocktv.com/es-us/sports/serie-a",
     "serie_us": "https://www.paramountplus.com/sneak-peak/how-to-watch-serie-a-on-paramount-plus/",
     "serie_misc": "https://football-italia.net/where-to-watch-serie-a-in-2026-27/",
     "laliga_uk": "https://www.laliga.com/en-BR/news/laliga-announces-landmark-broadcast-deals-with-premier-sports-and-disney-in-the-uk-and-ireland",
@@ -517,6 +518,8 @@ def add_official_rights(games):
             restricted = local.weekday() == 5 and dt.time(14, 45) <= local.time() < dt.time(17, 15)
             rule("UK", "DAZN", "serie_uk", "All 2026-27 Serie A games are carried by DAZN, but Saturday afternoon live restrictions may delay coverage.",
                  not restricted, "official-league-wide-coverage" if not restricted else "blackout-dependent-coverage")
+            rule("US", "Peacock", "serie_peacock", "Spanish-language Serie A coverage.",
+                 True, "official-league-wide-coverage", watchUrl=SOURCES["serie_peacock"])
             rule("US", "Paramount+", "serie_us", "All 380 Serie A games live on Paramount+ in the US in 2026-27.",
                  True, "official-league-wide-coverage")
             rule("UK", "TNT Sports", "serie_misc", "Selected Serie A fixtures are shared with TNT Sports; check individual listing.")
@@ -1168,6 +1171,77 @@ def load_nhl_official_blackouts(games):
         return 0, str(exc)
 
 
+NBC_PL_GUIDE = "https://www.nbcsports.com/soccer/news/premier-league-schedule-for-2026-27-season-released"
+
+
+def nbc_premier_rows(html):
+    parser = GuideText()
+    parser.feed(html)
+    day = None
+    for line in parser.lines():
+        date = re.fullmatch(r"(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\s+(\d{1,2})\s+([A-Za-z]+)", line)
+        if date:
+            day = None
+            try:
+                month = dt.datetime.strptime(date[2], "%B").month
+                day = dt.date(2026 if month >= 7 else 2027, month, int(date[1])).isoformat()
+            except ValueError:
+                pass
+            continue
+        match = re.match(r"^\d{1,2}(?::\d\d)?\s*(?:am|pm):\s*(.+?) v (.+?)\s+[–—-]\s+(.+)", line, re.I)
+        if day and match:
+            channel = match[3].lower()
+            if "peacock" in channel or re.match(r"usa\b", channel):
+                yield (day, match[2], match[1], "Peacock" if "peacock" in channel else "USA Network")
+
+
+def peacock_listings(games):
+    """Match official listings by competition, local day and both teams."""
+    schedules = {}
+    warnings = []
+    def index(comp, day, away, home, channel, source):
+        schedules.setdefault((comp, day), []).insert(0, (away, home, channel, source))
+
+    path = ROOT / "peacock-2026-27.json"
+    if path.exists():
+        data = json.loads(path.read_text(encoding="utf-8"))
+        names = {"M": "NCAA Men's Basketball", "W": "NCAA Women's Basketball",
+                 "PL": "Premier League", "USA": "Premier League"}
+        for source, code, day, away, home in data["games"]:
+            index(names.get(code, code), day, away, home,
+                  "USA Network" if code == "USA" else "Peacock", data["sources"][source])
+    if any(g["competition"] == "Premier League" and season_2026_27(g) for g in games):
+        try:
+            req = urllib.request.Request(NBC_PL_GUIDE, headers={"User-Agent": "Mozilla/5.0 SportsAlmanac"})
+            with urllib.request.urlopen(req, timeout=12) as response:
+                listings = list(nbc_premier_rows(response.read().decode("utf-8", "replace")))
+            if not listings:
+                warnings.append("No dated NBC Premier League channel listings parsed")
+            for row in listings:
+                index("Premier League", *row, NBC_PL_GUIDE)
+        except (OSError, ValueError, TimeoutError) as exc:
+            warnings.append(str(exc))
+
+    def match(team, official):
+        a, b = normalise(team), normalise(official)
+        return a == b or (a.startswith(b + " ") and not a.startswith(b + " state "))
+
+    for game in games:
+        comp = game["competition"]
+        day = utc_time(game["start"]).astimezone(NEW_YORK).date().isoformat()
+        for away, home, channel, source in schedules.get((comp, day), []):
+            compare = team_equivalent if comp == "Premier League" else match
+            if not compare(game.get("awayTeam"), away) or not compare(game.get("homeTeam"), home):
+                continue
+            if channel == "USA Network":
+                game["broadcastLeads"] = [e for e in game["broadcastLeads"]
+                    if (e.get("country"), e.get("service")) != ("US", "Peacock")]
+            add(game, build_entry("US", channel, source, "NBC Sports event schedule.",
+                                  True, "official-event-schedule"))
+            break
+    return warnings
+
+
 def coverage_audit(games):
     """Unique fixture coverage; possible/confirmed counts can overlap."""
     report = {}
@@ -1243,6 +1317,7 @@ def main():
         errors.append(f"XMLTV: {exc}")
         print(f"XMLTV warning: {exc}")
 
+    peacock_warnings = peacock_listings(games)
     confirmed = {country: sum(any(x.get("country") == country for x in game["broadcasts"]) for game in games)
                  for country in ("UK", "US")}
     possible = {country: sum(any(x.get("country") == country for x in game["broadcastLeads"]) for game in games)
@@ -1265,6 +1340,7 @@ def main():
         "eventSpecificGamesByCountry": event_country,
         "officialNHLBlackoutFixtureMatches": nhl_matches,
         "nbaOfficialUSNationalBroadcastEntries": nba_matches,
+        "peacockSourceWarnings": peacock_warnings,
         "nbaOfficialSourceWarnings": nba_warnings,
         "nhlBlackoutSourceWarning": nhl_warning,
         "successfulChecks": len(jobs) - scoreboard_error_count,

@@ -647,7 +647,8 @@ const status=e.verified===true?
 e.basis==='matched-tv-listing'?'TV guide listing':
 specific(e)?'Event listing':'Unverified';
 
-add(name,'small',status);
+const spanish=e.country==='US'&&e.service==='Peacock'&&['Serie A','Bundesliga'].includes(g.competition);
+add(name,'small',status+(spanish?' · Spanish':''));
 
 link(links,'Watch · '+e.service+' ('+e.country+')',
 e.watchUrl||
@@ -686,6 +687,41 @@ const listing={country:'US',service:'Peacock',verified:true,basis:'official-even
 sourceUrl:'https://www.nbcsports.com/pressbox/press-releases/nbc-sports-presents-entire-notre-dame-home-hockey-schedule-for-2026-27-season-across-peacock-and-nbcsn',
 watchUrl:'https://www.peacocktv.com/sports'};
 return {...g,start,broadcasts:[...(Array.isArray(g.broadcasts)?g.broadcasts:[]),listing]};
+}
+
+// NBC Sports 2026-27 schedules. Dates are in New York time, including late tips.
+// Rows: source index, competition, date, away team, home team.
+function makePeacockSchedule({sources,games:rows}){
+const leagues={M:"NCAA Men's Basketball",W:"NCAA Women's Basketball",PL:"Premier League",USA:"Premier League"};
+const calendar=new Map();
+for(const [source,code,day,away,home] of rows){
+const k=(leagues[code]||code)+'|'+day;
+if(!calendar.has(k))calendar.set(k,[]);
+calendar.get(k).push({source,code,away,home});
+}
+const dateET=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York'});
+const norm=x=>String(x||'').toLowerCase().replace(/[’']/g,'').replace(/^afc /,'').replace(/^la clippers/,'los angeles clippers').trim();
+function matches(team,name){
+const a=norm(team), b=norm(name);
+return a===b||(a.startsWith(b+' ')&&!a.startsWith(b+' state '));
+}
+function isPeacock(e){return e?.country==='US'&&e.service==='Peacock'}
+return g=>{
+if(!g||!['NBA','NFL',"NCAA Men's Basketball","NCAA Women's Basketball",'Premier League','Serie A'].includes(g.competition)||!Number.isFinite(Date.parse(g.start)))return g;
+const day=dateET.format(new Date(g.start));
+const serie=g.competition==='Serie A'&&day>='2026-08-01'&&day<'2027-07-01';
+const slot=calendar.get(g.competition+'|'+day)?.find(r=>matches(g.awayTeam,r.away)&&matches(g.homeTeam,r.home));
+if(!slot&&!serie)return g;
+const broadcasts=Array.isArray(g.broadcasts)?g.broadcasts:[];
+const leads=Array.isArray(g.broadcastLeads)?g.broadcastLeads:[];
+if(broadcasts.some(isPeacock)||broadcasts.some(e=>e.country==='US'&&e.service==='USA Network'&&e.verified&&g.competition==='Premier League'))return g;
+const result={...g,broadcastLeads:leads.filter(e=>!isPeacock(e))};
+if(slot?.code==='USA')return result;
+const entry={country:'US',service:'Peacock',verified:true,
+basis:serie?'official-league-wide-coverage':'official-event-schedule',
+sourceUrl:sources[serie?6:slot.source],watchUrl:serie?sources[6]:'https://www.peacocktv.com/sports'};
+return {...result,broadcasts:[...broadcasts,entry]};
+};
 }
 
 function mergeFixtures(items){
@@ -788,13 +824,17 @@ loaded=false;
 draw();
 
 try{
-const r=await fetch('./sports-fixtures.json?v='+Date.now(),{cache:'no-store'});
+const [r,calendar]=await Promise.all([
+fetch('./sports-fixtures.json?v='+Date.now(),{cache:'no-store'}),
+fetch('./peacock-2026-27.json',{cache:'no-cache'}).then(x=>x.json()).catch(()=>null)
+]);
+const peacockSchedule=calendar?.games&&calendar?.sources?makePeacockSchedule(calendar):g=>g;
 if(!r.ok)throw Error('HTTP '+r.status);
 
 const data=await r.json();
 if(!Array.isArray(data.items))throw Error('Missing items array');
 
-games=mergeFixtures(data.items.map(notreDameHockey));
+games=mergeFixtures(data.items.map(notreDameHockey).map(peacockSchedule));
 updated=data.updatedAt||'';
 error='';
 }catch(e){
