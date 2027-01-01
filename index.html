@@ -603,12 +603,23 @@ a.rel='noopener noreferrer';
 }catch{}
 }
 
+function playingWindow(g,now){
+const age=now-Date.parse(g.start);
+if(!Number.isFinite(age)||age<=-30*86400000||g.eventState==='post'||/^(final|finished|full time|postponed|cancell?ed|abandoned|completed)/i.test(g.liveStatus||''))return false;
+const hours=({'Basketball':2.5,'Football':2.5,'Ice hockey':3,'American football':4,'Baseball':4,'Tennis':4,'Golf':6,'Cricket':6})[g.sport]||3;
+return age<hours*3600000;
+}
+
 function renderGame(box,g){
 const d=new Date(g.start);
 const el=add(box,'article','','game');
 el.style.setProperty('--sport-color',COLORS[g.sport]||'#b44');
 
-add(el,'div',stamp(d,{hour:'2-digit',minute:'2-digit',hourCycle:'h23'}),'time');
+const time=add(el,'div',stamp(d,{hour:'2-digit',minute:'2-digit',hourCycle:'h23'}),'time');
+if(d.getTime()<=Date.now()){
+const fresh=g.eventState==='in'&&Date.now()-Date.parse(updated)<15*60000;
+add(time,'div',fresh?'Live':'May be live','meta');
+}
 add(el,'div',EMOJI[g.sport]||'🏆','sporttile');
 
 const main=add(el,'div','');
@@ -708,9 +719,7 @@ const now=Date.now();
 const q=$('search').value.toLowerCase().trim();
 
 const found=games.filter(g=>{
-const t=Date.parse(g.start);
-return Number.isFinite(t)&&
-t>=now&&t<now+30*86400000&&
+return playingWindow(g,now)&&
 prefs.sports.includes(g.sport)&&
 prefs.leagues.includes(g.competition)&&
 (!q||[g.title,g.homeTeam,g.awayTeam,g.sport,g.competition].some(x=>String(x||'').toLowerCase().includes(q)))&&
