@@ -698,7 +698,11 @@ function featureRank(g,now){
 function setFeatured(found,now){
  const selected=new Set(activeServices());
  const ranked=found.filter(g=>! /\b(TBD|TBA)\b/i.test(g.title)&&shown(g).some(e=>e.verified===true&&(filter==='all'||selected.has(key(e.country,e.service))))).map(g=>featureRank(g,now)).sort((a,b)=>b.score-a.score||Date.parse(a.g.start)-Date.parse(b.g.start));
- featured=ranked.slice(0,3);
+ // Prefer a mix of sports before filling remaining featured slots.
+ const seenSports=new Set();
+ featured=[];
+ for(const item of ranked){if(seenSports.has(item.g.sport))continue;seenSports.add(item.g.sport);featured.push(item);if(featured.length===3)break;}
+ if(featured.length<3){for(const item of ranked){if(featured.includes(item))continue;featured.push(item);if(featured.length===3)break;}}
  const signature=featured.map(x=>gameKey(x.g)).join('|');
  if(signature!==featureSignature){featureIndex=0;featureSignature=signature;}
  renderFeatured();
