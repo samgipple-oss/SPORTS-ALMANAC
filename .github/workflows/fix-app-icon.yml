@@ -1,52 +1,8 @@
-name: Generate borderless app icon
+name: App icon generation disabled
 on:
-  push:
-    paths:
-      - '.github/workflows/fix-app-icon.yml'
   workflow_dispatch:
-permissions:
-  contents: write
 jobs:
-  icon:
+  disabled:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - run: pip install pillow
-      - run: |
-          python - <<'PY'
-          from PIL import Image
-          im=Image.open('dad9fb4a-72ec-4da3-81ba-a00dda81e4ab.png').convert('RGB')
-          w,h=im.size
-          # Extract only the bright logo ink, not the original icon background.
-          from PIL import ImageChops
-          crop=im.crop((int(w*.14),int(h*.20),int(w*.86),int(h*.80)))
-          ink=Image.new('RGBA',crop.size)
-          pixels=[]
-          for red,green,blue in crop.getdata():
-              strength=max(0,min(255,int((max(red,green,blue)-65)*255/105)))
-              if max(red,green,blue)<75 or (blue>red*1.15 and blue>green*1.1): strength=0
-              pixels.append((red,green,blue,strength))
-          ink.putdata(pixels)
-          ink=ink.crop(ink.getbbox())
-          ink.thumbnail((790,680),Image.Resampling.LANCZOS)
-          final=Image.new('RGB',(1024,1024),'#101d2b')
-          final.paste(ink,((1024-ink.width)//2,(1024-ink.height)//2),ink)
-          final.save('almanac-icon-clean.png')
-          from pathlib import Path
-          p=Path('index.html')
-          s=p.read_text()
-          import re
-          s=re.sub(r'(<link rel="(?:icon|apple-touch-icon)"[^>]*href=")[^"]+',r'\g<1>./almanac-icon-clean.png',s)
-          p.write_text(s)
-          p=Path('almanac.webmanifest')
-          import json
-          m=json.loads(p.read_text())
-          m['icons']=[{'src':'almanac-icon-clean.png','sizes':'1024x1024','type':'image/png','purpose':'any'}]
-          p.write_text(json.dumps(m,indent=2)+'\n')
-          PY
-      - run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add almanac-icon-clean.png index.html almanac.webmanifest
-          git diff --cached --quiet || git commit -m "Publish flat iOS app icon"
-          git push
+      - run: echo 'Original imported icon is used unchanged.'
