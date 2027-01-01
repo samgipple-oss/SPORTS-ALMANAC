@@ -327,11 +327,12 @@ const EMOJI={'Football':'⚽','Basketball':'🏀','Baseball':'⚾','American foo
 const COLORS={'Football':'#43845a','Basketball':'#db7c44','Baseball':'#9f6753','American football':'#8161ac','Ice hockey':'#6b9fbd'};
 
 const OPTIONS={
-UK:['Prime Video','Apple TV','Netflix','Disney+','DAZN','NBA League Pass','WNBA League Pass','MLB.TV','NFL Game Pass','NHL.TV','Sky Sports','NOW','TNT Sports','HBO Max','Premier Sports','BBC iPlayer','ITVX','Channel 4','Channel 5','YouTube','FIFA+','LaLigaTV'],
+UK:['Prime Video','Apple TV','Netflix','Disney+','DAZN','DAZN NCAA College Sports','NBA League Pass','WNBA League Pass','MLB.TV','NFL Game Pass','NHL.TV','Sky Sports','NOW','TNT Sports','HBO Max','Premier Sports','BBC iPlayer','ITVX','Channel 4','Channel 5','YouTube','FIFA+','LaLigaTV'],
 US:['Prime Video','Apple TV','Netflix','Disney+','Paramount+','Peacock','ESPN+','ESPN','ESPN2','DAZN','NBA League Pass','WNBA League Pass','MLB.TV','NFL+','NFL Sunday Ticket','FOX One','YouTube TV','Hulu + Live TV','Fubo','HBO Max','Fandango','YouTube','ABC','CBS','FOX','NBC','TNT','TBS','FS1','FS2','USA Network','CBS Sports Network','NBA TV','NFL Network','MLB Network','NHL Network','The CW','NBCSN','FIFA+']
 };
 
 const DOMAINS={
+'DAZN NCAA College Sports':'dazn.com',
 'Prime Video':'primevideo.com','Apple TV':'apple.com','Netflix':'netflix.com','Disney+':'disneyplus.com','DAZN':'dazn.com','NBA League Pass':'nba.com','WNBA League Pass':'wnba.com','MLB.TV':'mlb.com','NFL Game Pass':'dazn.com','NHL.TV':'nhl.com','Sky Sports':'skysports.com','NOW':'nowtv.com','TNT Sports':'tntsports.co.uk','HBO Max':'hbomax.com','Premier Sports':'premiersports.com','BBC iPlayer':'bbc.co.uk','ITVX':'itv.com','Channel 4':'channel4.com','Channel 5':'channel5.com','YouTube':'youtube.com','Paramount+':'paramountplus.com','Peacock':'peacocktv.com','ESPN+':'espn.com','ESPN':'espn.com','ESPN2':'espn.com','NFL+':'nfl.com','NFL Sunday Ticket':'youtube.com','FOX One':'fox.com','YouTube TV':'youtube.com','Hulu + Live TV':'hulu.com','Fubo':'fubo.tv','Fandango':'fandango.com','ABC':'abc.com','CBS':'cbs.com','FOX':'fox.com','NBC':'nbc.com','TNT':'tntdrama.com','TBS':'tbs.com','FS1':'foxsports.com','FS2':'foxsports.com','USA Network':'usanetwork.com','CBS Sports Network':'cbssports.com','NBA TV':'nba.com','NFL Network':'nfl.com','MLB Network':'mlb.com','NHL Network':'nhl.com','The CW':'cwtv.com','NBCSN':'nbcsports.com','FIFA+':'fifa.com','LaLigaTV':'laliga.com'
 };
 
@@ -352,6 +353,7 @@ const WATCH={
 };
 
 const REGIONAL_WATCH={
+'UK::DAZN NCAA College Sports':'https://www.dazn.com/en-GB/schedule',
 'UK::Prime Video':'https://www.amazon.co.uk/gp/video/storefront',
 'US::Prime Video':'https://www.amazon.com/gp/video/storefront',
 'UK::DAZN':'https://www.dazn.com/en-GB/',
@@ -447,7 +449,12 @@ btn.onclick=()=>change(name);
 }
 
 function rawEntries(g){
+const college=["NCAA Football","NCAA Men's Basketball","NCAA Women's Basketball"].includes(g.competition);
 return [
+...(college&&prefs.services.includes('UK::DAZN NCAA College Sports')?[{
+country:'UK',service:'DAZN NCAA College Sports',verified:false,basis:'competition-rights',
+sourceUrl:'https://www.dazn.com/en-GB/help/articles/38515173338781-what-do-i-get-with-an-ncaa-college-sports-subscription',note:'Selected games only. Check the UK schedule for this fixture.'
+}]:[]),
 ...(Array.isArray(g.broadcastLeads)?g.broadcastLeads:[]),
 ...(Array.isArray(g.broadcasts)?g.broadcasts:[])
 ];
@@ -524,6 +531,8 @@ const selected=activeServices();
 $('serviceCount').textContent=selected.length+' selected';
 $('mobileToggleText').textContent=selected.length?'⚙ Subscriptions ('+selected.length+' selected) · Edit filters':'⚙ Choose subscriptions & filters';
 $('selectionNote').textContent=selected.length?'Showing matches on: '+selected.map(label).join(', ')+'.':'Select a service to personalise your calendar.';
+if(selected.includes('UK::DAZN NCAA College Sports')&&!prefs.includeConditional)
+$('selectionNote').textContent+=' For possible college games, tick “Include unconfirmed league-rights possibilities”.';
 }
 
 function setFilter(v){
@@ -775,7 +784,7 @@ $('conditional').checked=prefs.includeConditional;
 
 $('conditional').onchange=e=>{
 prefs.includeConditional=e.target.checked;
-save();draw();
+save();controls();draw();
 };
 
 $('save').onclick=()=>{
