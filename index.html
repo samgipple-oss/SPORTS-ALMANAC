@@ -10,170 +10,46 @@
 <link rel="manifest" href="./almanac.webmanifest">
 <title>Sports Almanac | Your sport, your subscriptions</title>
 <style>
-:root{--paper:#f4ecdd;--cream:#fff9ed;--red:#a40c16;--ink:#251c18;--muted:#6b5b51;--line:#cbb9a5;--gold:#bd8e26}
-*{box-sizing:border-box}
-body{margin:0;background:linear-gradient(90deg,#e4d7c5,#f4ecdd 8%,#f4ecdd 92%,#e4d7c5);color:var(--ink);font:15px/1.5 Georgia,serif}
-button,input,select{font:inherit}
-button{cursor:pointer}
-button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-a{color:var(--red)}
-.shell{max-width:1260px;margin:auto;padding:0 24px 50px}
-.topbar{height:43px;border-bottom:2px solid var(--ink);display:flex;justify-content:space-between;align-items:center;gap:10px}
-.microcaps{font:800 10px Arial,sans-serif;letter-spacing:2px;color:#6c4e45}
-.hero{text-align:center;padding:19px 0 26px}
-.kicker{display:flex;justify-content:space-between;gap:10px;padding:7px 2px 9px;border-bottom:3px solid var(--red);font:800 10px Arial,sans-serif;letter-spacing:2px}
-.masthead{padding:13px 0 17px;border-bottom:1px solid #aa9180}
-.sportsline{max-width:930px;margin:auto;display:flex;align-items:center;justify-content:space-between;color:var(--red);font:italic 900 clamp(34px,6.2vw,86px)/1 Georgia,serif;letter-spacing:.15em;text-shadow:2px 2px 0 #dac0ac}
-.star{font:normal 46px/1 Georgia,serif}
-.hero h1{font:900 clamp(76px,14vw,180px)/.87 Impact,'Arial Narrow','Arial Black',sans-serif;letter-spacing:-.035em;color:var(--red);text-shadow:3px 4px 0 #231a17;margin:8px 0 2px}
-.rule{border-top:6px solid var(--ink);border-bottom:2px solid var(--red);padding:9px 0;display:flex;justify-content:center;gap:20px;align-items:center;font:800 11px Arial,sans-serif;letter-spacing:2px}
-.rule b{color:var(--gold)}
-.deck{margin:14px auto 0;max-width:840px;color:#584b43;font:italic 16px/1.45 Georgia,serif}
-.workspace{display:grid;grid-template-columns:320px minmax(0,1fr);gap:23px;align-items:start}
-.settings{display:grid;gap:12px;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;padding:0 4px 4px 0}
-.panel{background:var(--cream);border:1px solid var(--line);border-radius:3px;box-shadow:3px 4px 0 #dfcfb9;padding:19px;min-width:0}
-.step{font:800 10px/1.4 Arial,sans-serif;letter-spacing:2px;color:var(--red)}
-.panel h2{font-size:19px;line-height:1.2;margin:6px 0}
-.hint{font:12px/1.5 Arial,sans-serif;color:var(--muted);margin:7px 0}
-.choices{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
-.choices.services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-.choice,.toolbutton{border:1px solid #bba791;background:#f3e7d7;color:#33251f;padding:8px 10px;border-radius:2px;font:700 12px/1.2 Arial,sans-serif;min-height:38px}
-.choice{display:inline-flex;align-items:center;gap:6px;text-align:left;justify-content:center}
-.services .choice{justify-content:flex-start;overflow-wrap:anywhere;min-width:0}
-.choice[aria-pressed=true],.toolbutton.active{background:var(--red);border-color:#800911;color:#fff8e9}
-.choice:hover,.toolbutton:hover{border-color:var(--red)}
-.logo{width:23px;height:23px;flex:none;border:1px solid #c4ad98;background:#fffaf2;border-radius:3px;display:grid;place-items:center;overflow:hidden;font:900 10px Arial,sans-serif;color:var(--ink)}
-.logo img{width:18px;height:18px;object-fit:contain}
-.logo img+span{display:none}
-.logo img[hidden]{display:none}
-.logo img[hidden]+span{display:block}
-.count{color:var(--red);font:800 11px Arial,sans-serif}
-.panelhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}
-.toolbutton{font-size:11px}
-.primary{background:var(--red);color:white;border:0;padding:10px 12px;font:800 12px Arial,sans-serif;border-radius:2px}
-.notice{margin-top:12px;border-left:3px solid var(--red);background:#f1e5d6;color:#67544a;padding:9px 11px;font:12px/1.5 Arial,sans-serif}
-.mobile-toggle{display:none}
-.calendarpanel{padding:0;overflow:hidden}
-.calendarhead{padding:22px 24px 15px;border-bottom:2px solid var(--red)}
-.calendarhead h2{font:900 34px/1.1 Georgia,serif;margin:5px 0}
-.toolbar{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:13px}
-.option{display:flex;gap:8px;align-items:flex-start;margin-top:12px;font:12px/1.4 Arial,sans-serif;color:var(--muted)}
-.option input{accent-color:var(--red);width:16px;height:16px;margin:1px 0 0;flex:none}
-#timezone,#search{min-height:38px;padding:8px 10px;border:1px solid #bba791;border-radius:2px;background:#f7eee2;color:var(--ink);font:13px Arial,sans-serif}
-#search{min-width:160px;flex:1}
-.stats{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
-.stats span{border:1px solid var(--line);background:#eee1d0;padding:6px 8px;font:11px Arial,sans-serif;color:#59443b}
-.calendar{padding:10px 12px 20px;display:grid;gap:17px}
-.day{border:1px solid var(--line);background:#fffaf1}
-.dayhead{background:var(--red);color:#fff4e5;display:flex;justify-content:space-between;gap:9px;align-items:center;padding:11px 14px;font:800 14px Georgia,serif}
-.dayhead small{font:11px Arial,sans-serif}
-.game{position:relative;display:grid;grid-template-columns:52px 36px minmax(0,1fr);gap:11px;padding:14px 12px;border-top:1px solid #e0d1be}
-.game:before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--sport-color,var(--red))}
-.time{padding-top:6px;color:var(--red);font:800 13px Arial,sans-serif}
-.sporttile{width:35px;height:35px;border:1px solid #cdb49c;background:#f1e5d5;display:grid;place-items:center;font-size:20px}
-.gametitle{font:800 17px/1.28 Georgia,serif;overflow-wrap:anywhere}
-.meta{font:11px/1.4 Arial,sans-serif;color:var(--muted);margin-top:4px}
-.tags,.links{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.tag{display:inline-flex;align-items:center;gap:5px;border:1px solid #c5b29f;background:#f0e5d4;padding:5px 7px;font:11px/1.25 Arial,sans-serif}
-.tag.verified{background:#e3eee5;border-color:#9db7a6;color:#295942}
-.tag.lead{background:#f5e9ce;border-color:#cbb189;color:#705321}
-.tag.conditional{opacity:.72}
-.tag .logo{width:22px;height:22px}
-.tag small{display:block;font-size:9px}
-.links a{border:1px solid #cab4a0;background:#f0e4d6;padding:5px 8px;text-decoration:none;font:11px Arial,sans-serif}
-.footnote{font:11px/1.4 Arial,sans-serif;color:var(--muted);margin-top:6px}
-.empty{padding:22px;text-align:center;background:#f3e9db;color:var(--muted);font:13px Arial,sans-serif;margin:9px}
-.explain{padding:0 20px 18px;font:11px/1.5 Arial,sans-serif;color:var(--muted)}
-footer{margin-top:24px;padding-top:15px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font:10px Arial,sans-serif;letter-spacing:1px}
-.regionheading{font:800 11px Arial,sans-serif;letter-spacing:1px;color:var(--red);border-bottom:1px solid var(--line);padding:8px 0;margin-top:14px}
-.regioncount{float:right;color:var(--muted);font-size:10px;letter-spacing:0}
-hr{border:0;border-top:1px solid var(--line);margin:16px 0}
-@media(max-width:900px){
-.workspace{grid-template-columns:1fr}
-.settings{position:static;max-height:none;overflow:visible;grid-template-columns:repeat(2,minmax(0,1fr))}
-.settings .panel:last-child{grid-column:span 2}
-}
-@media(max-width:760px){
-body{background:var(--paper)}
-.shell{padding:0 12px 40px}
-.topbar{height:32px}
-.microcaps{font-size:8px;letter-spacing:.8px}
-.hero{padding:12px 0 15px}
-.kicker{font-size:8px;letter-spacing:1px;padding:4px 0 6px}
-.kicker span:nth-child(2){display:none}
-.masthead{padding:7px 0 9px}
-.sportsline{font-size:clamp(29px,8.3vw,50px);letter-spacing:.05em;text-shadow:1px 1px 0 #dac0ac}
-.star{font-size:23px}
-.hero h1{font-size:clamp(48px,13.8vw,99px);line-height:.91;letter-spacing:-.055em;margin:3px 0 0;text-shadow:2px 2px 0 #231a17}
-.rule{border-top-width:4px;font-size:8px;letter-spacing:0;gap:7px;padding:6px 2px}
-.deck{max-width:330px;margin-top:9px;font-size:12px;line-height:1.35}
-.mobile-toggle{display:flex;width:100%;justify-content:space-between;align-items:center;padding:12px 14px;margin:0 0 12px;border:2px solid #8e111a;background:var(--red);color:#fffaf0;text-align:left;font:800 13px Arial,sans-serif}
-.workspace{display:flex;flex-direction:column;gap:12px}
-.settings{display:none;width:100%;padding:0}
-.settings.open{display:grid;grid-template-columns:1fr;gap:10px}
-.settings .panel{padding:13px}
-.settings .panel:nth-child(1){order:1}
-.settings .panel:nth-child(4){order:2}
-.settings .panel:nth-child(2){order:3}
-.settings .panel:nth-child(3){order:4}
-.settings .panel:last-child{grid-column:auto}
-.panel h2{font-size:17px}
-.choices{gap:6px;margin-top:9px}
-.choice{min-height:36px;padding:7px 8px;font-size:11px}
-.calendarpanel{width:100%}
-.calendarhead{padding:15px 12px 12px}
-.calendarhead h2{font-size:26px}
-.toolbar{gap:6px}
-.toolbutton{min-height:35px;padding:7px 9px}
-#search{flex:1 1 100%;min-width:0}
-.stats{gap:5px}
-.stats span{font-size:10px;padding:5px 7px}
-.calendar{padding:8px 6px 14px;gap:11px}
-.dayhead{padding:10px 11px}
-.game{grid-template-columns:40px 30px minmax(0,1fr);gap:7px;padding:12px 8px}
-.time{font-size:11px}
-.sporttile{width:30px;height:30px;font-size:17px}
-.gametitle{font-size:14px}
-.tag{font-size:10px;max-width:100%}
-.links a{font-size:10px}
-.explain{padding:0 13px 13px}
-}
-@media(max-width:350px){
-.hero h1{font-size:13.2vw}
-.sportsline{font-size:27px}
-.rule{font-size:7px}
-}
-</style>
-</head>
-<body>
-<main class="shell">
-<header class="topbar">
-<span class="microcaps">THE LIVE SPORTS DIRECTORY</span>
-<span class="microcaps">UK + USA · 2026</span>
-</header>
-<section class="hero">
-<div class="kicker">
-<span>EST. 2026</span>
-<span>THE INDEPENDENT GUIDE TO LIVE SPORT</span>
-<span>UK / USA</span>
+*{box-sizing:border-box}body{margin:0;background:#f6f2e8;color:#172738;font:16px Arial,sans-serif;--red:#aa251e;--line:#ccc6b8}main,header,footer{width:min(1100px,93%);margin:auto}button,input,a,select{font:inherit;color:inherit}button,a{cursor:pointer;background:none;border:0;text-decoration:none;font-weight:bold}button:hover,a:hover{color:var(--red)}header,nav,.bar,.game,.flex{display:flex;align-items:center;gap:14px}header{padding:20px 0 15px;border-bottom:4px double;flex-wrap:wrap}header img{width:56px;border-radius:13px}h1,h2,h3,p{margin:0}h1{font:900 clamp(24px,4vw,44px)/1 Georgia;letter-spacing:-.065em}h1 i{color:var(--red)}small,.caps{font:700 12px/1.5 'Courier New',monospace;letter-spacing:.075em;text-transform:uppercase}.push{margin-left:auto}nav button{padding:10px 4px;font-size:15px;border-bottom:3px solid transparent}nav .on{color:var(--red);border-color:currentColor}.btn,select,input{border:1px solid #b3afa3;border-radius:6px;padding:10px 13px;font-size:14px;background:#fffcf6}.btn.on,.primary{background:#172738;color:white;border-color:#172738}select{appearance:none;padding-right:30px;background:linear-gradient(45deg,transparent 50%,currentColor 50%) right 14px center / 5px 5px no-repeat,linear-gradient(135deg,currentColor 50%,transparent 50%) right 9px center / 5px 5px no-repeat,#fffcf6}
+#hero{isolation:isolate;position:relative;background:#11283c;color:#fff7dd;overflow:hidden;border-radius:9px;margin:20px 0;padding:28px 36px;box-shadow:inset 0 0 0 5px #11283c,inset 0 0 0 6px #f9db9670}#hero svg{position:absolute;right:0;top:0;height:100%;width:54%;z-index:-1}#hero h2{font:900 clamp(32px,5vw,58px)/.98 Georgia;letter-spacing:-.045em;margin:10px 0 16px}#hero small{color:#f8cc71}#hero .btn{color:#152736;background:#f7ce77;border:0}#hero .flex{flex-wrap:wrap;font-weight:bold}#days{display:grid;grid-template-columns:repeat(7,1fr);border:1px solid var(--line);border-radius:7px;overflow:hidden}#days button{padding:9px 2px;border-right:1px solid var(--line);font:700 14px Arial}#days b{display:block;font: bold 24px Georgia;margin-top:3px}#days .on{background:var(--red);color:white}.bar{margin:18px 0;flex-wrap:wrap;gap:8px}.bar input{min-width:120px;width:22%}.title{border-bottom:2px solid;padding-bottom:10px;justify-content:space-between}h2{font: bold 30px Georgia;letter-spacing:-.04em}.game{border-bottom:1px solid var(--line);padding:16px 4px;gap:18px}.game time{width:62px;font:bold 19px 'Courier New';flex:none}.game time small{color:var(--red);display:block}.game h3{font:bold 19px/1.3 Georgia}.game small{color:#635d51}.game .star{font-size:26px;padding:4px}.star.on{color:var(--red)}.badge{display:grid;place-items:center;border-radius:50%;width:45px;height:45px;flex:none;background:#193448;color:white;font:900 italic 14px Georgia;border:3px double #fff4d8}.service{font-size:14px;text-align:right;flex-shrink:0;max-width:26%}.service span{font-size:12px;color:#656252;display:block;margin-top:4px}.game:hover{background:#fffaf0}footer{padding:20px 0 50px;font-size:14px;color:#625e57}dialog{width:min(480px,94%);background:#fffaf0;color:inherit;border:0;border-top:6px solid var(--red);border-radius:8px;padding:22px}dialog::backdrop{background:#081a2dbb}dialog label,dialog a,dialog p{display:block;padding:12px 0;border-bottom:1px solid var(--line);line-height:1.4}input[type=checkbox]{accent-color:var(--red);width:18px;height:18px;vertical-align:middle}dialog h3{margin-top:14px}#box{max-height:58vh;overflow:auto;margin:13px 0}.empty{padding:30px 0}
+@media(max-width:740px){header{gap:9px;padding:14px 0 6px}header img{width:43px}header nav{order:3;width:100%;justify-content:space-around}header .btn{padding:9px}header .caps{font-size:11px}#hero{margin:13px 0;padding:22px 18px}#hero svg{width:48%;height:75%;top:4%;right:-3%}#hero h2{font-size:clamp(27px,7vw,40px)}#hero .flex{font-size:14px;gap:8px}#hero small{letter-spacing:0}#days button{font-size:12px}#days b{font-size:20px}.bar input{width:100%;order:-1}.bar{margin:12px 0;gap:6px}.bar .btn,select{font-size:13px;padding:9px 7px}select{max-width:35%;padding-right:23px}.game{display:grid;grid-template-columns:52px 1fr 30px;gap:6px 9px}.game time{font-size:16px}.badge{display:none}.game h3{font-size:17px}.game small{font-size:11px}.service{grid-column:2;text-align:left;max-width:100%;padding:0}.service span{display:inline;margin-left:7px}.star{grid-column:3;grid-row:1}.title h2{font-size:24px}.title small{letter-spacing:0}}
+
+[hidden]{display:none!important}.active,.choice[aria-pressed=true]{background:#172738;color:white}.toolbutton,.choice{border:1px solid #afa99b;padding:9px;border-radius:5px;font-size:14px}.choices,.actions{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.choice{display:inline-flex;align-items:center;gap:6px}.logo img{width:18px;height:18px}.logo img:not([hidden])+span{display:none}.panel{margin-top:18px}.panel h2{font-size:21px}.step,.hint,.notice,.regionheading{font-size:14px}.regioncount{float:right}.step,.regionheading{font-weight:bold;color:var(--red)}dialog{max-height:90vh}#settings{max-height:68vh;overflow:auto}#settings select{max-width:100%}#settings hr{border:0}#hero h2{max-width:53%;font-size:clamp(26px,4.4vw,53px);overflow-wrap:anywhere}.datebar{display:flex;justify-content:space-between;align-items:center;margin:12px 0;font-size:14px}.datebar button{padding:6px}.datebar button:disabled{opacity:.35}.service{overflow-wrap:anywhere}.game h3{overflow-wrap:anywhere}.bar input{flex:1}.game time{width:65px}.star{min-height:42px}#box a{color:var(--red)}#box p{font-size:14px}#hero:not(.football) svg{display:none}#hero:not(.football){background:repeating-linear-gradient(120deg,#142b40 0 18px,#193349 18px 20px)}#hero:not(.football) h2{max-width:95%}.bar{gap:6px}#filters{display:contents}#filters button{font-size:14px}#feature{max-width:100%}
+@media(max-width:740px){.bar input{flex-basis:100%}.bar select{max-width:100%}#filters button{flex:auto;font-size:13px}#hero .flex{max-width:80%}#hero h2{font-size:26px}.game{grid-template-columns:56px minmax(0,1fr) 34px}.service{text-align:left;justify-self:start}#hero svg{height:65%}#hero small{font-size:11px}.caps{letter-spacing:0}}
+</style></head><body>
+<header><img src="./almanac-180.png" alt=""><div><h1>Sports <i>Almanac</i></h1><div class=caps><span id=edition>Live sports guide</span></div></div><nav class=push><button id=guide>Guide</button><button id=live>Live now</button><button id=saved>★ Saved</button></nav><button class="btn push" id=edit>Services</button></header>
+<main>
+<section id=hero hidden>
+<svg viewBox="0 0 520 260" preserveAspectRatio="xMidYMid slice" aria-hidden=true>
+<defs><pattern id=dots width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".95" fill="#152b3c" opacity=".45"/></pattern>
+<clipPath id=ball><path d="M-161 0Q-100-100 0-93Q100-100 161 0Q100 100 0 93Q-100 100-161 0"/></clipPath>
+<path id=star d="M0-15L4-5L15-5L6 2L9 13L0 7L-9 13L-6 2L-15-5L-4-5Z"/></defs>
+<circle cx="303" cy="130" r="175" fill="#b32e23"/><circle cx="303" cy="130" r="155" stroke="#efbc65" fill="none" stroke-width="2"/>
+<path d="M100 226L500 14M70 219L468 8M152 237L525 39" stroke="#ffda86" stroke-width="4"/>
+<g fill="#ffda86"><use href="#star" x="154" y="67"/><use href="#star" x="453" y="186"/><use href="#star" x="87" y="132"/></g>
+<g transform="translate(300 132) rotate(-26)"><g clip-path="url(#ball)"><path fill="#e49049" d="M-170-100H170V100H-170Z"/><path d="M-165 0Q0-42 165 0V110H-165Z" fill="#813622"/><path d="M-165 0Q0 95 165 0V110H-165Z" fill="#312330"/><path d="M-100-95Q-63 0-100 95M100-95Q63 0 100 95" fill="none" stroke="#ffe7b0" stroke-width="22"/><path fill="url(#dots)" d="M-170-100H170V100H-170Z"/><path d="M-160 0Q0-42 160 0" fill="none" stroke="#192537" stroke-width="9"/><path d="M-60-18Q0-25 60-18M-49-30v22M-35-31v22M-21-32v22M-7-33v22M7-33v22M21-32v22M35-31v22M49-30v22" stroke="#fff0c8" stroke-width="6" stroke-linecap="round" fill="none"/></g><path d="M-161 0Q-100-100 0-93Q100-100 161 0Q100 100 0 93Q-100 100-161 0Z" stroke="#fff1cc" stroke-width="6" fill="none"/></g></svg>
+<small id=eyebrow></small><h2 id=match></h2><div class=flex><span id=when></span><button class=btn id=feature></button></div></section>
+<div class=datebar><button id=prev>Earlier</button><button id=today>Today</button><button id=next>Later</button></div><div id=days></div><div class=bar><select id=sport aria-label=Sport><option value="">All sports</option></select><div class="toolbar" id="filters">
+<button class="toolbutton" type="button" data-filter="mine">My subscriptions</button>
+<button class="toolbutton" type="button" data-filter="confirmed">Confirmed only</button>
+<button class="toolbutton" type="button" data-filter="all">All fixtures</button>
+<button class="toolbutton" type="button" id="hideCollege" aria-pressed="false">Hide college games</button>
 </div>
-<div class="masthead">
-<div class="sportsline"><span class="star">★</span><span>SPORTS</span><span class="star">★</span></div>
-<h1>ALMANAC</h1>
+<input class=push id=search type=search placeholder="Search teams or leagues" aria-label=Search></div>
+<div class="flex title"><h2 id=heading></h2><small id=count></small></div><div id=list></div></main>
+<footer><button class=btn id=reload>Refresh</button> <span id=update></span><p>“May be live” uses estimated game lengths. Listings can be subject to regional restrictions.</p></footer>
+<dialog id=panel><div class=flex><h2 id=label></h2><button class="push btn" id=closeBtn>Close</button></div><div id=box></div></dialog>
+<dialog id=preferences><div class=flex><h2>Services & filters</h2><button class="push btn" id=done>Done</button></div><span hidden id=mobileToggleText></span><aside id=settings><label class="option"><input type="checkbox" id="conditional">Include unconfirmed league-rights possibilities (off by default)</label>
+<div class="toolbar">
+<label class="step" for="timezone">TIMEZONE</label>
+<select id="timezone">
+<option value="auto">My home country</option>
+<option value="Europe/London">UK</option>
+<option value="America/New_York">US Eastern</option>
+<option value="America/Los_Angeles">US Pacific</option>
+<option value="UTC">UTC</option>
+</select>
 </div>
-<div class="rule">
-<span>THE NEXT 30 DAYS</span><b>✦</b>
-<span>EVERY SPORT. YOUR SUBSCRIPTIONS.</span>
-</div>
-<p class="deck">Every fixture. Every channel. The games worth watching, organised around what you already have.</p>
-</section>
-<button id="mobileToggle" class="mobile-toggle" type="button" aria-expanded="false" aria-controls="settings">
-<span id="mobileToggleText">⚙ Choose subscriptions & filters</span>
-<span class="arrow">⌄</span>
-</button>
-<div class="workspace">
-<aside id="settings" class="settings">
 <section class="panel">
 <div class="step">01 / YOUR REGION</div>
 <h2>Your home country</h2>
@@ -210,39 +86,7 @@ body{background:var(--paper)}
 <p class="notice" id="selectionNote">Select your subscriptions.</p>
 <span class="hint" id="message" role="status"></span>
 </section>
-</aside>
-<section class="panel calendarpanel">
-<div class="calendarhead">
-<div class="step">YOUR PERSONALISED LINEUP</div>
-<h2>The next 30 days ↗</h2>
-<p class="hint">Your subscriptions. Your sports. Across countries.</p>
-<div class="toolbar" id="filters">
-<button class="toolbutton" type="button" data-filter="mine">✦ My subscriptions</button>
-<button class="toolbutton" type="button" data-filter="confirmed">✓ Confirmed only</button>
-<button class="toolbutton" type="button" data-filter="all">All fixtures</button>
-<button class="toolbutton" type="button" id="hideCollege" aria-pressed="false">Hide college games</button>
-</div>
-<label class="option"><input type="checkbox" id="conditional">Include unconfirmed league-rights possibilities (off by default)</label>
-<div class="toolbar">
-<label class="step" for="timezone">TIMEZONE</label>
-<select id="timezone">
-<option value="auto">My home country</option>
-<option value="Europe/London">UK</option>
-<option value="America/New_York">US Eastern</option>
-<option value="America/Los_Angeles">US Pacific</option>
-<option value="UTC">UTC</option>
-</select>
-<input id="search" type="search" placeholder="Search teams or leagues" aria-label="Search teams and leagues">
-<button class="toolbutton" type="button" id="reload">↻ Refresh</button>
-</div>
-<div class="stats" id="stats" aria-live="polite"></div>
-</div>
-<div class="calendar" id="calendar" aria-live="polite"><div class="empty">Loading fixtures…</div></div>
-<p class="explain">Broadcast regions and display timezone are independent. League rights do not always guarantee individual match availability. Blackouts, regional restrictions, add-ons and rights changes may apply.</p>
-</section>
-</div>
-<footer>SPORTS ALMANAC · BUILT FOR SPORTS FANS · YOUR PREFERENCES STAY ON YOUR DEVICE</footer>
-</main>
+</aside></dialog>
 <script>
 (()=>{
 'use strict';
@@ -627,63 +471,6 @@ const hours=({'Basketball':2.5,'Football':2.5,'Ice hockey':3,'American football'
 return age<hours*3600000;
 }
 
-function renderGame(box,g){
-const d=new Date(g.start);
-const el=add(box,'article','','game');
-el.style.setProperty('--sport-color',COLORS[g.sport]||'#b44');
-
-const time=add(el,'div',stamp(d,{hour:'2-digit',minute:'2-digit',hourCycle:'h23'}),'time');
-if(d.getTime()<=Date.now()){
-const fresh=g.eventState==='in'&&Date.now()-Date.parse(updated)<15*60000;
-add(time,'div',fresh?'Live':'May be live','meta');
-}
-add(el,'div',EMOJI[g.sport]||'🏆','sporttile');
-
-const main=add(el,'div','');
-add(main,'div',g.title||'Fixture','gametitle');
-add(main,'div',(g.sport||'')+' / '+(g.competition||''),'meta');
-
-const es=shown(g);
-
-if(es.length){
-const tags=add(main,'div','','tags');
-const links=add(main,'div','','links');
-
-for(const e of es){
-const t=add(tags,'span','','tag '+(e.verified===true?'verified':specific(e)?'lead':'conditional'));
-t.append(logo(e.service));
-
-const name=add(t,'span',FLAGS[e.country]+' '+e.service+' · '+e.country);
-
-const status=e.verified===true?
-(e.basis==='official-league-wide-coverage'?'League rights':'Confirmed'):
-e.basis==='matched-tv-listing'?'TV guide listing':
-specific(e)?'Event listing':'Unverified';
-
-const spanish=e.country==='US'&&e.service==='Peacock'&&['Serie A','Bundesliga'].includes(g.competition);
-add(name,'small',status+(spanish?' · Spanish':''));
-
-link(links,'Watch · '+e.service+' ('+e.country+')',
-e.watchUrl||
-REGIONAL_WATCH[key(e.country,e.service)]||
-WATCH[e.service]||
-(DOMAINS[e.service]?'https://'+DOMAINS[e.service]:null));
-
-if(e.sourceUrl)link(links,'Source · '+e.country,e.sourceUrl);
-if(e.note&&e.verified!==true)add(main,'p',e.service+' ('+e.country+'): '+e.note,'footnote');
-}
-}else{
-add(main,'div','No matching service identified','meta');
-}
-
-if(g.fixtureSource){
-const row=add(main,'div','','links');
-link(row,'Fixture information',g.fixtureSource);
-}
-}
-
-// NBC's 2026–27 Notre Dame home slate. Match by local date and opponent,
-// so road games and other sports never inherit Peacock coverage.
 function notreDameHockey(g){
 if(g?.competition!=="NCAA Men's Hockey"||g.homeTeam!=='Notre Dame Fighting Irish'||!Number.isFinite(Date.parse(g.start)))return g;
 const day=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York'}).format(new Date(g.start));
@@ -776,73 +563,93 @@ if(!old.fixtureSource&&g.fixtureSource)old.fixtureSource=g.fixtureSource;
 return [...map.values()];
 }
 
+let mode='guide',offset=0,busy=false,stars=[];
+try{const v=JSON.parse(localStorage.getItem('almanac-stars')||'[]');if(Array.isArray(v))stars=v}catch{}
+for(const name of Object.keys(CATALOG))add($('sport'),'option',name);
+const gameKey=g=>g.id||[g.competition,g.start,g.title].join('|');
+const clock=g=>stamp(new Date(g.start),{hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+const shortDate=g=>stamp(new Date(g.start),{day:'numeric',month:'short'});
+const status=e=>e.verified?(e.basis==='official-league-wide-coverage'?'League rights':'Confirmed'):specific(e)?'Listed':'Possible';
+const serviceName=(g,e)=>e.service+(['Serie A','Bundesliga'].includes(g.competition)&&e.country==='US'&&e.service==='Peacock'?' (Spanish)':'');
+function detail(g){
+$('label').textContent=g.title;
+const box=$('box');box.replaceChildren();
+add(box,'p',g.competition+' · '+shortDate(g)+' · '+clock(g)+' · '+zone());
+for(const e of shown(g)){
+const title=serviceName(g,e)+' · '+e.country+' · '+status(e);
+const url=e.watchUrl||REGIONAL_WATCH[key(e.country,e.service)]||WATCH[e.service];
+if(url)link(box,title,url);else add(box,'h3',title);
+if(e.note)add(box,'p',e.note);
+link(box,'Source',e.sourceUrl);
+}
+if(!shown(g).length)add(box,'p','No matching broadcaster listed.');
+link(box,'Fixture information',g.fixtureSource);
+$('panel').showModal();
+}
+$('edit').onclick=()=>$('preferences').showModal();
+$('done').onclick=()=>$('preferences').close();
+$('closeBtn').onclick=()=>$('panel').close();
+for(const name of ['guide','live','saved'])$(name).onclick=()=>{mode=name;draw()};
+function jump(n){offset=Math.max(0,Math.min(29,n));mode='guide';draw()}
+$('prev').onclick=()=>jump(offset>=23?21:offset-7);
+$('next').onclick=()=>jump(offset+7);
+$('today').onclick=()=>jump(0);
+$('sport').onchange=()=>{if($('sport').value){const x=$('sport').value;if(!prefs.sports.includes(x))prefs.sports.push(x);if(!CATALOG[x].some(l=>prefs.leagues.includes(l)))prefs.leagues.push(...CATALOG[x]);save();controls()}draw()};
 function draw(){
-const cal=$('calendar');
-cal.replaceChildren();
-$('stats').replaceChildren();
-
-if(!loaded){
-add(cal,'div','Loading fixtures…','empty');
-return;
+const now=Date.now(),tz=zone(),date=new Intl.DateTimeFormat('sv-SE',{timeZone:tz});
+const base=Date.parse(date.format(now)+'T12:00Z');
+const day=n=>new Date(base+n*86400000);
+const fmt=(n,opts)=>day(n).toLocaleDateString('en-GB',{...opts,timeZone:'UTC'});
+const selected=day(offset).toISOString().slice(0,10);
+$('edition').textContent='30-day guide · '+fmt(0,{month:'short',year:'numeric'});
+$('days').replaceChildren();
+const first=Math.min(23,7*Math.floor(offset/7));
+for(let i=first;i<first+7;i++){
+const b=add($('days'),'button',i===0?'Today':fmt(i,{weekday:'short'}));add(b,'b',day(i).getUTCDate());
+b.title=fmt(i,{dateStyle:'full'});b.onclick=()=>jump(i);
+b.classList.toggle('on',mode==='guide'&&i===offset);
 }
-
-if(error){
-add(cal,'div','Could not load sports-fixtures.json: '+error,'empty');
-return;
-}
-
-if(filter!=='all'&&!activeServices().length){
-add(cal,'div','Choose your subscriptions using the filters above.','empty');
-return;
-}
-
-const now=Date.now();
-const q=$('search').value.toLowerCase().trim();
-
+$('prev').disabled=first===0;$('next').disabled=first===23;
+for(const n of ['guide','live','saved'])$(n).classList.toggle('on',mode===n);
+$('heading').textContent=mode==='guide'?fmt(offset,{weekday:'short',day:'numeric',month:'long'}):mode==='live'?'Live now':'Saved games';
+const list=$('list');list.replaceChildren();$('hero').hidden=true;
+$('update').textContent=error?'Could not refresh fixtures. '+error:updated?'Updated '+stamp(new Date(updated),{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
+if(!loaded||(!games.length&&error)){add(list,'p',error?'Could not load the schedule. Try Refresh.':'Loading fixtures…','empty');return}
+const q=$('search').value.trim().toLowerCase(),sport=$('sport').value;
 const found=games.filter(g=>{
-return (!prefs.hideCollege||!/^NCAA\b/i.test(g.competition))&&
-playingWindow(g,now)&&
-prefs.sports.includes(g.sport)&&
-prefs.leagues.includes(g.competition)&&
-(!q||[g.title,g.homeTeam,g.awayTeam,g.sport,g.competition].some(x=>String(x||'').toLowerCase().includes(q)))&&
-(filter==='all'||eligible(g,filter==='confirmed'));
+if(!playingWindow(g,now)||prefs.hideCollege&&/^NCAA\b/i.test(g.competition)||sport&&sport!==g.sport||!prefs.sports.includes(g.sport)||!prefs.leagues.includes(g.competition))return false;
+const t=Date.parse(g.start);
+if(mode==='guide'&&date.format(t)!==selected||mode==='live'&&t>now||mode==='saved'&&!stars.includes(gameKey(g)))return false;
+if(q&&![g.title,g.sport,g.competition].join(' ').toLowerCase().includes(q))return false;
+return filter==='all'||eligible(g,filter==='confirmed')
 }).sort((a,b)=>Date.parse(a.start)-Date.parse(b.start));
-
-const stats=[
-found.length+' fixtures',
-found.filter(g=>shown(g).some(e=>e.verified===true)).length+' with confirmed coverage',
-prefs.regions.map(r=>FLAGS[r]+' '+r).join(' + '),
-zone().replaceAll('_',' '),
-updated&&Number.isFinite(Date.parse(updated))?'Updated '+stamp(new Date(updated),{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):''
-];
-
-for(const s of stats){
-if(s)add($('stats'),'span',s);
+$('count').textContent=found.length+' games · '+({'Europe/London':'UK','America/New_York':'ET','America/Los_Angeles':'PT','UTC':'UTC'}[tz]||tz);
+if(!found.length)add(list,'p',filter!=='all'&&!activeServices().length?'Select your services or choose All fixtures.':mode==='saved'?'No saved games match. Tap a star in the guide to save a game.':'No matching games. Try another date or change your filters.','empty');
+const pick=mode==='guide'&&(found.find(g=>g.competition==='NFL'&&shown(g).some(e=>e.verified))||found.find(g=>shown(g).some(e=>e.verified)&&!g.title.includes('TBD')));
+if(pick){
+$('hero').hidden=false;$('hero').classList.toggle('football',pick.competition==='NFL');
+$('eyebrow').textContent='★ Featured / '+pick.competition;
+$('match').textContent=pick.title;$('when').textContent=shortDate(pick)+' · '+clock(pick);
+const e=shown(pick).find(e=>e.verified);$('feature').textContent=serviceName(pick,e)+' · '+e.country;
+$('feature').onclick=()=>detail(pick);
 }
-
-if(!found.length){
-add(cal,'div','No matches fit these filters. Try All fixtures or check your subscription selections.','empty');
-return;
-}
-
-let previous='',box;
-
 for(const g of found){
-const d=new Date(g.start);
-const date=stamp(d,{year:'numeric',month:'2-digit',day:'2-digit'});
-
-if(date!==previous){
-previous=date;
-box=add(cal,'section','','day');
-const head=add(box,'div',stamp(d,{weekday:'long',day:'numeric',month:'long'}),'dayhead');
-add(head,'small',date);
+const row=add(list,'div','','game'),time=add(row,'time',clock(g));
+if(mode!=='guide')add(time,'small',shortDate(g));
+if(Date.parse(g.start)<=now)add(time,'small',g.eventState==='in'&&now-Date.parse(updated)<900000?'Live':'May be live');
+const badge=add(row,'span',g.competition.startsWith('NCAA')?'NCAA':g.competition==='Premier League'?'PL':g.competition.slice(0,3).toUpperCase(),'badge');
+badge.style.background=COLORS[g.sport]||'#172738';
+const title=add(row,'div','');add(title,'small',g.competition+' · '+g.sport);add(title,'h3',g.title);
+const providers=shown(g).sort((a,b)=>rank(b)-rank(a)),e=providers[0];
+const b=add(row,'button',e?serviceName(g,e)+(providers.length>1?' +'+(providers.length-1):''):'Details','service');
+if(e)add(b,'span',e.country+' · '+status(e));b.onclick=()=>detail(g);
+const k=gameKey(g),marked=stars.includes(k),star=add(row,'button',marked?'★':'☆','star'+(marked?' on':''));
+star.setAttribute('aria-label',(marked?'Remove ':'Save ')+g.title);star.setAttribute('aria-pressed',String(marked));
+star.onclick=()=>{stars=toggle(stars,k);try{localStorage.setItem('almanac-stars',JSON.stringify(stars))}catch{}draw()};
 }
-renderGame(box,g);
 }
-}
-
 async function load(){
-loaded=false;
+if(busy)return;busy=true;
 draw();
 
 try{
@@ -857,23 +664,18 @@ const data=await r.json();
 if(!Array.isArray(data.items))throw Error('Missing items array');
 
 games=mergeFixtures(data.items.map(notreDameHockey).map(peacockSchedule));
+for(const g of games)if(g.competition==="NCAA Men's Hockey"&&g.title)g.title=g.title.replace('Stonehill Stonehill','Stonehill');
 updated=data.updatedAt||'';
 error='';
 }catch(e){
 error=String(e.message||e);
-games=[];
+
 }
 
-loaded=true;
+busy=false;loaded=true;
 controls();
 draw();
 }
-
-$('mobileToggle').onclick=()=>{
-const open=$('settings').classList.toggle('open');
-$('mobileToggle').setAttribute('aria-expanded',String(open));
-$('mobileToggle').querySelector('.arrow').textContent=open?'⌃':'⌄';
-};
 
 $('hideCollege').onclick=()=>{
 prefs.hideCollege=!prefs.hideCollege;
@@ -897,7 +699,7 @@ save();controls();setFilter('all');
 };
 
 $('reset').onclick=()=>{
-prefs=defaults();
+prefs=defaults();$('sport').value='';
 $('conditional').checked=false;
 $('search').value='';
 $('timezone').value='auto';
@@ -918,6 +720,8 @@ save();draw();
 };
 
 $('reload').onclick=load;
+setInterval(()=>{if(!document.hidden&&!document.querySelector('dialog[open]'))load()},300000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});
 
 save();
 setFilter(activeServices().length?'mine':'all');
