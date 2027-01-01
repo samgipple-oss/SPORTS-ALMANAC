@@ -563,6 +563,8 @@ function entries(g){
 const m=new Map();
 for(const e of rawEntries(g)){
 if(!e||!e.service||!prefs.regions.includes(e.country))continue;
+// A league contract or generic simulcast cannot establish live Peacock access.
+if(g.competition==='Premier League'&&e.country==='US'&&e.service==='Peacock'&&e.verified!==true)continue;
 const k=key(e.country,e.service);
 const old=m.get(k);
 if(!old||rank(e)>rank(old))m.set(k,e);
@@ -714,9 +716,17 @@ const slot=calendar.get(g.competition+'|'+day)?.find(r=>matches(g.awayTeam,r.awa
 if(!slot&&!serie)return g;
 const broadcasts=Array.isArray(g.broadcasts)?g.broadcasts:[];
 const leads=Array.isArray(g.broadcastLeads)?g.broadcastLeads:[];
-if(broadcasts.some(isPeacock)||broadcasts.some(e=>e.country==='US'&&e.service==='USA Network'&&e.verified&&g.competition==='Premier League'))return g;
+if(g.competition==='Premier League'){
+const usa=broadcasts.some(e=>e.country==='US'&&e.service==='USA Network'&&e.verified);
+if(usa||slot?.code==='USA'){
+const kept=broadcasts.filter(e=>!isPeacock(e));
+if(!usa)kept.push({country:'US',service:'USA Network',verified:true,basis:'official-event-schedule',sourceUrl:sources[slot.source],watchUrl:'https://www.usanetwork.com/live'});
+return {...g,broadcasts:kept,broadcastLeads:leads.filter(e=>!isPeacock(e))};
+}
+}
+if(broadcasts.some(isPeacock))return g;
 const result={...g,broadcastLeads:leads.filter(e=>!isPeacock(e))};
-if(slot?.code==='USA')return result;
+
 const entry={country:'US',service:'Peacock',verified:true,
 basis:serie?'official-league-wide-coverage':'official-event-schedule',
 sourceUrl:sources[serie?6:slot.source],watchUrl:serie?sources[6]:'https://www.peacocktv.com/sports'};
