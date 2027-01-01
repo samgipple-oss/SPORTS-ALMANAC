@@ -72,6 +72,7 @@ main{padding-top:15px!important;width:94%;max-width:100%;min-width:0}.guide-main
 header nav{padding:5px 3% max(6px,env(safe-area-inset-bottom))!important;box-sizing:border-box}header nav button{flex:1;min-width:0;min-height:44px;font-size:11px!important;justify-content:center;align-items:center;padding:6px 2px!important}
 footer{padding-bottom:calc(85px + env(safe-area-inset-bottom))!important}.mobile-filter-options{display:grid;gap:18px;padding:15px 0}.mobile-filter-options label{display:flex;gap:8px;align-items:center;justify-content:space-between}.mobile-filter-options input{width:20px;height:20px}
 }
+.team-match{display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px}.team-line{display:inline-flex;align-items:center;gap:6px;min-width:0}.team-line+.team-line:before{content:'vs';font-size:11px;font-weight:500;color:#747b82;margin-right:3px}.team-crest{object-fit:contain;flex:none;width:22px;height:22px}.team-crest[hidden]{display:none!important}@media(max-width:850px){.team-match{display:grid;gap:5px}.team-line+.team-line:before{content:none}.team-line{min-height:24px}.team-crest{width:23px;height:23px}}
 </style></head><body>
 <header><div class="brand image-brand"><h1><img class="approved-logo" src="./download.png" alt="Sports Almanac"></h1><div class="caps"><span id=edition>Live sports guide</span></div></div><nav class=push><button id=guide>▦ Schedule</button><button id=live>● Live now</button><button id=saved>☆ Favourites</button><button id="mobileSubs" class="mobile-only">▱ Subs</button></nav><button id="mobileSearch" class="mobile-only" aria-label="Search fixtures">⌕</button><button class="btn push" id=edit>Subscriptions</button></header>
 <main><div class="guide-layout"><section class="guide-main">
@@ -710,6 +711,28 @@ $('featureNext').onclick=()=>{featureIndex++;renderFeatured()};
 $('featurePause').onclick=()=>{featurePaused=!featurePaused;renderFeatured()};
 setInterval(()=>{if(!matchMedia('(max-width:850px)').matches&&!featurePaused&&!document.hidden&&!document.querySelector('dialog[open]')&&featured.length>1&&!$('hero').matches(':hover,:focus-within')){featureIndex++;renderFeatured()}},12000);
 
+
+const teamLogoRequests=new Map();
+const teamSports=new Set(['Football','Basketball','Baseball','American football','Ice hockey','Rugby Union','Rugby League','Cricket']);
+function teamLogoData(g){
+ if(!teamSports.has(g.sport)||!g.fixtureSource)return Promise.resolve(null);
+ let u;try{u=new URL(g.fixtureSource);if(u.protocol!=='https:'||u.hostname!=='site.api.espn.com'||!u.pathname.endsWith('/scoreboard'))return Promise.resolve(null)}catch{return Promise.resolve(null)}
+ const url=u.href;
+ if(!teamLogoRequests.has(url))teamLogoRequests.set(url,fetch(url).then(r=>{if(!r.ok)throw Error('scoreboard');return r.json()}).then(d=>new Map((d.events||[]).map(e=>[String(e.id),e.competitions?.[0]?.competitors||[]]))).catch(()=>new Map()));
+ return teamLogoRequests.get(url).then(m=>m.get(String(g.id||'').split(':').pop())||null);
+}
+function renderTeams(parent,g){
+ const heading=add(parent,'h3',g.title);
+ if(!teamSports.has(g.sport)||!g.awayTeam||!g.homeTeam)return;
+ const names=[g.awayTeam,g.homeTeam];
+ if(g.title!==names.join(' vs ')&&g.title!==names.slice().reverse().join(' vs '))return;
+ if(g.title===names.slice().reverse().join(' vs '))names.reverse();
+ heading.textContent='';heading.classList.add('team-match');
+ const slots=names.map(name=>{const line=add(heading,'span','','team-line');const img=document.createElement('img');img.className='team-crest';img.alt='';img.width=22;img.height=22;img.hidden=true;line.append(img);add(line,'span',name);return {name,img}});
+ const hydrate=()=>teamLogoData(g).then(teams=>{if(!teams)return;for(const {name,img} of slots){const t=teams.find(c=>[c.team?.displayName,c.team?.name,c.team?.shortDisplayName,c.team?.location].includes(name));const src=t?.team?.logo||t?.team?.logos?.[0]?.href;if(!src)continue;try{const u=new URL(src);if(u.protocol!=='https:')continue;img.onload=()=>{img.hidden=false};img.onerror=()=>{img.hidden=true};img.src=u.href}catch{}}});
+ if('IntersectionObserver' in window){const observer=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){observer.disconnect();hydrate()}},{rootMargin:'150px'});observer.observe(heading)}else hydrate();
+}
+
 function draw(){
 $('quickZone').value=prefs.timezone;syncMobile();
 const now=Date.now(),tz=zone(),date=new Intl.DateTimeFormat('sv-SE',{timeZone:tz});
@@ -750,7 +773,7 @@ if(mode!=='guide')add(time,'small',shortDate(g));
 if(Date.parse(g.start)<=now)add(time,'small',g.eventState==='in'&&now-Date.parse(updated)<900000?'Live':'May be live');
 const badge=add(row,'span',(EMOJI[g.sport]||'')+' '+g.competition,'badge');row.classList.toggle('is-live',g.eventState==='in'&&now-Date.parse(updated)<900000);
 badge.style.background=COLORS[g.sport]||'#172738';
-const title=add(row,'div','');add(title,'small',g.competition+' · '+g.sport);add(title,'h3',g.title);
+const title=add(row,'div','');add(title,'small',g.competition+' · '+g.sport);renderTeams(title,g);
 const providers=shown(g).sort((a,b)=>rank(b)-rank(a)),e=providers[0];
 const b=add(row,'button',e?serviceName(g,e)+(providers.length>1?' +'+(providers.length-1):''):'Details','service');
 if(e){b.prepend(logo(e.service));add(b,'span',e.country+' · '+status(e));}b.onclick=()=>detail(g);
